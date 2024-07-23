@@ -1,0 +1,11 @@
+import pymysql
+
+
+def connection():
+    conn = pymysql.connect(
+        host="nama_host",
+        user="nama_user",
+        password="password",
+        database="nama_database"
+    )
+    return conn
