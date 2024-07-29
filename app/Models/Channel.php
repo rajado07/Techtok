@@ -9,7 +9,9 @@ class Channel extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'description'];
+    protected $guarded = ['id'];
+
+    // protected $fillable = ['name', 'description'];
 
     public function engagementViews()
     {
@@ -28,7 +30,7 @@ class Channel extends Model
 
     public function liveViews()
     {
-        return $this->hasMany(LiveViews::class);
+        return $this->hasMany(LiveView::class);
     }
 
     public function commentCategories()

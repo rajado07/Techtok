@@ -3,6 +3,9 @@
 namespace App\Jobs;
 
 use App\Models\Device;
+use App\Models\EngagementComment;
+use App\Models\LiveView;
+use App\Models\ProfileAndCommentUsage;
 use Illuminate\Bus\Queueable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
@@ -26,61 +29,86 @@ class RunTaskJob implements ShouldQueue
 
     public function handle()
     {
-        Log::info('RunTaskJob started for task ID and device ID:', ['task_id' => $this->task['id'],'device_id' => $this->device->id,'script_name' => $this->task['script_name']]);
+        Log::info('RunTaskJob started for task ID and device ID:', [
+            'task_id' => $this->task['id'],
+            'device_id' => $this->device->id,
+            'script_name' => $this->task['script_name']
+        ]);
 
         $taskData = $this->task;
         $taskData['device'] = $this->device->toArray();
 
         try {
-            // Log::info('Sending request to FastAPI');
             $response = Http::timeout(120)->post('http://127.0.0.1:8000/run-task', $taskData);
 
             if ($response->successful()) {
-                Log::info('Request to FastAPI successful',['task_id' => $this->task['id'],'device_id' => $this->device->id] );
+                Log::info('Request to FastAPI successful', [
+                    'task_id' => $this->task['id'],
+                    'device_id' => $this->device->id
+                ]);
+
                 $deviceResponse = $response->json();
-                if (isset($deviceResponse['device_id'])) {
-                    $device = Device::find($deviceResponse['device_id']);
-                    if ($device) {
-                        if (isset($deviceResponse['status']) && $deviceResponse['status'] == 'success') {
-                            $device->status = 1; 
-            
-                        } elseif (isset($deviceResponse['status']) && ($deviceResponse['status'] == 'error' || $deviceResponse['status'] == 'exception')) {
-                            $device->status = 3; 
-                            $device->message = $deviceResponse['message'] ?? 'Unknown error'; 
-                        } else {
-                            Log::warning('Device response missing status or has unexpected status', ['device_response' => $deviceResponse]);
-                        }
-                        $device->save();
-                    } else {
-                        Log::warning('Device not found for device ID:', ['device_id' => $deviceResponse['device_id']]);
-                    }
+
+                $device = Device::find($deviceResponse['device_id'] ?? null);
+                if ($device) {
+                    $device->status = ($deviceResponse['status'] == 'success') ? 1 : 3;
+                    $device->message = $deviceResponse['message'] ?? 'Unknown error';
+                    $device->save();
                 } else {
-                    Log::error('Device response missing device_id:', ['device_response' => $deviceResponse]);
+                    Log::warning('Device not found for device ID:', ['device_id' => $deviceResponse['device_id'] ?? 'unknown']);
+                }
+
+                if ($deviceResponse['task_type'] == 'live_view') {
+                    $this->updateLiveViewCount($deviceResponse);
                 }
 
             } else {
-                Log::error('Request to FastAPI failed', ['response' => $response->body()]);
-                $this->device->status = 3;
-                $this->device->message = 'Failed to call FastAPI';
-                $this->device->save();
-                Log::error('Failed to call FastAPI and status updated to 3 (exception)', [
-                    'device_id' => $this->device->id,
-                    'error_message' => $response->body(),
-                ]);
+                $this->handleFailedResponse($response);
             }
-
         } catch (\Exception $e) {
-            Log::error('Exception occurred while processing task', ['exception' => $e->getMessage()]);
-
-            $this->device->status = 3;
-            $this->device->message = $e->getMessage();
-            $this->device->save();
-
-            Log::error('Task execution failed and status updated to 3 (exception)', [
-                'task_id' => $this->task['id'],
-                'device_id' => $this->device->id,
-                'error' => $e->getMessage(),
-            ]);
+            $this->handleException($e);
         }
     }
+
+    protected function updateLiveViewCount($deviceResponse)
+    {
+        $liveView = LiveView::find($this->task['id']);
+        if ($liveView) {
+            $liveView->like_count += $deviceResponse['like_count'] ?? 0;
+            $liveView->save();
+            Log::info('Updated like_count for LiveView', [
+                'task_id' => $this->task['id'],
+                'added_like_count' => $deviceResponse['like_count'],
+                'new_like_count' => $liveView->like_count
+            ]);
+        } else {
+            Log::warning('LiveView not found', ['task_id' => $this->task['id']]);
+        }
+    }
+
+    protected function handleFailedResponse($response)
+    {
+        Log::error('Request to FastAPI failed', ['response' => $response->body()]);
+        $this->device->status = 3;
+        $this->device->message = 'Failed to call FastAPI';
+        $this->device->save();
+        Log::error('Failed to call FastAPI and status updated to 3 (exception)', [
+            'device_id' => $this->device->id,
+            'error_message' => $response->body(),
+        ]);
+    }
+
+    protected function handleException(\Exception $e)
+    {
+        Log::error('Exception occurred while processing task', ['exception' => $e->getMessage()]);
+        $this->device->status = 3;
+        $this->device->message = $e->getMessage();
+        $this->device->save();
+        Log::error('Task execution failed and status updated to 3 (exception)', [
+            'task_id' => $this->task['id'],
+            'device_id' => $this->device->id,
+            'error' => $e->getMessage(),
+        ]);
+    }
+
 }

@@ -9,7 +9,9 @@ class Comment extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['comment','comment_category_id'];
+    protected $guarded = ['id'];
+
+    // protected $fillable = ['comment','comment_category_id'];
 
     public function commentCategory()
     {

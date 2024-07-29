@@ -11,7 +11,8 @@ from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from appium.webdriver.common.mobileby import MobileBy
-from selenium.common.exceptions import TimeoutException
+from selenium.common.exceptions import TimeoutException , WebDriverException
+
 
 def main(data):
     try:
@@ -37,7 +38,9 @@ def main(data):
             "systemPort": system_port,
             "newCommandTimeout": 300
         }
+        
         driver = webdriver.Remote(f'http://127.0.0.1:{appium_port}/wd/hub', desired_caps)
+        
         wait = WebDriverWait(driver, 30)
 
         wait.until(EC.element_to_be_clickable((MobileBy.ID, 'net.fast_notepad_notes_app.fastnotepad:id/fab'))).click()
@@ -58,18 +61,22 @@ def main(data):
             "status": "success",
             "device_id": device_info.get("id"),
             "device_name": device_name,
-            "task_id": task_id,  # Tambahkan task_id ke dalam respons
-            "task_type": "live_view",  # Tambahkan task_type ke dalam respons
-            "processed_at": time.strftime("%Y-%m-%d %H:%M:%S")
+            "task_id": task_id,  
+            "task_type": "live_view", 
+            "like_count": 10, 
+            "processed_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+            "message": "Success",
         }
+
     except Exception as e:
         # Handle exceptions and create an error response
         response = {
             "status": "error",
             "device_id": device_info.get("id"),
             "device_name": device_name,
-            "task_id": task_id,  # Tambahkan task_id ke dalam respons
-            "task_type": "live_view",  # Tambahkan task_type ke dalam respons
+            "task_id": task_id,  
+            "task_type": "live_view", 
+            "like_count": 10, 
             "processed_at": time.strftime("%Y-%m-%d %H:%M:%S"),
             "message": f"{str(e)}\n{traceback.format_exc()}"
         }

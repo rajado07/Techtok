@@ -9,6 +9,8 @@ class EngagementComment extends Model
 {
     use HasFactory;
 
+    protected $guarded = ['id'];
+
     public function channel()
     {
         return $this->belongsTo(Channel::class);
