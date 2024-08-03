@@ -227,7 +227,11 @@ class RunTask extends Command
     {
         return match (get_class($task)) {
             LiveComment::class => $task->profile == 'single' ? 'live_comment_single' : 'live_comment_multi',
-            LiveView::class => 'live_view',
+            LiveView::class => match ($task->channel_id) {
+                1 => 'live_view_shopee',
+                2 => 'live_view_tiktok',
+                default => 'live_view_unknown',
+            },
             EngagementView::class => $task->type == 'home' ? 'engagement_view_home' : 'engagement_view_targeted',
             EngagementComment::class => match ($task->channel_id) {
                 1 => 'engagement_shopee',

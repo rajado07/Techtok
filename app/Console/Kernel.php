@@ -9,13 +9,17 @@ class Kernel extends ConsoleKernel
 {
 
     protected $commands = [
-        //
+        \App\Console\Commands\RunTask::class,
+        \App\Console\Commands\CheckUsbConnectionsFastApi::class,
+        \App\Console\Commands\CheckAndStartAppiumServerFastApi::class,
+        // \App\Console\Commands\StopAppiumServerFastApi::class,
     ];
 
     protected function schedule(Schedule $schedule)
     {
         $schedule->command('run:task')->everyTenSeconds();
-        // $schedule->command('appium:check-and-start')->everyMinute()->withoutOverlapping(60);
+        $schedule->command('appium:check-and-start-fastapi')->everyFiveMinutes();
+        $schedule->command('usb:check-connections-fastapi')->everyMinute();
     }
 
 

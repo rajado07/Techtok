@@ -39,7 +39,7 @@ class RunTaskJob implements ShouldQueue
         $taskData['device'] = $this->device->toArray();
 
         try {
-            $response = Http::timeout(120)->post('http://127.0.0.1:8000/run-task', $taskData);
+            $response = Http::timeout(3300)->post('http://127.0.0.1:8000/run-task', $taskData);
 
             if ($response->successful()) {
                 Log::info('Request to FastAPI successful', [
@@ -58,7 +58,7 @@ class RunTaskJob implements ShouldQueue
                     Log::warning('Device not found for device ID:', ['device_id' => $deviceResponse['device_id'] ?? 'unknown']);
                 }
 
-                if ($deviceResponse['task_type'] == 'live_view') {
+                if ($deviceResponse['task_type'] == 'live_view_shopee' || $deviceResponse['task_type'] == 'live_view_tiktok') {
                     $this->updateLiveViewCount($deviceResponse);
                 }
 

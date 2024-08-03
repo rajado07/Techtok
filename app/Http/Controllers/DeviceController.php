@@ -136,6 +136,10 @@ class DeviceController extends Controller
                     'status' => $device->status,
                     'total_profile' => $device->total_profile,
                     'group' => $device->deviceGroup->name ?? null,
+                    'message' => strlen($device->message) > 300 ? substr($device->message, 0, 300) . '...' : $device->message,
+                    'appium_server_status' => $device->appium_server_status,
+                    'appium_server_message' => $device->appium_server_message,
+                    'usb_connection_status' => $device->usb_connection_status,
                 ];
             });
         return response()->json($devices);
