@@ -18440,3 +18440,528 @@
   2024-08-02 20:01:40 App\Jobs\RunTaskJob ............................ RUNNING
   2024-08-02 20:01:40 App\Jobs\RunTaskJob ...................... 192.26ms DONE
   2024-08-02 20:02:14 App\Jobs\RunTaskJob ......................... 1m 3s DONE
+  2024-08-05 16:08:01 App\Jobs\RunTaskJob  2024-08-05 16:08:01 App\Jobs\RunTaskJob ............................ RUNNING
+ ............................ RUNNING
+  2024-08-05 16:08:01 App\Jobs\RunTaskJob ....................... 43.42ms DONE
+  2024-08-05 16:08:01 App\Jobs\RunTaskJob ....................... 45.40ms DONE
+  2024-08-05 16:08:13 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:08:13 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:08:13 App\Jobs\RunTaskJob ....................... 35.27ms DONE
+  2024-08-05 16:08:13 App\Jobs\RunTaskJob ....................... 36.53ms DONE
+  2024-08-05 16:08:22 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:08:22 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:08:22 App\Jobs\RunTaskJob ...................... 277.00ms DONE
+  2024-08-05 16:08:22 App\Jobs\RunTaskJob ...................... 282.25ms DONE
+  2024-08-05 16:08:31 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:08:31 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:08:31 App\Jobs\RunTaskJob ...................... 228.71ms DONE
+  2024-08-05 16:08:31 App\Jobs\RunTaskJob ...................... 235.11ms DONE
+  2024-08-05 16:08:43 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:08:43 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:08:43 App\Jobs\RunTaskJob ...................... 197.58ms DONE
+  2024-08-05 16:08:43 App\Jobs\RunTaskJob ...................... 212.47ms DONE
+  2024-08-05 16:08:52 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:08:52 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:08:52 App\Jobs\RunTaskJob ...................... 201.13ms DONE
+  2024-08-05 16:08:52 App\Jobs\RunTaskJob ...................... 205.39ms DONE
+  2024-08-05 16:09:01 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:09:01 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:09:03 App\Jobs\RunTaskJob ............................ 2s DONE
+  2024-08-05 16:09:03 App\Jobs\RunTaskJob ............................ 2s DONE
+  2024-08-05 16:35:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:35:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:35:57 App\Jobs\RunTaskJob ............................ 6s DONE
+  2024-08-05 16:36:01 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:36:02 App\Jobs\RunTaskJob ...................... 236.10ms DONE
+  2024-08-05 16:36:10 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:36:11 App\Jobs\RunTaskJob ...................... 165.89ms DONE
+  2024-08-05 16:36:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:36:20 App\Jobs\RunTaskJob ...................... 202.32ms DONE
+  2024-08-05 16:36:32 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:36:32 App\Jobs\RunTaskJob ...................... 205.55ms DONE
+  2024-08-05 16:36:36 App\Jobs\RunTaskJob ........................... 45s DONE
+  2024-08-05 16:36:41 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:36:41 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:36:41 App\Jobs\RunTaskJob ...................... 241.85ms DONE
+  2024-08-05 16:36:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:36:50 App\Jobs\RunTaskJob ...................... 173.63ms DONE
+  2024-08-05 16:37:04 App\Jobs\RunTaskJob ........................... 23s DONE
+  2024-08-05 16:42:31 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:42:32 App\Jobs\RunTaskJob ...................... 178.68ms DONE
+  2024-08-05 16:42:32 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:42:41 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:42:42 App\Jobs\RunTaskJob ...................... 188.90ms DONE
+  2024-08-05 16:42:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:42:51 App\Jobs\RunTaskJob ...................... 209.82ms DONE
+  2024-08-05 16:43:02 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:43:03 App\Jobs\RunTaskJob ...................... 172.56ms DONE
+  2024-08-05 16:43:08 App\Jobs\RunTaskJob ........................... 36s DONE
+  2024-08-05 16:43:11 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:43:11 App\Jobs\RunTaskJob ...................... 189.56ms DONE
+  2024-08-05 16:43:11 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:43:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:43:21 App\Jobs\RunTaskJob ...................... 249.28ms DONE
+  2024-08-05 16:43:32 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:43:33 App\Jobs\RunTaskJob ...................... 267.99ms DONE
+  2024-08-05 16:43:41 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:43:42 App\Jobs\RunTaskJob ...................... 221.96ms DONE
+  2024-08-05 16:43:51 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:43:51 App\Jobs\RunTaskJob ...................... 192.88ms DONE
+  2024-08-05 16:43:51 App\Jobs\RunTaskJob ........................... 40s DONE
+  2024-08-05 16:44:00 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:44:01 App\Jobs\RunTaskJob ...................... 189.08ms DONE
+  2024-08-05 16:44:01 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:44:12 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:44:12 App\Jobs\RunTaskJob ...................... 204.55ms DONE
+  2024-08-05 16:44:21 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:44:21 App\Jobs\RunTaskJob ...................... 197.28ms DONE
+  2024-08-05 16:44:33 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:44:33 App\Jobs\RunTaskJob ...................... 166.91ms DONE
+  2024-08-05 16:44:40 App\Jobs\RunTaskJob ........................... 39s DONE
+  2024-08-05 16:44:40 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:44:40 App\Jobs\RunTaskJob ...................... 169.62ms DONE
+  2024-08-05 16:44:51 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:44:51 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:44:51 App\Jobs\RunTaskJob ...................... 213.45ms DONE
+  2024-08-05 16:45:00 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:45:00 App\Jobs\RunTaskJob ...................... 197.04ms DONE
+  2024-08-05 16:45:10 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:45:11 App\Jobs\RunTaskJob ...................... 182.90ms DONE
+  2024-08-05 16:45:21 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:45:21 App\Jobs\RunTaskJob ...................... 203.44ms DONE
+  2024-08-05 16:45:30 App\Jobs\RunTaskJob ........................... 39s DONE
+  2024-08-05 16:45:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:45:30 App\Jobs\RunTaskJob ...................... 181.17ms DONE
+  2024-08-05 16:45:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:45:41 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:45:41 App\Jobs\RunTaskJob ...................... 172.90ms DONE
+  2024-08-05 16:45:51 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:45:51 App\Jobs\RunTaskJob ...................... 185.07ms DONE
+  2024-08-05 16:46:00 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:46:00 App\Jobs\RunTaskJob ...................... 221.64ms DONE
+  2024-08-05 16:46:11 App\Jobs\RunTaskJob ........................... 40s DONE
+  2024-08-05 16:46:11 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:46:11 App\Jobs\RunTaskJob ...................... 188.05ms DONE
+  2024-08-05 16:46:21 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:46:21 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:46:21 App\Jobs\RunTaskJob ...................... 216.77ms DONE
+  2024-08-05 16:46:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:46:30 App\Jobs\RunTaskJob ...................... 180.94ms DONE
+  2024-08-05 16:46:41 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:46:41 App\Jobs\RunTaskJob ...................... 178.93ms DONE
+  2024-08-05 16:46:51 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:46:51 App\Jobs\RunTaskJob ...................... 191.00ms DONE
+  2024-08-05 16:47:00 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:47:00 App\Jobs\RunTaskJob ...................... 202.96ms DONE
+  2024-08-05 16:47:01 App\Jobs\RunTaskJob ........................... 39s DONE
+  2024-08-05 16:47:11 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:47:11 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:47:11 App\Jobs\RunTaskJob ...................... 200.83ms DONE
+  2024-08-05 16:47:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:47:20 App\Jobs\RunTaskJob ...................... 169.50ms DONE
+  2024-08-05 16:47:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:47:30 App\Jobs\RunTaskJob ...................... 188.63ms DONE
+  2024-08-05 16:47:41 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:47:50 App\Jobs\RunTaskJob ........................... 38s DONE
+  2024-08-05 16:47:51 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:47:51 App\Jobs\RunTaskJob ............................ 9s DONE
+  2024-08-05 16:48:00 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:48:00 App\Jobs\RunTaskJob ...................... 198.07ms DONE
+  2024-08-05 16:48:11 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:48:11 App\Jobs\RunTaskJob ...................... 201.34ms DONE
+  2024-08-05 16:48:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:48:20 App\Jobs\RunTaskJob ...................... 177.17ms DONE
+  2024-08-05 16:48:29 App\Jobs\RunTaskJob ........................... 37s DONE
+  2024-08-05 16:48:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:48:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:48:30 App\Jobs\RunTaskJob ...................... 227.31ms DONE
+  2024-08-05 16:49:15 App\Jobs\RunTaskJob ........................... 45s DONE
+  2024-08-05 16:49:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:49:59 App\Jobs\RunTaskJob ........................... 39s DONE
+  2024-08-05 16:50:00 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:50:52 App\Jobs\RunTaskJob ........................... 51s DONE
+  2024-08-05 16:51:00 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:51:50 App\Jobs\RunTaskJob ........................... 50s DONE
+  2024-08-05 16:52:00 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:52:45 App\Jobs\RunTaskJob ........................... 44s DONE
+  2024-08-05 16:52:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:53:35 App\Jobs\RunTaskJob ........................... 44s DONE
+  2024-08-05 16:56:00 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:56:39 App\Jobs\RunTaskJob ........................... 38s DONE
+  2024-08-05 16:56:40 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:57:20 App\Jobs\RunTaskJob ........................... 39s DONE
+  2024-08-05 16:57:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:58:06 App\Jobs\RunTaskJob ........................... 45s DONE
+  2024-08-05 16:58:10 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:58:55 App\Jobs\RunTaskJob ........................... 44s DONE
+  2024-08-05 16:59:00 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 16:59:50 App\Jobs\RunTaskJob ........................... 49s DONE
+  2024-08-05 17:01:10 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:02:10 App\Jobs\RunTaskJob ............................ 1m DONE
+  2024-08-05 17:02:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:03:09 App\Jobs\RunTaskJob ........................... 48s DONE
+  2024-08-05 17:03:10 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:03:53 App\Jobs\RunTaskJob ........................... 43s DONE
+  2024-08-05 17:04:00 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:04:44 App\Jobs\RunTaskJob ........................... 44s DONE
+  2024-08-05 17:04:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:05:34 App\Jobs\RunTaskJob ........................... 43s DONE
+  2024-08-05 17:05:40 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:06:28 App\Jobs\RunTaskJob ........................... 47s DONE
+  2024-08-05 17:06:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:07:36 App\Jobs\RunTaskJob ......................... 1m 5s DONE
+  2024-08-05 17:07:40 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:08:38 App\Jobs\RunTaskJob ........................... 58s DONE
+  2024-08-05 17:08:40 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:09:30 App\Jobs\RunTaskJob ........................... 49s DONE
+  2024-08-05 17:09:32 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:10:17 App\Jobs\RunTaskJob ........................... 45s DONE
+  2024-08-05 17:10:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:11:07 App\Jobs\RunTaskJob ........................... 46s DONE
+  2024-08-05 17:11:10 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:11:59 App\Jobs\RunTaskJob ........................... 48s DONE
+  2024-08-05 17:12:00 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:12:41 App\Jobs\RunTaskJob ........................... 40s DONE
+  2024-08-05 17:12:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:13:19 App\Jobs\RunTaskJob ........................... 29s DONE
+  2024-08-05 17:13:21 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:14:05 App\Jobs\RunTaskJob ........................... 44s DONE
+  2024-08-05 17:14:10 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:14:59 App\Jobs\RunTaskJob ........................... 48s DONE
+  2024-08-05 17:15:00 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:15:43 App\Jobs\RunTaskJob ........................... 42s DONE
+  2024-08-05 17:15:51 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:17:22 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:17:22 App\Jobs\RunTaskJob ....................... 16.63ms FAIL
+  2024-08-05 17:18:01 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:18:48 App\Jobs\RunTaskJob ........................... 46s DONE
+  2024-08-05 17:19:40 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:20:24 App\Jobs\RunTaskJob ........................... 43s DONE
+  2024-08-05 17:21:40 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:23:05 App\Jobs\RunTaskJob ........................ 1m 24s DONE
+  2024-08-05 17:23:11 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:24:33 App\Jobs\RunTaskJob ........................ 1m 22s DONE
+  2024-08-05 17:25:11 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:26:05 App\Jobs\RunTaskJob ........................... 54s DONE
+  2024-08-05 17:26:11 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:27:00 App\Jobs\RunTaskJob ........................... 48s DONE
+  2024-08-05 17:27:01 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:27:52 App\Jobs\RunTaskJob ........................... 51s DONE
+  2024-08-05 17:28:01 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:29:00 App\Jobs\RunTaskJob ........................... 59s DONE
+  2024-08-05 17:34:41 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:36:11 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:36:11 App\Jobs\RunTaskJob ....................... 14.65ms FAIL
+  2024-08-05 17:36:24 App\Jobs\RunTaskJob ........................ 1m 43s DONE
+  2024-08-05 17:36:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:37:41 App\Jobs\RunTaskJob ........................ 1m 10s DONE
+  2024-08-05 17:37:43 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:39:14 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:39:14 App\Jobs\RunTaskJob ........................ 9.29ms FAIL
+  2024-08-05 17:39:26 App\Jobs\RunTaskJob ........................ 1m 43s DONE
+  2024-08-05 17:47:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:48:44 App\Jobs\RunTaskJob ........................ 1m 24s DONE
+  2024-08-05 17:48:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:50:06 App\Jobs\RunTaskJob ........................ 1m 15s DONE
+  2024-08-05 17:50:11 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 17:51:24 App\Jobs\RunTaskJob ........................ 1m 12s DONE
+  2024-08-05 18:05:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-05 18:06:11 App\Jobs\RunTaskJob ........................... 40s DONE
+  2024-08-06 03:52:31 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 03:53:53 App\Jobs\RunTaskJob ........................ 1m 22s DONE
+  2024-08-06 03:54:01 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 03:55:06 App\Jobs\RunTaskJob ......................... 1m 4s DONE
+  2024-08-06 03:55:10 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 03:56:15 App\Jobs\RunTaskJob ......................... 1m 5s DONE
+  2024-08-06 03:56:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 03:57:25 App\Jobs\RunTaskJob ......................... 1m 5s DONE
+  2024-08-06 03:57:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 03:58:33 App\Jobs\RunTaskJob ......................... 1m 2s DONE
+  2024-08-06 03:58:40 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 03:59:44 App\Jobs\RunTaskJob ......................... 1m 3s DONE
+  2024-08-06 03:59:51 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:01:22 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:01:22 App\Jobs\RunTaskJob ....................... 11.79ms FAIL
+  2024-08-06 04:20:28 App\Jobs\RunTaskJob ....................... 20m 37s DONE
+  2024-08-06 04:20:29 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:20:49 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:20:59 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:21:20 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:21:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:21:41 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:21:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:22:11 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:22:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:22:40 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:22:51 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:23:11 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:23:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:23:40 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:23:51 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:24:11 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:24:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:24:40 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:24:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:25:10 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:25:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:25:41 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:25:51 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:26:11 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:26:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:26:41 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:26:51 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:27:11 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:27:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:27:41 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:27:51 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:28:11 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:28:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:28:41 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:28:51 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:29:11 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:29:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:29:41 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:29:51 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:30:11 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:30:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:30:41 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:30:51 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:31:11 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:31:21 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:31:41 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:31:51 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:32:12 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:32:21 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:32:41 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:32:51 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:33:12 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:33:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:33:40 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:33:51 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:34:11 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:34:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:34:40 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:34:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:35:11 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:35:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:35:40 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:35:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:36:10 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:36:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:36:40 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:36:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:37:10 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:37:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:37:40 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:37:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:38:11 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:38:13 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:38:34 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:38:43 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:39:03 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:39:11 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:39:31 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:39:41 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:40:01 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:40:11 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:40:31 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:40:41 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:41:01 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:41:11 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:41:31 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:41:41 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:42:01 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:42:10 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:42:30 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:42:40 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:43:00 App\Jobs\RunTaskJob ........................... 20s DONE
+  2024-08-06 04:43:10 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:43:17 App\Jobs\RunTaskJob ............................ 6s DONE
+  2024-08-06 04:43:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:43:20 App\Jobs\RunTaskJob ...................... 222.08ms DONE
+  2024-08-06 04:43:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:44:13 App\Jobs\RunTaskJob ........................... 42s DONE
+  2024-08-06 04:44:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:44:25 App\Jobs\RunTaskJob ............................ 4s DONE
+  2024-08-06 04:44:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:44:50 App\Jobs\RunTaskJob ........................... 19s DONE
+  2024-08-06 04:45:01 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 04:46:04 App\Jobs\RunTaskJob ......................... 1m 3s DONE
+  2024-08-06 05:03:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 05:04:26 App\Jobs\RunTaskJob ......................... 1m 5s DONE
+  2024-08-06 05:04:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 05:05:35 App\Jobs\RunTaskJob ......................... 1m 4s DONE
+  2024-08-06 05:05:41 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 05:06:45 App\Jobs\RunTaskJob ......................... 1m 3s DONE
+  2024-08-06 05:06:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 05:07:54 App\Jobs\RunTaskJob ......................... 1m 4s DONE
+  2024-08-06 05:08:00 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 05:09:05 App\Jobs\RunTaskJob ......................... 1m 5s DONE
+  2024-08-06 05:12:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 05:13:32 App\Jobs\RunTaskJob ......................... 1m 1s DONE
+  2024-08-06 05:13:34 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 05:14:36 App\Jobs\RunTaskJob ......................... 1m 2s DONE
+  2024-08-06 05:14:41 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 05:15:42 App\Jobs\RunTaskJob ......................... 1m 1s DONE
+  2024-08-06 06:12:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:13:29 App\Jobs\RunTaskJob ........................... 39s DONE
+  2024-08-06 06:13:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:14:45 App\Jobs\RunTaskJob ........................ 1m 14s DONE
+  2024-08-06 06:17:11 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:18:13 App\Jobs\RunTaskJob ......................... 1m 2s DONE
+  2024-08-06 06:19:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:20:52 App\Jobs\RunTaskJob ......................... 1m 2s DONE
+  2024-08-06 06:21:00 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:22:06 App\Jobs\RunTaskJob ......................... 1m 5s DONE
+  2024-08-06 06:22:10 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:23:14 App\Jobs\RunTaskJob ......................... 1m 4s DONE
+  2024-08-06 06:23:16 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:24:20 App\Jobs\RunTaskJob ......................... 1m 4s DONE
+  2024-08-06 06:24:22 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:25:10 App\Jobs\RunTaskJob ........................... 48s DONE
+  2024-08-06 06:25:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:26:01 App\Jobs\RunTaskJob ........................... 41s DONE
+  2024-08-06 06:26:10 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:26:56 App\Jobs\RunTaskJob ........................... 46s DONE
+  2024-08-06 06:27:00 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:28:11 App\Jobs\RunTaskJob ........................ 1m 10s DONE
+  2024-08-06 06:31:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:33:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:33:20 App\Jobs\RunTaskJob ....................... 19.61ms FAIL
+  2024-08-06 06:33:20 App\Jobs\RunTaskJob ........................ 1m 30s DONE
+  2024-08-06 06:33:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:34:19 App\Jobs\RunTaskJob ........................... 48s DONE
+  2024-08-06 06:34:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:35:11 App\Jobs\RunTaskJob ........................... 50s DONE
+  2024-08-06 06:35:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:36:47 App\Jobs\RunTaskJob ........................ 1m 27s DONE
+  2024-08-06 06:36:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:37:46 App\Jobs\RunTaskJob ........................... 55s DONE
+  2024-08-06 06:37:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:38:30 App\Jobs\RunTaskJob ........................... 40s DONE
+  2024-08-06 06:38:40 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:39:21 App\Jobs\RunTaskJob ........................... 41s DONE
+  2024-08-06 06:39:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:40:17 App\Jobs\RunTaskJob ........................... 47s DONE
+  2024-08-06 06:45:00 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:46:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:46:30 App\Jobs\RunTaskJob ....................... 16.63ms FAIL
+  2024-08-06 06:47:36 App\Jobs\RunTaskJob ........................ 2m 36s DONE
+  2024-08-06 06:47:40 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:48:22 App\Jobs\RunTaskJob ........................... 41s DONE
+  2024-08-06 06:48:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:49:14 App\Jobs\RunTaskJob ........................... 43s DONE
+  2024-08-06 06:49:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:50:00 App\Jobs\RunTaskJob ........................... 39s DONE
+  2024-08-06 06:50:00 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:50:41 App\Jobs\RunTaskJob ........................... 41s DONE
+  2024-08-06 06:50:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:51:29 App\Jobs\RunTaskJob ........................... 38s DONE
+  2024-08-06 06:51:31 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:52:11 App\Jobs\RunTaskJob ........................... 40s DONE
+  2024-08-06 06:54:31 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:56:01 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:56:01 App\Jobs\RunTaskJob ....................... 12.49ms FAIL
+  2024-08-06 06:56:38 App\Jobs\RunTaskJob ......................... 2m 6s DONE
+  2024-08-06 06:56:40 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:58:10 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 06:58:10 App\Jobs\RunTaskJob ....................... 16.61ms FAIL
+  2024-08-06 06:59:48 App\Jobs\RunTaskJob ......................... 3m 7s DONE
+  2024-08-06 06:59:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:01:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:01:20 App\Jobs\RunTaskJob ....................... 20.86ms FAIL
+  2024-08-06 07:02:50 App\Jobs\RunTaskJob ........................ 2m 59s DONE
+  2024-08-06 07:03:00 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:04:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:04:30 App\Jobs\RunTaskJob ....................... 10.15ms FAIL
+  2024-08-06 07:05:59 App\Jobs\RunTaskJob ........................ 2m 59s DONE
+  2024-08-06 07:06:00 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:07:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:07:30 App\Jobs\RunTaskJob ....................... 15.46ms FAIL
+  2024-08-06 07:08:23 App\Jobs\RunTaskJob ........................ 2m 23s DONE
+  2024-08-06 07:08:26 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:09:56 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:09:56 App\Jobs\RunTaskJob ........................ 9.26ms FAIL
+  2024-08-06 07:10:48 App\Jobs\RunTaskJob ........................ 2m 22s DONE
+  2024-08-06 07:23:00 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:23:41 App\Jobs\RunTaskJob ........................... 40s DONE
+  2024-08-06 07:23:51 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:24:30 App\Jobs\RunTaskJob ........................... 39s DONE
+  2024-08-06 07:24:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:26:00 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:26:00 App\Jobs\RunTaskJob ........................ 6.03ms FAIL
+  2024-08-06 07:26:56 App\Jobs\RunTaskJob ........................ 2m 26s DONE
+  2024-08-06 07:26:58 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:28:28 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:28:28 App\Jobs\RunTaskJob ....................... 15.80ms FAIL
+  2024-08-06 07:29:11 App\Jobs\RunTaskJob ........................ 2m 13s DONE
+  2024-08-06 07:29:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:30:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:30:50 App\Jobs\RunTaskJob ....................... 14.13ms FAIL
+  2024-08-06 07:31:40 App\Jobs\RunTaskJob ........................ 2m 20s DONE
+  2024-08-06 07:31:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:33:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:33:20 App\Jobs\RunTaskJob ....................... 25.17ms FAIL
+  2024-08-06 07:34:07 App\Jobs\RunTaskJob ........................ 2m 17s DONE
+  2024-08-06 07:34:10 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:35:40 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:35:40 App\Jobs\RunTaskJob ........................ 8.73ms FAIL
+  2024-08-06 07:36:27 App\Jobs\RunTaskJob ........................ 2m 16s DONE
+  2024-08-06 07:36:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:38:00 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:38:00 App\Jobs\RunTaskJob ....................... 11.51ms FAIL
+  2024-08-06 07:38:48 App\Jobs\RunTaskJob ........................ 2m 17s DONE
+  2024-08-06 07:38:51 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:40:21 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:40:21 App\Jobs\RunTaskJob ........................ 6.84ms FAIL
+  2024-08-06 07:41:54 App\Jobs\RunTaskJob ......................... 3m 3s DONE
+  2024-08-06 07:42:00 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:43:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:43:30 App\Jobs\RunTaskJob ........................ 7.42ms FAIL
+  2024-08-06 07:45:08 App\Jobs\RunTaskJob ......................... 3m 7s DONE
+  2024-08-06 07:45:11 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:46:41 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:46:41 App\Jobs\RunTaskJob ....................... 25.36ms FAIL
+  2024-08-06 07:48:51 App\Jobs\RunTaskJob ........................ 3m 39s DONE
+  2024-08-06 07:49:01 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:50:31 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:50:31 App\Jobs\RunTaskJob ....................... 18.45ms FAIL
+  2024-08-06 07:52:41 App\Jobs\RunTaskJob ........................ 3m 40s DONE
+  2024-08-06 07:52:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:54:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:54:20 App\Jobs\RunTaskJob ........................ 6.32ms FAIL
+  2024-08-06 07:56:31 App\Jobs\RunTaskJob ........................ 3m 40s DONE
+  2024-08-06 07:56:40 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:58:10 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 07:58:10 App\Jobs\RunTaskJob ........................ 8.77ms FAIL
+  2024-08-06 08:00:21 App\Jobs\RunTaskJob ........................ 3m 41s DONE
+  2024-08-06 08:01:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 08:03:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 08:03:20 App\Jobs\RunTaskJob ....................... 14.07ms FAIL
+  2024-08-06 08:22:10 App\Jobs\RunTaskJob ....................... 20m 20s DONE
+  2024-08-06 08:22:12 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 08:23:12 App\Jobs\RunTaskJob ........................... 59s DONE
+  2024-08-06 08:26:10 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 08:27:40 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 08:27:40 App\Jobs\RunTaskJob ....................... 28.18ms FAIL
+  2024-08-06 08:50:37 App\Jobs\RunTaskJob ....................... 24m 26s DONE
+  2024-08-06 08:50:39 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 08:52:09 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 08:52:09 App\Jobs\RunTaskJob ....................... 23.96ms FAIL
+  2024-08-06 08:58:14 App\Jobs\RunTaskJob ........................ 7m 35s DONE
+  2024-08-06 09:02:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 09:02:30 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 09:04:01 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 09:04:01 App\Jobs\RunTaskJob ....................... 23.05ms FAIL
+  2024-08-06 09:04:01 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 09:04:01 App\Jobs\RunTaskJob ........................ 6.91ms FAIL
+  2024-08-06 09:10:05 App\Jobs\RunTaskJob ........................ 7m 34s DONE
+  2024-08-06 09:10:10 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 09:10:18 App\Jobs\RunTaskJob ........................ 7m 48s DONE
+  2024-08-06 09:10:20 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 09:11:40 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 09:11:40 App\Jobs\RunTaskJob ....................... 34.74ms FAIL
+  2024-08-06 09:11:50 App\Jobs\RunTaskJob ............................ RUNNING
+  2024-08-06 09:11:50 App\Jobs\RunTaskJob ....................... 19.21ms FAIL
+  2024-08-06 09:17:22 App\Jobs\RunTaskJob ........................ 7m 12s DONE
+  2024-08-06 09:17:26 App\Jobs\RunTaskJob ......................... 7m 5s DONE

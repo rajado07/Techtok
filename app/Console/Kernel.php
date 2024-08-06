@@ -18,7 +18,7 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         $schedule->command('run:task')->everyTenSeconds();
-        $schedule->command('appium:check-and-start-fastapi')->everyFiveMinutes();
+        // $schedule->command('appium:check-and-start-fastapi')->everyMinute();
         $schedule->command('usb:check-connections-fastapi')->everyMinute();
     }
 

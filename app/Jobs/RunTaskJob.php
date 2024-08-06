@@ -32,7 +32,7 @@ class RunTaskJob implements ShouldQueue
         Log::info('RunTaskJob started for task ID and device ID:', [
             'task_id' => $this->task['id'],
             'device_id' => $this->device->id,
-            'script_name' => $this->task['script_name']
+            'script_name' => $this->task['script_name'],
         ]);
 
         $taskData = $this->task;

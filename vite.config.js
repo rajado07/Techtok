@@ -144,7 +144,34 @@ export default defineConfig({
 
                 // Upload
                 'resources/js/pages/uploads/task.js',
+                'resources/js/pages/uploads/exception.js',
 
+                // Engagements
+                'resources/js/pages/engagements/dashboard.js',
+                'resources/js/pages/engagements/views.js',
+                'resources/js/pages/engagements/comments.js',
+
+                // Live Streaming
+                'resources/js/pages/live/comments.js',
+                'resources/js/pages/live/views.js',
+
+                // Devices
+                'resources/js/pages/devices/manage.js',
+                'resources/js/pages/devices/groups.js',
+
+                // Channels
+                'resources/js/pages/channels/channel.js',
+
+                // Brands
+                'resources/js/pages/brands/brand.js',
+
+                // Comments
+                'resources/js/pages/comments/comment-categories.js',
+                'resources/js/pages/comments/comment-list.js',
+
+                // Actions
+                'resources/js/pages/actions/cron.js',
+                'resources/js/pages/actions/log.js',
 
             ],
             refresh: true,
