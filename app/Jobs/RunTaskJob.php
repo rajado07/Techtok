@@ -3,6 +3,7 @@
 namespace App\Jobs;
 
 use App\Models\Device;
+use App\Models\DeviceGroup;
 use App\Models\EngagementComment;
 use App\Models\LiveView;
 use App\Models\ProfileAndCommentUsage;
@@ -20,11 +21,20 @@ class RunTaskJob implements ShouldQueue
 
     protected $task;
     protected $device;
+    protected $fastApiBaseUrl;
 
     public function __construct(array $task, Device $device)
     {
         $this->task = $task;
         $this->device = $device;
+
+        // Fetch the fast_api_base_url from the related DeviceGroup
+        $deviceGroup = DeviceGroup::find($device->device_group_id);
+        if ($deviceGroup) {
+            $this->fastApiBaseUrl = rtrim($deviceGroup->fast_api_url, '/');
+        } else {
+            $this->fastApiBaseUrl = 'http://127.0.0.1:8000'; // Default base URL if not found
+        }
     }
 
     public function handle()
@@ -38,8 +48,11 @@ class RunTaskJob implements ShouldQueue
         $taskData = $this->task;
         $taskData['device'] = $this->device->toArray();
 
+        $fullApiUrl = $this->fastApiBaseUrl . '/run-task';
+        Log::info('Making request to FastAPI', ['url' => $fullApiUrl]);
+
         try {
-            $response = Http::timeout(3300)->post('http://127.0.0.1:8000/run-task', $taskData);
+            $response = Http::timeout(3300)->post($fullApiUrl, $taskData);
 
             if ($response->successful()) {
                 Log::info('Request to FastAPI successful', [
@@ -48,6 +61,9 @@ class RunTaskJob implements ShouldQueue
                 ]);
 
                 $deviceResponse = $response->json();
+
+                // Tambahkan log untuk memastikan struktur respons
+                // Log::info('Response from FastAPI', ['response' => $deviceResponse]);
 
                 $device = Device::find($deviceResponse['device_id'] ?? null);
                 if ($device) {
@@ -61,7 +77,6 @@ class RunTaskJob implements ShouldQueue
                 if ($deviceResponse['task_type'] == 'live_view_shopee' || $deviceResponse['task_type'] == 'live_view_tiktok') {
                     $this->updateLiveViewCount($deviceResponse);
                 }
-
             } else {
                 $this->handleFailedResponse($response);
             }
@@ -110,5 +125,4 @@ class RunTaskJob implements ShouldQueue
             'error' => $e->getMessage(),
         ]);
     }
-
 }

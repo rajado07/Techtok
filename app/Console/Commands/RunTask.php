@@ -226,7 +226,19 @@ class RunTask extends Command
     private function getScriptNameForTask($task)
     {
         return match (get_class($task)) {
-            LiveComment::class => $task->profile == 'single' ? 'live_comment_single' : 'live_comment_multi',
+            LiveComment::class => match ($task->profile) {
+                'single' => match ($task->channel_id) {
+                    1 => 'live_comment_single_shopee',
+                    2 => 'live_comment_single_tiktok',
+                    default => 'live_comment_single_unknown',
+                },
+                'multi' => match ($task->channel_id) {
+                    1 => 'live_comment_multi_shopee',
+                    2 => 'live_comment_multi_tiktok',
+                    default => 'live_comment_multi_unknown',
+                },
+                default => 'live_comment_unknown',
+            },
             LiveView::class => match ($task->channel_id) {
                 1 => 'live_view_shopee',
                 2 => 'live_view_tiktok',
@@ -289,7 +301,7 @@ class RunTask extends Command
     private function commentToUse($task, $device, $profile, $scriptName)
     {
         $commentCategoryId = $task->comment_category_id;
-        $commentLimit = $scriptName === 'live_comment_single' ? ($task->comment ?? 1) : 1;
+        $commentLimit = in_array($scriptName, ['live_comment_single_shopee', 'live_comment_single_tiktok']) ? ($task->comment ?? 1) : 1;
 
         $comments = Comment::where('comment_category_id', $commentCategoryId)->get();
 
@@ -354,8 +366,10 @@ class RunTask extends Command
     private function shouldUseProfile($scriptName)
     {
         return in_array($scriptName, [
-            'live_comment_single',
-            'live_comment_multi',
+            'live_comment_single_tiktok',
+            'live_comment_single_shopee',
+            'live_comment_multi_tiktok',
+            'live_comment_multi_shopee',
             'engagement_view_home',
             'engagement_tiktok',
         ]);
@@ -364,8 +378,10 @@ class RunTask extends Command
     private function shouldUseComments($scriptName)
     {
         return in_array($scriptName, [
-            'live_comment_single',
-            'live_comment_multi',
+            'live_comment_single_tiktok',
+            'live_comment_single_shopee',
+            'live_comment_multi_tiktok',
+            'live_comment_multi_shopee',
             'engagement_tiktok',
         ]);
     }
