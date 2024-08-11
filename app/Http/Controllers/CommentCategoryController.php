@@ -41,7 +41,6 @@ class CommentCategoryController extends Controller
         } catch (\Exception $e) {
             return response()->json(['message' => 'Failed : ' . $e->getMessage(), 'type' => 'error']);
         }
-
     }
 
     public function show(CommentCategory $commentCategory)
@@ -86,7 +85,6 @@ class CommentCategoryController extends Controller
             } else {
                 return response()->json(['message' => 'No changes made', 'type' => 'warning']);
             }
-
         } catch (\Exception $e) {
             return response()->json(['message' => 'Failed : ' . $e->getMessage(), 'type' => 'error']);
         }
@@ -95,10 +93,16 @@ class CommentCategoryController extends Controller
     public function destroy($id)
     {
         try {
+            // Temukan kategori komentar
             $destroy = CommentCategory::findOrFail($id);
+
+            // Hapus semua komentar yang memiliki comment_category_id terkait
+            $destroy->comments()->delete();
+
+            // Hapus kategori komentar
             $destroy->delete();
 
-            return response()->json(['message' => 'Category Comment Deleted Sucessfully', 'type' => 'success']);
+            return response()->json(['message' => 'Category Comment Deleted Successfully', 'type' => 'success']);
         } catch (\Exception $e) {
             return response()->json(['message' => 'Failed : ' . $e->getMessage(), 'type' => 'error']);
         }
@@ -144,11 +148,10 @@ class CommentCategoryController extends Controller
                     'id' => $commentCategory->id,
                     'name' => $commentCategory->name,
                     'brand_id' => $commentCategory->brand_id,
-                    'type' => $commentCategory->type ?? 'N/A'  
+                    'type' => $commentCategory->type ?? 'N/A'
                 ];
             });
 
         return response()->json($commentCategories);
     }
-
 }

@@ -14,9 +14,46 @@
         text-align: center;
         margin: 2rem 0;
     }
+    
     &.dz-started {
         .dz-message {
             display: none;
         }
+    }
+
+    .dz-preview {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px;
+        border: 1px solid #e9ecef;
+        border-radius: 4px;
+        background-color: #f8f9fa;
+        margin-bottom: 10px;
+    }
+
+    .dz-image i {
+        margin-right: 15px;
+        font-size: 48px;
+        color: #28a745; // Warna hijau untuk ikon Excel
+    }
+
+    .dz-details {
+        flex-grow: 1;
+    }
+
+    .dz-filename {
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .dz-remove a {
+        color: #d9534f;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .dz-remove a:hover {
+        text-decoration: underline;
     }
 }

@@ -52,6 +52,7 @@ $(document).ready(() => {
                         <i class="ri-settings-4-line"></i>
                       </a>
                       <ul class="dropdown-menu dropdown-menu-animated">
+                        <li><a class="dropdown-item action-reboot" data-id="${row.id}" href="#"><i class="ri-restart-line"></i> Reboot</a></li>
                         <li><a class="dropdown-item action-edit" data-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editModal" href="#"><i class="ri-eye-line"></i> View Devices </a></li>
                         <li><a class="dropdown-item action-edit" data-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editModal" href="#" onclick="getBrands('editModal');"><i class="ri-settings-3-line"></i> Edit</a></li>
                         <li><a class="dropdown-item action-delete" data-id="${row.id}" href="#"><i class="ri-delete-bin-2-line"></i> Delete</a></li>
@@ -111,6 +112,46 @@ $(document).ready(() => {
           editRow(rowId);
           loadDevice(rowId);
       });
+    }
+
+    function rebootAction() {
+      $(document).on('click', '.action-reboot', function () {
+        const rowId = $(this).data('id');
+        updateDeviceStatus('group', rowId, '4');
+      });
+    }
+  
+    // Action
+  
+    async function updateDeviceStatus(type, ids, status) {
+      // Pastikan IDs adalah array, jika tidak ubah menjadi array
+      if (!Array.isArray(ids)) {
+        ids = [ids];
+      }
+  
+      try {
+        const response = await fetch('/devices/device/update-status', {
+          method: "POST",
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-Token': csrfToken,
+          },
+          body: JSON.stringify({
+            type: type,
+            ids: ids,
+            status: status,
+          }),
+        });
+  
+        const data = await response.json();
+        initialize.toast(data); // Panggil fungsi toast dengan data response
+  
+      } catch (error) {
+        initialize.toast({
+          message: 'Failed: ' + error.message,
+          type: 'error'
+        }); // Tampilkan error jika terjadi kesalahan
+      }
     }
     
      // Action
@@ -307,6 +348,7 @@ $(document).ready(() => {
         // Action
         deleteAction();
         editAction();
+        rebootAction();
 
     }
     init();

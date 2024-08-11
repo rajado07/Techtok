@@ -1,10 +1,7 @@
 import 'flatpickr/dist/flatpickr.js';
-
 import toastr from 'toastr';
-
 import tippy from 'tippy.js';
 import 'tippy.js/dist/tippy.css'; // optional for styling
-
 import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 
@@ -91,11 +88,37 @@ export default (function ($) {
     window.requestAnimationFrame(step);
   }
 
+  function dropzone(selector) {
+    Dropzone.autoDiscover = false;
+
+    return new Dropzone(selector, {
+      url: "/your-upload-endpoint", // Ganti dengan endpoint Anda
+      maxFilesize: 2, // Maksimal ukuran file dalam MB
+      acceptedFiles: ".xlsx,.xls,.csv", // Format file yang diizinkan
+      addRemoveLinks: true,
+      headers: {
+        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+      },
+      init: function () {
+        this.on("success", function (file, response) {
+          console.log("File uploaded successfully:", response);
+          // Lakukan sesuatu setelah berhasil mengunggah
+        });
+
+        this.on("error", function (file, errorMessage) {
+          console.log("File upload error:", errorMessage);
+          // Tangani error pengunggahan
+        });
+      }
+    });
+  }
+
   const initialise = {
     dateTimePicker,
     toolTip,
     toast, 
     animateCounter,
+    dropzone,
 
   };
 

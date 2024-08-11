@@ -35,6 +35,7 @@ $(document).ready(() => {
           { title: "Total Profile", data: "total_profile" },
           { title: "Appium Server Status", data: "appium_server_status" },
           { title: "USB Status", data: "usb_connection_status" },
+          { title: "Last Reboot", data: "last_reboot" },
           { title: "Action", defaultContent: '' }
         ],
         columnDefs: [
@@ -50,10 +51,10 @@ $(document).ready(() => {
           },
           {
             targets: 8, // Target kolom status
-            render: function(data, type, row) {
+            render: function (data, type, row) {
               const statusBadge = dataTableHelper.translateStatusDevice(data);
               const message = row.message;
-  
+
               if (message && message.trim() !== '') {
                 return `<div class="status-badge" data-tipsy="${message}">${statusBadge}</div>`;
               } else {
@@ -82,6 +83,12 @@ $(document).ready(() => {
           },
           {
             targets: 12,
+            render: function (data, type, row) {
+              return type === 'display' ? dataTableHelper.translateTimestampWithBadge(data) : data;
+            }
+          },
+          {
+            targets: 13,
             orderable: false,
             searchable: false,
             render: function (data, type, row) {
@@ -91,6 +98,7 @@ $(document).ready(() => {
                     <i class="ri-settings-4-line"></i>
                   </a>
                   <ul class="dropdown-menu dropdown-menu-animated">
+                    <li><a class="dropdown-item action-reboot" data-id="${row.id}" href="#"><i class="ri-restart-line"></i> Reboot</a></li>
                     <li><a class="dropdown-item action-edit" data-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editModal" href="#"><i class="ri-settings-3-line"></i> Edit</a></li>
                     <li><a class="dropdown-item action-delete" data-id="${row.id}" href="#"><i class="ri-delete-bin-2-line"></i> Delete</a></li>
                   </ul>
@@ -171,24 +179,24 @@ $(document).ready(() => {
     }, 3000);
   }
 
-  function getUploadStatus() {
+  function getDeviceStatus() {
     fetch('device/status')
       .then(response => response.json())
       .then(newData => {
         // Gunakan animateCounter dengan jQuery untuk memperbarui nilai elemen
-        initialize.animateCounter($('#running'), newData[1] || 0);
-        initialize.animateCounter($('#stopped'), newData[2] || 0);
+        initialize.animateCounter($('#ready'), newData[1] || 0);
+        initialize.animateCounter($('#running'), newData[2] || 0);
         initialize.animateCounter($('#exception'), newData[3] || 0);
-        initialize.animateCounter($('#reboot'), newData[4] || 0);
-        initialize.animateCounter($('#ready'), newData[5] || 0);
+        initialize.animateCounter($('#wait-for-reboot'), newData[4] || 0);
+        initialize.animateCounter($('#reboot'), newData[5] || 0);
         initialize.animateCounter($('#maintenance'), newData[6] || 0);
       })
       .catch(error => console.error('Error updating status:', error));
   }
 
   function periodicallyUpdateStatusCount() {
-    getUploadStatus(); // Memperbarui status segera
-    setInterval(getUploadStatus, 1000); // Kemudian memperbarui status setiap 3 detik
+    getDeviceStatus(); // Memperbarui status segera
+    setInterval(getDeviceStatus, 1000); // Kemudian memperbarui status setiap 3 detik
   }
 
   let selectedData = [];
@@ -225,7 +233,46 @@ $(document).ready(() => {
     });
   }
 
+  function rebootAction() {
+    $(document).on('click', '.action-reboot', function () {
+      const rowId = $(this).data('id');
+      updateDeviceStatus('device', rowId, '4');
+    });
+  }
+
   // Action
+
+  async function updateDeviceStatus(type, ids, status) {
+    // Pastikan IDs adalah array, jika tidak ubah menjadi array
+    if (!Array.isArray(ids)) {
+      ids = [ids];
+    }
+
+    try {
+      const response = await fetch('/devices/device/update-status', {
+        method: "POST",
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRF-Token': csrfToken,
+        },
+        body: JSON.stringify({
+          type: type,
+          ids: ids,
+          status: status,
+        }),
+      });
+
+      const data = await response.json();
+      initialize.toast(data); // Panggil fungsi toast dengan data response
+
+    } catch (error) {
+      initialize.toast({
+        message: 'Failed: ' + error.message,
+        type: 'error'
+      }); // Tampilkan error jika terjadi kesalahan
+    }
+  }
+
   async function deleteRow(id) {
     try {
       const response = await fetch(`device/destroy/${id}`, {
@@ -365,6 +412,7 @@ $(document).ready(() => {
     // Action
     deleteAction();
     editAction();
+    rebootAction();
 
   }
   init();

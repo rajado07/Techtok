@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Maatwebsite\Excel\Facades\Excel;
 use Maatwebsite\Excel\Concerns\ToCollection;
 use Maatwebsite\Excel\Concerns\WithStartRow;
@@ -10,10 +11,12 @@ use Illuminate\Support\Collection;
 use App\Models\Upload;
 use App\Models\Device;
 use App\Models\Account;
+use App\Models\Comment; // Asumsi bahwa model Comment digunakan
 
 class ImportController extends Controller implements ToCollection, WithStartRow
 {
     private $type;
+    private $commentCategoryId; // Tambahkan properti untuk menyimpan comment_category_id
 
     public function import(Request $request)
     {
@@ -21,10 +24,15 @@ class ImportController extends Controller implements ToCollection, WithStartRow
         $validated = $request->validate([
             'file' => 'required|file',
             'type' => 'required|string',
+            'comment_category_id' => 'nullable|integer|exists:comment_categories,id', // Validasi untuk comment_category_id
         ]);
 
         $this->type = $validated['type'];
-        
+
+        if ($this->type === 'comment' && isset($validated['comment_category_id'])) {
+            $this->commentCategoryId = $validated['comment_category_id']; // Simpan comment_category_id
+        }
+
         try {
             Excel::import($this, $request->file('file'));
 
@@ -41,6 +49,8 @@ class ImportController extends Controller implements ToCollection, WithStartRow
             $this->importUploads($rows);
         } elseif ($this->type === 'device') {
             $this->importDevices($rows);
+        } elseif ($this->type === 'comment') {
+            $this->importComments($rows);
         }
     }
 
@@ -61,7 +71,7 @@ class ImportController extends Controller implements ToCollection, WithStartRow
                     'status' => 1,
                 ]);
             } catch (\Exception $e) {
-                \Log::error("Failed to import upload row: " . $e->getMessage());
+                Log::error("Failed to import upload row: " . $e->getMessage());
             }
         }
     }
@@ -78,6 +88,21 @@ class ImportController extends Controller implements ToCollection, WithStartRow
                 'server_port' => $row[5],
                 'total_profile' => $row[6],
             ]);
+        }
+    }
+
+    protected function importComments(Collection $rows)
+    {
+        foreach ($rows as $row) {
+            try {
+                Comment::create([
+                    'comment' => $row[0], // Asumsi kolom 0 berisi komentar
+                    'comment_category_id' => $this->commentCategoryId, // Gunakan comment_category_id yang dikirim melalui request
+                    // Anda bisa menambahkan field lainnya jika diperlukan
+                ]);
+            } catch (\Exception $e) {
+                Log::error("Failed to import comment row: " . $e->getMessage());
+            }
         }
     }
 

@@ -155,6 +155,19 @@
         
         <!-- Start row Status Upload-->
         <div class="row">
+
+            <div class="col-xxl-2 col-sm-6">
+                <div class="card widget-flat">
+                    <div class="card-body">
+                        <div class="float-end mt-1">
+                            <i class="ri-check-line widget-icon text-bg-secondary rounded-circle fs-24"></i>
+                        </div>
+                        <h5 class="text-muted fw-normal mt-0" title="ready">Ready</h5>
+                        <h4 class="my-0 counter" id="ready">0</h4>
+                    </div>
+                </div>
+            </div>
+
             <div class="col-xxl-2 col-sm-6">
                 <div class="card widget-flat">
                     <div class="card-body">
@@ -171,10 +184,10 @@
                 <div class="card widget-flat">
                     <div class="card-body">
                         <div class="float-end mt-1">
-                            <i class="ri-stop-circle-line widget-icon text-bg-danger rounded-circle fs-24"></i>
+                            <i class="ri-spam-2-line widget-icon text-bg-warning rounded-circle fs-24"></i>
                         </div>
-                        <h5 class="text-muted fw-normal mt-0" title="Stopped">Stopped</h5>
-                        <h4 class="my-0 counter" id="stopped">0</h4>
+                        <h5 class="text-muted fw-normal mt-0" title="Exception">Exception</h5>
+                        <h4 class="my-0 counter" id="exception">0</h4>
                     </div>
                 </div>
             </div>
@@ -183,10 +196,10 @@
                 <div class="card widget-flat">
                     <div class="card-body">
                         <div class="float-end mt-1">
-                            <i class="ri-spam-2-line widget-icon text-bg-warning rounded-circle fs-24"></i>
+                            <i class="ri-hourglass-line widget-icon text-bg-info rounded-circle fs-24"></i>
                         </div>
-                        <h5 class="text-muted fw-normal mt-0" title="Exception">Exception</h5>
-                        <h4 class="my-0 counter" id="exception">0</h4>
+                        <h5 class="text-muted fw-normal mt-0" title="Wait For Reboot">Wait For Reboot</h5>
+                        <h4 class="my-0 counter" id="wait-for-reboot">0</h4>
                     </div>
                 </div>
             </div>
@@ -203,17 +216,7 @@
                 </div>
             </div>
 
-            <div class="col-xxl-2 col-sm-6">
-                <div class="card widget-flat">
-                    <div class="card-body">
-                        <div class="float-end mt-1">
-                            <i class="ri-check-line widget-icon text-bg-secondary rounded-circle fs-24"></i>
-                        </div>
-                        <h5 class="text-muted fw-normal mt-0" title="ready">Ready</h5>
-                        <h4 class="my-0 counter" id="ready">0</h4>
-                    </div>
-                </div>
-            </div>
+            
 
             <div class="col-xxl-2 col-sm-6">
                 <div class="card widget-flat">

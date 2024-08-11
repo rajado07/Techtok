@@ -5,6 +5,8 @@ function translateStatus(status) {
     3: '<span class="badge bg-success rounded-pill">Running</span>',
     4: '<span class="badge bg-info rounded-pill">Wait For Stopped</span>',
     5: '<span class="badge bg-danger rounded-pill">Stopped</span>',
+    6: '<span class="badge bg-dark rounded-pill">Completed</span>',
+    
   };
   return statusMap[parseInt(status, 10)] || '<span class="badge bg-dark rounded-pill">Unknown</span>';
 }
@@ -14,6 +16,9 @@ function translateStatusDevice(status) {
     1: '<span class="badge bg-secondary text-light rounded-pill">Ready</span>',
     2: '<span class="badge bg-success rounded-pill">Running</span>',
     3: '<span class="badge bg-warning rounded-pill">Exeption</span>',
+    4: '<span class="badge bg-info rounded-pill">Wait For Reboot</span>',
+    5: '<span class="badge bg-info rounded-pill">Rebooting</span>',
+    6: '<span class="badge bg-warning rounded-pill">Under Maintenance</span>',
   };
   return statusMap[parseInt(status, 10)] || '<span class="badge bg-dark rounded-pill">Unknown</span>';
 }
@@ -35,6 +40,31 @@ function translateStatusLog(status) {
   return statusMap[status] || '<span class="badge bg-dark rounded-pill">Unknown</span>';
 }
 
+function translateTimestampWithBadge(timestamp) {
+  const currentTime = new Date();
+  const timestampTime = new Date(timestamp);
+  const diff = Math.abs(currentTime - timestampTime); // Selisih waktu dalam milidetik
+
+  // Hitung hari, jam, dan menit
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+  // Buat string hasil
+  let result = '';
+  if (days > 0) {
+    result += `${days} day${days > 1 ? 's' : ''}, `;
+  }
+  if (hours > 0 || days > 0) {
+    result += `${hours} hour${hours > 1 ? 's' : ''}, `;
+  }
+  result += `${minutes} minute${minutes > 1 ? 's' : ''} ago`;
+
+  // Buat badge
+  const badge = `<span class="badge bg-info rounded-pill">${result}</span>`;
+
+  return badge;
+}
 
 function shortenText(data, maxLength = 50) {
   if (data && data.length > maxLength) {
@@ -104,6 +134,7 @@ export default {
   translateStatusDevice,
   translateStatusAppiumServer,
   translateStatusLog,
+  translateTimestampWithBadge,
   shortenText,
   formatSchedule,
   checkAll,

@@ -43,8 +43,6 @@ class DeviceGroupController extends Controller
 
             return response()->json(['message' => 'Group Added Successfully', 'type' => 'success']);
         } catch (\Exception $e) {
-            // Log exception
-            \Log::error($e->getMessage());
             return response()->json(['message' => 'Failed: ' . $e->getMessage(), 'type' => 'error']);
         }
     }

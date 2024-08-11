@@ -8,9 +8,9 @@ use App\Models\DeviceGroup;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Log;
 
-class CheckAndStartAppiumServerFastApi extends Command
+class CheckAndStartAppiumServer extends Command
 {
-    protected $signature = 'appium:check-and-start-fastapi';
+    protected $signature = 'run:check-and-start-appium-server';
     protected $description = 'Check and start Appium server through FastAPI';
 
     public function __construct()

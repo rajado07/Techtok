@@ -22,7 +22,7 @@ class DeviceController extends Controller
 
 
     public function store(Request $request)
-    {   
+    {
         try {
             $validatedData = $request->validate([
                 'no_hp' => 'required|string',
@@ -37,19 +37,18 @@ class DeviceController extends Controller
             $devices = new Device;
             $devices->no_hp = $validatedData['no_hp'];
             $devices->name = $validatedData['name'];
-            $devices->type = $validatedData['type']; 
+            $devices->type = $validatedData['type'];
             $devices->serial_number = $validatedData['serial_number'];
-            $devices->system_port = $validatedData['system_port']; 
+            $devices->system_port = $validatedData['system_port'];
             $devices->server_port = $validatedData['server_port'];
             $devices->total_profile = $validatedData['total_profile'];
             $devices->status = 1; // Set status menjadi ready
             $devices->save();
 
-            return response()->json(['message' => 'Device Added Sucessfully','type' => 'success']);
+            return response()->json(['message' => 'Device Added Sucessfully', 'type' => 'success']);
         } catch (\Exception $e) {
-            return response()->json(['message' => 'Failed : ' . $e->getMessage(), 'type' => 'error' ]);
+            return response()->json(['message' => 'Failed : ' . $e->getMessage(), 'type' => 'error']);
         }
-
     }
 
 
@@ -70,14 +69,14 @@ class DeviceController extends Controller
             'serial_number' => $device->serial_number,
             'system_port' => $device->system_port,
             'server_port' => $device->server_port,
-            'total_profile' => $device->total_profile,    
+            'total_profile' => $device->total_profile,
         ];
         return response()->json($data);
     }
 
-    
-    public function update(Request $request )
-    {   
+
+    public function update(Request $request)
+    {
         $id = $request->input('id');
 
         try {
@@ -91,7 +90,7 @@ class DeviceController extends Controller
                 'total_profile' => 'required|integer',
             ]);
 
-            $devices = Device::findOrFail($id); 
+            $devices = Device::findOrFail($id);
 
             $devices->fill($validatedData);
 
@@ -101,7 +100,6 @@ class DeviceController extends Controller
             } else {
                 return response()->json(['message' => 'No changes made', 'type' => 'warning']);
             }
-
         } catch (\Exception $e) {
             return response()->json(['message' => 'Failed : ' . $e->getMessage(), 'type' => 'error']);
         }
@@ -113,10 +111,10 @@ class DeviceController extends Controller
         try {
             $device = Device::findOrFail($id);
             $device->delete();
-    
-            return response()->json(['message' => 'Device Deleted Sucessfully', 'type' => 'success' ]);
+
+            return response()->json(['message' => 'Device Deleted Sucessfully', 'type' => 'success']);
         } catch (\Exception $e) {
-            return response()->json(['message' => 'Failed : ' . $e->getMessage() , 'type' => 'error']);
+            return response()->json(['message' => 'Failed : ' . $e->getMessage(), 'type' => 'error']);
         }
     }
 
@@ -140,6 +138,7 @@ class DeviceController extends Controller
                     'appium_server_status' => $device->appium_server_status,
                     'appium_server_message' => $device->appium_server_message,
                     'usb_connection_status' => $device->usb_connection_status,
+                    'last_reboot' => $device->last_reboot,
                 ];
             });
         return response()->json($devices);
@@ -149,16 +148,16 @@ class DeviceController extends Controller
     public function getDevicesStatus()
     {
         $statusCounts = Device::select('status', DB::raw('count(*) as total'))
-                        ->whereBetween('status', [1, 7]) 
-                        ->groupBy('status')
-                        ->get()
-                        ->keyBy('status')
-                        ->map(function($item) {
-                            return $item->total;
-                        });
+            ->whereBetween('status', [1, 7])
+            ->groupBy('status')
+            ->get()
+            ->keyBy('status')
+            ->map(function ($item) {
+                return $item->total;
+            });
 
         // Memastikan semua status dari 1 sampai 6 ada dalam hasil, meski jumlahnya 0
-        $allStatusCounts = collect(range(1, 6))->mapWithKeys(function($status) use ($statusCounts) {
+        $allStatusCounts = collect(range(1, 6))->mapWithKeys(function ($status) use ($statusCounts) {
             return [$status => $statusCounts->get($status, 0)];
         });
 
@@ -166,7 +165,7 @@ class DeviceController extends Controller
     }
 
     public function getDeviceAvailbleToAssignByType($type)
-    {   
+    {
         $query = Device::select('id', 'no_hp', 'type', 'device_group_id')->whereNull('device_group_id');
 
         if ($type !== 'all') {
@@ -174,15 +173,63 @@ class DeviceController extends Controller
         }
 
         $devices = $query->get();
-        
+
         return response()->json($devices);
     }
 
     public function getDevicesByGroupId($id)
-    {   
+    {
         $devices = Device::where('device_group_id', $id)->get();
 
         return response()->json($devices);
     }
 
+    public function updateStatus(Request $request)
+    {
+        try {
+            // Validasi input
+            $validatedData = $request->validate([
+                'type' => 'required|string|in:device,group',
+                'ids' => 'required|array',
+                'ids.*' => 'integer', // Memastikan setiap ID adalah integer
+                'status' => 'required|integer', // Status yang akan diupdate
+            ]);
+
+            // Ambil data dari request
+            $type = $validatedData['type'];
+            $ids = $validatedData['ids'];
+            $status = $validatedData['status'];
+
+            if ($type === 'device') {
+                // Jika tipe adalah device, update status berdasarkan ID langsung
+                Device::whereIn('id', $ids)->update(['status' => $status]);
+            } elseif ($type === 'group') {
+                // Jika tipe adalah group, cari semua device berdasarkan group IDs
+                $deviceIds = Device::whereIn('device_group_id', $ids)->pluck('id');
+
+                // Jika tidak ada perangkat yang ditemukan dalam grup
+                if ($deviceIds->isEmpty()) {
+                    return response()->json([
+                        'message' => 'No devices found in the specified group.',
+                        'type' => 'warning',
+                    ]);
+                }
+
+                // Update status pada semua device yang ditemukan
+                Device::whereIn('id', $deviceIds)->update(['status' => $status]);
+            }
+
+            // Kembalikan response JSON dengan format yang diinginkan
+            return response()->json([
+                'message' => 'Device status updated successfully',
+                'type' => 'success',
+            ]);
+        } catch (\Exception $e) {
+            // Tangani kesalahan dan kembalikan response JSON dengan pesan error
+            return response()->json([
+                'message' => 'Failed: ' . $e->getMessage(),
+                'type' => 'error',
+            ]);
+        }
+    }
 }

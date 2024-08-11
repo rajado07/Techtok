@@ -201,7 +201,7 @@ $(document).ready(() => {
   function StopAction() {
     $(document).on('click', '.action-stop', function () {
       const rowId = $(this).data('id');
-      updateStatus([rowId], 'stop', 5);
+      updateStatus([rowId], 'stop', 4);
     });
   }
 
@@ -213,13 +213,13 @@ $(document).ready(() => {
 
   function stopSelected() {
     $(document).on('click', '#stopSelected', function () {
-      updateStatus(selectedData, 'start', 5);
+      updateStatus(selectedData, 'start', 4);
     });
   }
 
   function forceStopSelected() {
     $(document).on('click', '#forceStopSelected', function () {
-      updateStatus(selectedData, 'start', 6);
+      updateStatus(selectedData, 'start', 5);
     });
   }
 

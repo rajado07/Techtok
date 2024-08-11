@@ -18,6 +18,7 @@ use App\Http\Controllers\DeviceController;
 use App\Http\Controllers\DeviceGroupController;
 use App\Http\Controllers\EngagementCommentController;
 use App\Http\Controllers\EngagementViewController;
+use App\Http\Controllers\HelperController;
 use App\Http\Controllers\LiveCommentController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\LiveViewController;
@@ -226,6 +227,9 @@ Route::get('/devices/device/edit/{id}', [DeviceController::class, 'edit'])
 Route::post('/devices/device/update', [DeviceController::class, 'update'])
     ->middleware('auth');
 
+Route::post('/devices/device/update-status', [DeviceController::class, 'updateStatus'])
+    ->middleware('auth');
+
 
 // DeviceGroup
 Route::get('/devices/group/read', [DeviceGroupController::class, 'getGroups'])
@@ -265,7 +269,6 @@ Route::post('/engagements/views/update', [EngagementViewController::class, 'upda
 
 Route::post('/engagements/views/update/status', [EngagementViewController::class, 'updateStatus'])
     ->middleware('auth');
-
     
 // EngagementComments
 Route::get('/engagements/comments/read', [EngagementCommentController::class, 'getEngagementComments'])
@@ -332,3 +335,6 @@ Route::get('/logs/list/{logFileName}', [LogController::class, 'showLogs'])
 
 Route::get('/logs/list', [LogController::class, 'getLogList']) 
     ->middleware('auth');
+
+// Helper
+Route::get('/helper/check-task-status/{model}/{id}', [HelperController::class, 'checkTaskStatus']);

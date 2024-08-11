@@ -5,6 +5,7 @@ namespace App\Jobs;
 use App\Models\Device;
 use App\Models\DeviceGroup;
 use App\Models\EngagementComment;
+use App\Models\EngagementView;
 use App\Models\LiveView;
 use App\Models\ProfileAndCommentUsage;
 use Illuminate\Bus\Queueable;
@@ -75,8 +76,13 @@ class RunTaskJob implements ShouldQueue
                 }
 
                 if ($deviceResponse['task_type'] == 'live_view_shopee' || $deviceResponse['task_type'] == 'live_view_tiktok') {
-                    $this->updateLiveViewCount($deviceResponse);
+                    $this->updateLiveViewsLikeCount($deviceResponse);
                 }
+
+                if ($deviceResponse['task_type'] == 'engagement_view_targeted_tiktok' || $deviceResponse['task_type'] == 'engagement_view_home_tiktok') {
+                    $this->updateEnggagmentViewsCount($deviceResponse);
+                }
+
             } else {
                 $this->handleFailedResponse($response);
             }
@@ -85,7 +91,7 @@ class RunTaskJob implements ShouldQueue
         }
     }
 
-    protected function updateLiveViewCount($deviceResponse)
+    protected function updateLiveViewsLikeCount($deviceResponse)
     {
         $liveView = LiveView::find($this->task['id']);
         if ($liveView) {
@@ -95,6 +101,22 @@ class RunTaskJob implements ShouldQueue
                 'task_id' => $this->task['id'],
                 'added_like_count' => $deviceResponse['like_count'],
                 'new_like_count' => $liveView->like_count
+            ]);
+        } else {
+            Log::warning('LiveView not found', ['task_id' => $this->task['id']]);
+        }
+    }
+
+    protected function updateEnggagmentViewsCount($deviceResponse)
+    {
+        $enggagmentView = EngagementView::find($this->task['id']);
+        if ($enggagmentView) {
+            $enggagmentView->views += $deviceResponse['views_count'] ?? 0;
+            $enggagmentView->save();
+            Log::info('Updated views_count for EngagementView', [
+                'task_id' => $this->task['id'],
+                'added_views_count' => $deviceResponse['views_count'],
+                'new_views_count' => $enggagmentView->views
             ]);
         } else {
             Log::warning('LiveView not found', ['task_id' => $this->task['id']]);

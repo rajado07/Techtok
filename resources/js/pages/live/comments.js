@@ -207,7 +207,7 @@ $(document).ready(() => {
     function StopAction() {
         $(document).on('click', '.action-stop', function () {
             const rowId = $(this).data('id');
-            updateStatus([rowId], 'stop', 5);
+            updateStatus([rowId], 'stop', 4);
         });
     }
 
@@ -219,13 +219,13 @@ $(document).ready(() => {
 
     function stopSelected() {
         $(document).on('click', '#stopSelected', function () {
-            updateStatus(selectedData, 'start', 5);
+            updateStatus(selectedData, 'start', 4);
         });
     }
 
     function forceStopSelected() {
         $(document).on('click', '#forceStopSelected', function () {
-            updateStatus(selectedData, 'start', 6);
+            updateStatus(selectedData, 'start', 5);
         });
     }
 
@@ -351,7 +351,7 @@ $(document).ready(() => {
     }
 
     window.getGroupsByFilter = function (modalId, brandId = null) {
-        let queryParams = ['type=engagement'];
+        let queryParams = ['type=live'];
 
         if (brandId) {
             queryParams.push(`brandId=${encodeURIComponent(brandId)}`);
@@ -386,7 +386,7 @@ $(document).ready(() => {
     }
 
     window.getCommentCategoriesByFilter = function (modalId, brandId = null) {
-        let queryParams = ['type=engagement'];
+        let queryParams = ['type=livestreaming'];
         if (brandId) {
             queryParams.push(`brandId=${encodeURIComponent(brandId)}`);
         }
