@@ -23,7 +23,7 @@ class Kernel extends ConsoleKernel
 
         // $schedule->command('run:task')->everyTenSeconds();
         $schedule->command('run:check-usb-connections')->everyMinute();
-        $schedule->command('run:set-devices-for-scheduled-reboot')->dailyAt('03:00');
+        $schedule->command('run:set-devices-for-scheduled-reboot')->dailyAt('01:00');
         $schedule->command('run:reboot-device')->everyMinute();
     }
 

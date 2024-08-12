@@ -13,7 +13,7 @@ class SetDevicesForScheduledReboot extends Command
     protected $description = 'Set all devices to status 4 for scheduled reboot, excluding specified groups';
 
     // Daftar DeviceGroup ID yang dikecualikan
-    protected $excludedDeviceGroups = [1]; // Gantilah dengan ID sebenarnya yang ingin Anda exclude
+    protected $excludedDeviceGroups = [38]; // Gantilah dengan ID sebenarnya yang ingin Anda exclude
 
     public function __construct()
     {
