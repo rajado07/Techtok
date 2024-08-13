@@ -54,7 +54,7 @@
                             <select id="editType" name="type" class="form-control select2" data-toggle="select2"
                                 required>
                                 {{-- <option disabled selected>Select Type</option> --}}
-                                <option value="internal">Intenal</option>
+                                <option value="internal">Internal</option>
                                 <option value="external">External</option>
                             </select>
                         </div>
@@ -182,7 +182,7 @@
                                 data-bs-toggle="modal" data-bs-target="#importModal"><i class="bi bi-upload"></i>
                                 Import</button> --}}
                             <button type="button" id="addNew"
-                                onclick="getGroupsByFilter('addModal','live'), getChannels('addModal')"
+                                onclick="getGroups('addModal'), getChannels('addModal')"
                                 class="btn btn-outline-scondary" data-bs-toggle="modal" data-bs-target="#addModal"><i
                                     class="ri-play-list-add-line me-1"></i> Add New</button>
                         </div>

@@ -209,7 +209,7 @@ Route::get('/devices/device/read', [DeviceController::class, 'getDevices'])
 Route::get('/devices/device/status', [DeviceController::class, 'getDevicesStatus'])
     ->middleware('auth');
 
-Route::get('/devices/device/available/{type}', [DeviceController::class, 'getDeviceAvailbleToAssignByType'])
+Route::get('/devices/device/available', [DeviceController::class, 'getAvailableDevicesToAssign'])
     ->middleware('auth');
 
 Route::get('/devices/device/group/{id}', [DeviceController::class, 'getDevicesByGroupId'])

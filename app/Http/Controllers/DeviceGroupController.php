@@ -27,6 +27,7 @@ class DeviceGroupController extends Controller
             $validatedData = $request->validate([
                 'type' => 'required|string|max:255',
                 'name' => 'required|string|max:255',
+                'fast_api_url' => 'required|string|max:255',
                 'brand_id' => 'required|integer',
                 'device_ids' => 'required|array',
                 'device_ids.*' => 'exists:devices,id'
@@ -36,6 +37,7 @@ class DeviceGroupController extends Controller
                 'name' => $validatedData['name'],
                 'type' => $validatedData['type'],
                 'brand_id' => $validatedData['brand_id'],
+                'fast_api_url' => $validatedData['fast_api_url'],
             ]);
 
             Device::whereIn('id', $validatedData['device_ids'])
@@ -62,6 +64,7 @@ class DeviceGroupController extends Controller
             'id' => $deviceGroup->id,
             'type' => $deviceGroup->type,
             'name' => $deviceGroup->name,
+            'fast_api_url' => $deviceGroup->fast_api_url,
             'brand_id' => $deviceGroup->brand_id,
         ];
         return response()->json($data);
@@ -78,6 +81,7 @@ class DeviceGroupController extends Controller
                 'type' => 'required|string|max:255',
                 'name' => 'required|string|max:255',
                 'brand_id' => 'required|integer',
+                'fast_api_url' => 'required|string|max:255',
                 'device_ids' => 'nullable|array',
                 'device_ids.*' => 'exists:devices,id'
             ]);
@@ -87,7 +91,8 @@ class DeviceGroupController extends Controller
             $deviceGroup->update([
                 'type' => $validatedData['type'],
                 'name' => $validatedData['name'],
-                'brand_id' => $validatedData['brand_id']
+                'brand_id' => $validatedData['brand_id'],
+                'fast_api_url' => $validatedData['fast_api_url'],
             ]);
 
             if (empty($validatedData['device_ids'])) {
@@ -133,6 +138,7 @@ class DeviceGroupController extends Controller
                     'brand' => $deviceGroup->brand->name ?? null,
                     'type' => $deviceGroup->type,
                     'name' => $deviceGroup->name,
+                    'fast_api_url' => $deviceGroup->fast_api_url,
                 ];
             });
         return response()->json($deviceGroups);

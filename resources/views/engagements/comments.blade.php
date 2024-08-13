@@ -58,7 +58,7 @@
                             <select id="editType" name="type" class="form-control select2" data-toggle="select2"
                                 required>
                                 <option disabled selected>Select Type</option>
-                                <option value="internal">Intenal</option>
+                                <option value="internal">Internal</option>
                                 <option value="external">External</option>
                             </select>
                         </div>
@@ -108,8 +108,8 @@
                         <div class="mb-3">
                             <select id="AddType" name="type" class="form-control select2" data-toggle="select2"
                                 required>
-                                <option disabled selected>Select Type</option>
-                                <option value="internal">Intenal</option>
+                                {{-- <option disabled selected>Select Type</option> --}}
+                                <option value="internal">Internal</option>
                                 <option value="external">External</option>
                             </select>
                         </div>
@@ -127,7 +127,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-primary" onclick="submitAddForm()">Save changes</button>
+                    <button type="button" class="btn btn-primary" onclick="submitAddForm()" id="addFormSubmit">Save changes</button>
                 </div>
             </div>
         </div>

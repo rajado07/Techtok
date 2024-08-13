@@ -164,16 +164,13 @@ class DeviceController extends Controller
         return response()->json($allStatusCounts);
     }
 
-    public function getDeviceAvailbleToAssignByType($type)
+    public function getAvailableDevicesToAssign()
     {
-        $query = Device::select('id', 'no_hp', 'type', 'device_group_id')->whereNull('device_group_id');
+        $devices = Device::select('id', 'no_hp', 'type', 'device_group_id', 'serial_number')
+            ->whereNull('device_group_id')
+            ->get();
 
-        if ($type !== 'all') {
-            $query->where('type', $type);
-        }
-
-        $devices = $query->get();
-
+        // Kembalikan hasil sebagai response JSON
         return response()->json($devices);
     }
 

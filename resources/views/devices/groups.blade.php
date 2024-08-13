@@ -60,7 +60,7 @@
                                 <select id="editDevice" name="device_ids[]" class="form-control select2" data-toggle="select2" multiple></select>
                             </div>
                             <div class="mb-3">
-                                <input type="text"  class="datetime-datepicker form-control" name="schedule" placeholder="Date and Time">
+                                <input id="editFastApiUrl" type="text" class="form-control" name="fast_api_url"  placeholder="Fast API URL" required >
                             </div>
                             <div class="mb-3">
                                 <input id="editName" class="form-control" name="name"  placeholder="Enter Name" required >
@@ -92,7 +92,7 @@
                                 </select>
                             </div>
                             <div class="mb-3">
-                                <select id="selectType" name="type" class="form-control select2" data-toggle="select2" onchange="getDeviceAvailableToAssignByType($(this).val())">
+                                <select id="selectType" name="type" class="form-control select2" data-toggle="select2">
                                     <option disabled selected>Select Type</option>
                                     <option value="upload">Upload</option>
                                     <option value="order">Order</option>
@@ -104,7 +104,7 @@
                                 <select id="selectDevice" name="device_ids[]" class="form-control select2" data-toggle="select2" multiple></select>
                             </div>
                             <div class="mb-3">
-                                <input type="text" name="schedule" class="datetime-datepicker form-control" name="schedule" placeholder="Date and Time">
+                                <input id="editFastApiUrl" type="text" class="form-control" name="fast_api_url"  placeholder="Fast API URL" required >
                             </div>
                             <div class="mb-3">
                                 <input type="text" class="form-control" name="name"  placeholder="Enter Name" required >
@@ -166,7 +166,7 @@
                                     <a class="dropdown-item" href="#">Delete Selected Task</a>
                                     <a class="dropdown-item" href="#">Force Stop Selected Task</a>
                                 </div>
-                                <button type="button" id="addNew" onclick="getBrands('addModal') ; getDeviceAvailableToAssignByType()" class="btn btn-outline-scondary" data-bs-toggle="modal" data-bs-target="#addModal"><i class="ri-play-list-add-line me-1"></i> Add New</button>
+                                <button type="button" id="addNew" onclick="getBrands('addModal') ; getDeviceAvailableToAssign('addModal')" class="btn btn-outline-scondary" data-bs-toggle="modal" data-bs-target="#addModal"><i class="ri-play-list-add-line me-1"></i> Add New</button>
                             </div>
                         </div>                        
                     </div>

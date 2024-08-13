@@ -44,9 +44,7 @@
                     <form id="edit">
                         <input type="hidden" id="editRowId" name="id">
                         <div class="mb-3">
-                            <select id="selectBrand" name="brand_id" class="form-control select2" data-toggle="select2"
-                                onchange="getGroupsByFilter('editModal', this.value); getCommentCategoriesByFilter('editModal', this.value);"
-                                required></select>
+                            <select id="selectBrand" name="brand_id" class="form-control select2" data-toggle="select2" required></select>
                         </div>
                         <div class="mb-3">
                             <select id="selectCategories" name="comment_category_id" class="form-control select2"
@@ -119,8 +117,7 @@
                 <div class="modal-body">
                     <form id="add">
                         <div class="mb-3">
-                            <select id="selectBrand" name="brand_id" class="form-control select2" data-toggle="select2"
-                                onchange="getGroupsByFilter('addModal', this.value); getCommentCategoriesByFilter('addModal', this.value);"></select>
+                            <select id="selectBrand" name="brand_id" class="form-control select2" data-toggle="select2"></select>
                         </div>
                         <div class="mb-3">
                             <select id="selectCategories" name="comment_category_id" class="form-control select2"
@@ -139,7 +136,7 @@
                             <select id="addType" name="type" class="form-control select2" data-toggle="select2"
                                 required>
                                 {{-- <option disabled selected>Select Type</option> --}}
-                                <option value="internal">Intenal</option>
+                                <option value="internal">Internal</option>
                                 <option value="external">External</option>
                             </select>
                         </div>
@@ -213,7 +210,7 @@
                                 data-bs-toggle="modal" data-bs-target="#importModal"><i class="bi bi-upload"></i>
                                 Import</button> --}}
                             <button type="button" id="addNew"
-                                onclick="getGroupsByFilter('addModal'), getChannels('addModal'),getCommentCategoriesByFilter('addModal'),getBrands('addModal')"
+                                onclick="getGroups('addModal'), getChannels('addModal'),getCommentCategories('addModal'),getBrands('addModal')"
                                 class="btn btn-outline-scondary" data-bs-toggle="modal" data-bs-target="#addModal"><i
                                     class="ri-play-list-add-line me-1"></i> Add New</button>
                         </div>

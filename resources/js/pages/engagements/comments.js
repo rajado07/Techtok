@@ -303,10 +303,10 @@ $(document).ready(() => {
         })
             .then(response => response.json())
             .then(data => {
-                $('#addNewFormSubmit').html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true">').prop('disabled', true);
+                $('#addFormSubmit').html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true">').prop('disabled', true);
                 // Reload dataTable dan tunggu hingga selesai
                 dataTableInstance.ajax.reload(() => {
-                    $('#addNewFormSubmit').html('Save changes').prop('disabled', false);
+                    $('#addFormSubmit').html('Save changes').prop('disabled', false);
                     initialize.toast(data);
                     $('#addModal').modal('hide');
                     form.reset();
@@ -337,7 +337,7 @@ $(document).ready(() => {
                     $('#editFormSubmit').html('Save changes').prop('disabled', false);
                     initialize.toast(data);
                     $('#editModal').modal('hide');
-                    form.reset();
+                    // form.reset();
                 });
             })
             .catch(error => {

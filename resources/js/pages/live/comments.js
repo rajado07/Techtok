@@ -58,7 +58,7 @@ $(document).ready(() => {
                         }
                     },
                     {
-                        targets: [12,13],
+                        targets: [12, 13],
                         render: function (data, type, row) {
                             const statusBadge = dataTableHelper.translateStatus(data);
                             const message = row.message;
@@ -83,7 +83,7 @@ $(document).ready(() => {
                         <ul class="dropdown-menu dropdown-menu-animated">
                             <li><a class="dropdown-item action-start" data-id="${row.id}" href="#"><i class="ri-play-circle-line"></i> Start</a></li>
                             <li><a class="dropdown-item action-stop" data-id="${row.id}" href="#"><i class="ri-stop-circle-line"></i> Stop</a></li>
-                            <li><a class="dropdown-item action-edit" data-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editModal" href="#" onclick="getBrands('editModal'), getChannels('editModal'),getCommentCategoriesByFilter('editModal'),getGroupsByFilter('editModal')"><i class="ri-settings-3-line"></i> Edit</a></li>
+                            <li><a class="dropdown-item action-edit" data-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editModal" href="#" onclick="getBrands('editModal'), getChannels('editModal'),getCommentCategories('editModal'),getGroups('editModal')"><i class="ri-settings-3-line"></i> Edit</a></li>
                             <li><a class="dropdown-item action-delete" data-id="${row.id}" href="#"><i class="ri-delete-bin-2-line"></i> Delete</a></li>
                         </ul>
                     </div>
@@ -265,10 +265,10 @@ $(document).ready(() => {
                 $('#editComment').val(data.comment || '');
                 $('#editShare').val(data.share || '');
                 $('#editDelay').val(data.delay || '');
-                
+
                 $('#selectBrand').val(data.brand_id || '').trigger('change');
                 $('#selectCategories').val(data.comment_category_id || '').trigger('change');
-                $('#selectGroup').val(data.device_group_id || '').trigger('change');  
+                $('#selectGroup').val(data.device_group_id || '').trigger('change');
             })
             .catch(error => console.error('Failed to fetch data:', error));
     }
@@ -350,14 +350,8 @@ $(document).ready(() => {
             });
     }
 
-    window.getGroupsByFilter = function (modalId, brandId = null) {
-        let queryParams = ['type=live'];
-
-        if (brandId) {
-            queryParams.push(`brandId=${encodeURIComponent(brandId)}`);
-        }
-        let queryString = queryParams.join('&');
-        let url = `/devices/group/filter${queryString ? '?' + queryString : ''}`;
+    window.getGroups = function (modalId) {
+        let url = `/devices/group/read`;
 
         fetch(url)
             .then(response => {
@@ -369,14 +363,15 @@ $(document).ready(() => {
             .then(data => {
                 const modal = document.querySelector(`#${modalId} .modal-body`);
                 const select = modal.querySelector('#selectGroup');
-                select.innerHTML = '';
+                select.innerHTML = `<option disabled selected>Select Groups</option>`;
 
                 data.forEach(group => {
                     const option = document.createElement('option');
                     option.value = group.id;
-                    option.textContent = group.name;
+                    option.textContent = `${group.name} - ${group.brand} (${group.type})`;
                     select.appendChild(option);
                 });
+
                 $(select).select2({
                     dropdownParent: $(modal),
                     closeOnSelect: true
@@ -385,14 +380,8 @@ $(document).ready(() => {
             .catch(error => console.error('Error:', error));
     }
 
-    window.getCommentCategoriesByFilter = function (modalId, brandId = null) {
-        let queryParams = ['type=livestreaming'];
-        if (brandId) {
-            queryParams.push(`brandId=${encodeURIComponent(brandId)}`);
-        }
-
-        let queryString = queryParams.join('&');
-        let url = `/comments/comment-categories/filter${queryString ? '?' + queryString : ''}`;
+    window.getCommentCategories = function (modalId) {
+        let url = `/comments/comment-categories/read`;
 
         fetch(url)
             .then(response => {
@@ -404,14 +393,15 @@ $(document).ready(() => {
             .then(data => {
                 const modal = document.querySelector(`#${modalId} .modal-body`);
                 const select = modal.querySelector('#selectCategories');
-                select.innerHTML = '';
+                select.innerHTML = `<option disabled selected>Select Comment Categories</option>`;
 
                 data.forEach(category => {
                     const option = document.createElement('option');
                     option.value = category.id;
-                    option.textContent = category.name;
+                    option.textContent = `${category.name} - ${category.brand} (${category.type})`;
                     select.appendChild(option);
                 });
+
                 $(select).select2({
                     dropdownParent: $(modal),
                     closeOnSelect: true

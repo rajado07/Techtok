@@ -146,7 +146,7 @@
                                 data-bs-toggle="modal" data-bs-target="#importModal"><i class="bi bi-upload"></i>
                                 Import</button> --}}
                             <button type="button" id="addNew"
-                                onclick="getGroupsByFilter('addModal','engagement'), getChannels('addModal')"
+                                onclick="getGroups('addModal'), getChannels('addModal')"
                                 class="btn btn-outline-scondary" data-bs-toggle="modal" data-bs-target="#addModal"><i
                                     class="ri-play-list-add-line me-1"></i> Add New</button>
                         </div>

@@ -79,7 +79,7 @@ $(document).ready(() => {
                         <ul class="dropdown-menu dropdown-menu-animated">
                             <li><a class="dropdown-item action-start" data-id="${row.id}" href="#"><i class="ri-play-circle-line"></i> Start</a></li>
                             <li><a class="dropdown-item action-stop" data-id="${row.id}" href="#"><i class="ri-stop-circle-line"></i> Stop</a></li>
-                            <li><a class="dropdown-item action-edit" data-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editModal" href="#" onclick="getGroupsByFilter('editModal','live'), getChannels('editModal')"><i class="ri-settings-3-line"></i> Edit</a></li>
+                            <li><a class="dropdown-item action-edit" data-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editModal" href="#" onclick="getGroups('editModal'), getChannels('editModal')"><i class="ri-settings-3-line"></i> Edit</a></li>
                             <li><a class="dropdown-item action-delete" data-id="${row.id}" href="#"><i class="ri-delete-bin-2-line"></i> Delete</a></li>
                         </ul>
                     </div>
@@ -274,7 +274,7 @@ $(document).ready(() => {
     if (links.length === 0) {
       addInputField(container); // Add a blank field if no data provided
     } else {
-        links.forEach(function (link) {
+      links.forEach(function (link) {
         addInputField(container, link);
       });
     }
@@ -427,8 +427,9 @@ $(document).ready(() => {
       });
   }
 
-  window.getGroupsByFilter = function (modalId, type) {
-    const url = `/devices/group/filter?type=${encodeURIComponent(type)}`;
+  window.getGroups = function (modalId) {
+    let url = `/devices/group/read`;
+
     fetch(url)
       .then(response => {
         if (!response.ok) {
@@ -439,14 +440,15 @@ $(document).ready(() => {
       .then(data => {
         const modal = document.querySelector(`#${modalId} .modal-body`);
         const select = modal.querySelector('#selectGroup');
-        select.innerHTML = `<option disabled selected>Select Device Group</option>`;
+        select.innerHTML = `<option disabled selected>Select Groups</option>`;
 
         data.forEach(group => {
           const option = document.createElement('option');
           option.value = group.id;
-          option.textContent = group.name;
+          option.textContent = `${group.name} - ${group.brand} (${group.type})`;
           select.appendChild(option);
         });
+
         $(select).select2({
           dropdownParent: $(modal),
           closeOnSelect: true
