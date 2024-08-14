@@ -68,7 +68,6 @@ class DeviceGroupController extends Controller
             'brand_id' => $deviceGroup->brand_id,
         ];
         return response()->json($data);
-
     }
 
 
@@ -129,7 +128,7 @@ class DeviceGroupController extends Controller
 
     public function getGroups()
     {
-        $deviceGroups = DeviceGroup::with(['brand'])
+        $deviceGroups = DeviceGroup::with(['brand', 'devices'])
             ->orderBy('updated_at', 'desc')
             ->get()
             ->map(function ($deviceGroup) {
@@ -139,8 +138,10 @@ class DeviceGroupController extends Controller
                     'type' => $deviceGroup->type,
                     'name' => $deviceGroup->name,
                     'fast_api_url' => $deviceGroup->fast_api_url,
+                    'total_devices' => $deviceGroup->devices->count(), // Add total device count
                 ];
             });
+
         return response()->json($deviceGroups);
     }
 
@@ -162,5 +163,4 @@ class DeviceGroupController extends Controller
         $deviceGroups = $query->get();
         return response()->json($deviceGroups);
     }
-
 }

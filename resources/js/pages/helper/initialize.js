@@ -26,9 +26,35 @@ export default (function ($) {
       allowHTML: true,
       interactive: true, // Membuat tooltip bisa diklik
       delay: [750, 0],
+      onShow(instance) {
+        const tooltipElement = instance.popper;
+        tooltipElement.addEventListener('click', function() {
+          const textToCopy = instance.props.content;
+          copyToClipboard(textToCopy);
+          toast({
+            type: 'success',
+            message: 'Copied To Clipboard'
+          });
+        });
+      }
     });
   }
   
+  function copyToClipboard(text) {
+    const textArea = document.createElement("textarea");
+    textArea.style.position = "fixed";
+    textArea.style.opacity = "0";
+    textArea.value = text;
+    document.body.appendChild(textArea);
+    textArea.focus();
+    textArea.select();
+    try {
+      document.execCommand('copy');
+    } catch (err) {
+      console.error('Unable to copy', err);
+    }
+    document.body.removeChild(textArea);
+  }
   
 
   function toast(response) {

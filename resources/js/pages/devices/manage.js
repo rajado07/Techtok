@@ -33,7 +33,7 @@ $(document).ready(() => {
           { title: "Server Port", data: "server_port" },
           { title: "Status", data: "status" },
           { title: "Total Profile", data: "total_profile" },
-          { title: "Appium Server Status", data: "appium_server_status" },
+          { title: "Appium", data: "appium_server_status" },
           { title: "USB Status", data: "usb_connection_status" },
           { title: "Last Reboot", data: "last_reboot" },
           { title: "Action", defaultContent: '' }
@@ -79,6 +79,12 @@ $(document).ready(() => {
               } else {
                 return statusBadge;
               }
+            }
+          },
+          {
+            targets: 11,
+            render: function (data, type, row) {
+              return type === 'display' ? dataTableHelper.translateUsbStatus(data) : data;
             }
           },
           {

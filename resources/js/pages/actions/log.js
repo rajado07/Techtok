@@ -10,7 +10,8 @@ const csrfToken = $('meta[name="csrf-token"]').attr('content');
 $(document).ready(() => {
   let dataTableInstance;
   let updateInterval;
-  let logFileName = $('#logFileSelector').val() || 'run_cron.log';
+  let autoload = true; // Default autoload state
+  let logFileName = $('#logFileSelector').val() || 'laravel.log';
 
   function destroyDataTable() {
     if (dataTableInstance) {
@@ -18,13 +19,17 @@ $(document).ready(() => {
       $('#basic-datatable').empty();
       dataTableInstance = null;
     }
+    if (updateInterval) {
+      clearInterval(updateInterval);
+      updateInterval = null;
+    }
   }
 
   function initializeOrUpdateDataTable() {
     destroyDataTable();
     dataTableInstance = $('#basic-datatable').DataTable({
       ajax: {
-        url: '/logs/list/' + logFileName,
+        url: `/logs/list/${logFileName}`,
         type: 'GET',
         dataSrc: '',
       },
@@ -55,7 +60,7 @@ $(document).ready(() => {
         {
           targets: 2,
           render: function (data, type, row) {
-            return type === 'display' ? dataTableHelper.shortenText(data) : data;
+            return type === 'display' ? dataTableHelper.shortenText(data, 200) : data;
           }
         },
       ],
@@ -74,54 +79,11 @@ $(document).ready(() => {
   }
 
   function periodicallyUpdateDataTable() {
-    clearInterval(updateInterval);
     updateInterval = setInterval(() => {
-      const url = '/logs/list/' + logFileName;
-      fetch(url)
-        .then(response => response.json())
-        .then(newData => {
-          updateDataTable(newData);
-        })
-        .catch(error => {
-          console.error('Error updating data table:', error);
-        });
-    }, 3000);
-  }
-
-  function updateDataTable(newData) {
-    let isChanged = false;
-    const newDataDates = newData.map(item => item.date);
-
-    dataTableInstance.rows().every(function () {
-      const oldRowDate = this.data().date;
-      if (!newDataDates.includes(oldRowDate)) {
-        $(this.node()).fadeOut(500, () => {
-          this.remove();
-          dataTableInstance.draw(false);
-        });
-        isChanged = true;
+      if (autoload) {
+        dataTableInstance.ajax.reload(null, false); // Reload data without resetting pagination
       }
-    });
-
-    newData.forEach(newRow => {
-      const currentRow = dataTableInstance.row((idx, data) => data.date === newRow.date);
-      if (currentRow.length) {
-        if (JSON.stringify(currentRow.data()) !== JSON.stringify(newRow)) {
-          currentRow.data(newRow).invalidate();
-          const node = $(currentRow.node());
-          node.fadeTo(100, 0.5).fadeTo(100, 1.0).fadeTo(100, 0.5).fadeTo(100, 1.0);
-          isChanged = true;
-        }
-      } else {
-        const node = $(dataTableInstance.row.add(newRow).draw(false).node());
-        node.hide().fadeIn(1000);
-        isChanged = true;
-      }
-    });
-
-    if (isChanged) {
-      dataTableInstance.draw(false);
-    }
+    }, 5000); // Update every 5 seconds
   }
 
   function listLogs() {
@@ -157,6 +119,15 @@ $(document).ready(() => {
       periodicallyUpdateDataTable();
     });
   }
+
+  $('#autoloadLog').on('change', function () {
+    autoload = this.checked;
+    if (autoload) {
+      periodicallyUpdateDataTable();
+    } else {
+      clearInterval(updateInterval);
+    }
+  });
 
   function init() {
     initializeOrUpdateDataTable();

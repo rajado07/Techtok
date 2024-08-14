@@ -29,6 +29,7 @@ $(document).ready(() => {
           { title: "Type", data: "type" },
           { title: "Name", data: "name" },
           { title: "Fast API URL", data: "fast_api_url" },
+          { title: "Total Devices", data: "total_devices" },
           { title: "Action", defaultContent: '' }
         ],
         columnDefs: [
@@ -43,7 +44,7 @@ $(document).ready(() => {
             }
           },
           {
-            targets: 6,
+            targets: 7,
             orderable: false,
             searchable: false,
             render: function (data, type, row) {

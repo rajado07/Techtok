@@ -6,7 +6,7 @@ function translateStatus(status) {
     4: '<span class="badge bg-info rounded-pill">Wait For Stopped</span>',
     5: '<span class="badge bg-danger rounded-pill">Stopped</span>',
     6: '<span class="badge bg-dark rounded-pill">Completed</span>',
-    
+
   };
   return statusMap[parseInt(status, 10)] || '<span class="badge bg-dark rounded-pill">Unknown</span>';
 }
@@ -32,12 +32,47 @@ function translateStatusAppiumServer(status) {
   return statusMap[parseInt(status, 10)] || '<span class="badge bg-dark rounded-pill">Unknown</span>';
 }
 
-function translateStatusLog(status) {
+function translateUsbStatus(status) {
   const statusMap = {
-    INFO: '<span class="badge bg-info rounded-pill">INFO</span>',
-    DANGER: '<span class="badge bg-danger rounded-pill">DANGER</span>',
+    'connected': '<i class="ri-checkbox-circle-line text-success"></i> Connected',
+    'not_connected': '<i class="ri-close-circle-line text-secondary"></i> Not Connected',
+    'unauthorized': '<i class="ri-error-warning-line text-warning"></i> Unauthorized',
+    'offline': '<i class="ri-usb-line text-danger"></i> Offline',
   };
-  return statusMap[status] || '<span class="badge bg-dark rounded-pill">Unknown</span>';
+  return statusMap[status] || '<i class="ri-question-line text-dark"></i> Unknown';
+}
+
+function translateStatusLog(status) {
+  const lowerCaseStatus = status.toLowerCase();
+
+  if (lowerCaseStatus.includes('info')) {
+    return `<span class="badge bg-info rounded-pill">${status}</span>`;
+  } else if (lowerCaseStatus.includes('error')) {
+    return `<span class="badge bg-danger rounded-pill">${status}</span>`;
+  } else if (lowerCaseStatus.includes('warning')) {
+    return `<span class="badge bg-warning rounded-pill">${status}</span>`;
+  } else {
+    return `<span class="badge bg-dark rounded-pill">${status}</span>`;
+  }
+}
+
+function translateBrand(brand) {
+  const brandMap = {
+    1: '<span class="badge rounded-pill text-light" style="background-color: #20a3a9;">Realfood</span>',
+    2: '<span class="badge rounded-pill text-dark" style="background-color: #f1e5b3;">Skindoze</span>',
+    3: '<span class="badge rounded-pill text-light" style="background-color: #9e8ad6;">Elora</span>',
+  };
+  return brandMap[parseInt(brand, 10)] || '<span class="badge bg-dark rounded-pill">Unknown</span>';
+}
+
+function translateMarketPlace(marketPlace) {
+  const marketPlaceMap = {
+    1: '<i class="bi bi-stripe"></i><span> Shopee</span>',
+    2: '<i class="ri-tiktok-line"></i><span> Tiktok</span>',
+    3: '<i class="ri-shopping-cart-line"></i><span> Tokopedia</span>',
+    4: '<i class="ri-shopping-bag-3-line"></i><span> Lazada</span>',
+  };
+  return marketPlaceMap[parseInt(marketPlace, 10)] || '<span class="badge bg-dark rounded-pill">Unknown</span>';
 }
 
 function translateTimestampWithBadge(timestamp) {
@@ -67,12 +102,25 @@ function translateTimestampWithBadge(timestamp) {
 }
 
 function shortenText(data, maxLength = 50) {
-  if (data && data.length > maxLength) {
-    // Mengembalikan string HTML dengan data-tipsy attribute
-    return `<span data-tipsy="${data}">${data.substr(0, maxLength)}...</span>`;
+  if (!data) return data;
+
+  const length = maxLength || 50;
+  const escapedData = escapeHtml(data); // Escape karakter khusus
+
+  if (escapedData.length > length) {
+    return `<span data-tipsy="${escapedData}">${escapedData.substr(0, length)}...</span>`;
   } else {
-    return data;
+    return escapedData;
   }
+}
+
+function escapeHtml(unsafe) {
+  return unsafe
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
 }
 
 function formatSchedule(schedule, locale = 'en-US') {
@@ -133,7 +181,10 @@ export default {
   translateStatus,
   translateStatusDevice,
   translateStatusAppiumServer,
+  translateUsbStatus,
   translateStatusLog,
+  translateBrand,
+  translateMarketPlace,
   translateTimestampWithBadge,
   shortenText,
   formatSchedule,
