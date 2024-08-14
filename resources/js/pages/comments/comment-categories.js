@@ -2,6 +2,8 @@ import "datatables.net-bs5";
 import DataTable from "datatables.net";
 import initialize from "../helper/initialize";
 import dataTableHelper from "../helper/dataTableHelper";
+import Dropzone from "dropzone";
+Dropzone.autoDiscover = false;
 
 $.fn.dataTable = DataTable;
 
@@ -29,7 +31,8 @@ $(document).ready(() => {
           { title: "Type", data: "type" },
           { title: "Channel", data: "channel" },
           { title: "Brand", data: "brand" },
-          { title: "Description", data: "description" },
+          { title: "Total Comment", data: "total_comments" },
+          // { title: "Description", data: "description" },
           { title: "Action", defaultContent: '' }
         ],
         columnDefs: [
@@ -43,12 +46,12 @@ $(document).ready(() => {
               return '<input name="checklist[]" type="checkbox" class="rowCheckbox" value="' + row.id + '"/>';
             }
           },
-          {
-            targets: 6,
-            render: function (data, type, row) {
-              return type === 'display' ? dataTableHelper.shortenText(data) : data;
-            }
-          },
+          // {
+          //   targets: 7,
+          //   render: function (data, type, row) {
+          //     return type === 'display' ? dataTableHelper.shortenText(data) : data;
+          //   }
+          // },
           {
             targets: 7,
             orderable: false,
@@ -317,6 +320,85 @@ $(document).ready(() => {
       .catch(error => console.error('Error:', error));
   }
 
+  window.getCategories = function (modalId) {
+    fetch('/comments/comment-categories/read')
+      .then(response => response.json())
+      .then(data => {
+        const modal = document.querySelector(`#${modalId} .modal-body`);
+        const select = modal.querySelector('#selectCategories');
+        select.innerHTML = `<option disabled selected>Select Category</option>`;
+        data.forEach(category => {
+          const option = document.createElement('option');
+          option.value = category.id;
+          option.textContent = category.name;
+          select.appendChild(option);
+        });
+        $(select).select2({
+          dropdownParent: $(modal),
+          closeOnSelect: true,
+        });
+      })
+      .catch(error => console.error('Error:', error));
+  }
+
+  function initializeDropzone() {
+    const previewTemplate = `
+        <div class="dz-preview dz-file-preview">
+            <div class="dz-image">
+                <i class="ri-file-excel-line" style="font-size: 48px; color: #28a745;"></i>
+            </div>
+            <div class="dz-details">
+                <div class="dz-filename"><span data-dz-name></span></div>
+                <div class="dz-size" data-dz-size></div>
+            </div>
+            <div class="dz-remove">
+                <a href="javascript:undefined;" data-dz-remove><i class="ri-delete-bin-line"></i> Remove file</a>
+            </div>
+        </div>`;
+
+    const myDropzone = new Dropzone("#my-dropzone", {
+      url: "/import/data", // Ganti dengan URL endpoint Laravel Anda
+      maxFilesize: 10, // Ukuran maksimal file dalam MB (sesuaikan dengan kebutuhan)
+      acceptedFiles: ".xls,.xlsx,.csv", // Menerima file Excel dan CSV
+      headers: {
+        'X-CSRF-Token': csrfToken
+      },
+      previewTemplate: previewTemplate, // Menggunakan template preview kustom
+      autoProcessQueue: false, // Nonaktifkan unggahan otomatis
+      init: function () {
+        this.on("sending", function (file, xhr, formData) {
+          // Ambil nilai dari selectCategories yang berada dalam modal importModal
+          const importModal = $('#importModal'); // Seleksi modal importModal
+          const commentCategoryId = importModal.find('#selectCategories').val(); // Cari selectCategories di dalam modal importModal
+          formData.append("comment_category_id", commentCategoryId); // Menambahkan parameter 'comment_category_id'
+          formData.append("type", "comment"); // Menambahkan parameter 'type' dengan nilai 'comment'
+        });
+        this.on("success", function (file, response) {
+          // Tampilkan pesan sukses menggunakan toaster
+          initialize.toast(response);
+
+          // Tutup modal setelah file berhasil diunggah
+          const importModal = $('#importModal');
+          const modalInstance = bootstrap.Modal.getInstance(importModal[0]); // Menggunakan Bootstrap 5 modal instance
+          modalInstance.hide(); // Menutup modal
+
+          // Reset form dan Dropzone setelah modal ditutup
+          this.removeAllFiles(true); // Hapus semua file dari Dropzone
+          importModal.find('form')[0].reset(); // Reset form
+        });
+        this.on("error", function (file, errorMessage) {
+          console.error("Error uploading file: ", errorMessage);
+          initialize.toast(errorMessage);
+        });
+      }
+    });
+
+    // Menangani klik tombol submit untuk memulai proses unggahan file
+    $('#submit-button').on('click', function () {
+      myDropzone.processQueue(); // Mulai proses unggahan file yang telah ditambahkan
+    });
+  }
+
   function init() {
     // Initialise External Helper
     dataTableHelper.checkAll();
@@ -331,6 +413,8 @@ $(document).ready(() => {
     // Action
     deleteAction();
     editAction();
+
+    initializeDropzone();
   }
   init();
 

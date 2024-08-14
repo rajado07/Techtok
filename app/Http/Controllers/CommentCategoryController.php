@@ -110,7 +110,7 @@ class CommentCategoryController extends Controller
 
     public function getCommentCategories()
     {
-        $commentCategories = CommentCategory::with(['channel', 'brand'])
+        $commentCategories = CommentCategory::with(['channel', 'brand', 'comments'])
             ->orderBy('updated_at', 'desc')
             ->get()
             ->map(function ($commentCategory) {
@@ -121,8 +121,10 @@ class CommentCategoryController extends Controller
                     'description' => $commentCategory->description,
                     'channel' => $commentCategory->channel->name ?? null,
                     'brand' => $commentCategory->brand->name ?? null,
+                    'total_comments' => $commentCategory->comments->count(), // Adding the count of comments
                 ];
             });
+
         return response()->json($commentCategories);
     }
 

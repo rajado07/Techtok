@@ -394,7 +394,7 @@ $(document).ready(() => {
                 data.forEach(category => {
                     const option = document.createElement('option');
                     option.value = category.id;
-                    option.textContent = `${category.name} - ${category.brand} (${category.type})`;
+                    option.textContent = `${category.name} - ${category.brand} - ${category.type} - (${category.total_comments})`;
                     select.appendChild(option);
                 });
 

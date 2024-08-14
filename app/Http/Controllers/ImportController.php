@@ -37,9 +37,11 @@ class ImportController extends Controller implements ToCollection, WithStartRow
             Excel::import($this, $request->file('file'));
 
             return response()->json([
-                'message' => ucfirst($this->type) . ' Task imported successfully','type' => 'success']);
+                'message' => ucfirst($this->type) . ' Task imported successfully',
+                'type' => 'success'
+            ]);
         } catch (\Exception $e) {
-            return response()->json(['message' => 'Failed to import ' . $this->type . ' data: ' . $e->getMessage(),'type' => 'error']);
+            return response()->json(['message' => 'Failed to import ' . $this->type . ' data: ' . $e->getMessage(), 'type' => 'error']);
         }
     }
 
@@ -59,15 +61,15 @@ class ImportController extends Controller implements ToCollection, WithStartRow
         foreach ($rows as $row) {
             try {
                 $account = Account::where('username', $row[1])->firstOrFail();
-                
+
                 Upload::create([
-                    'link' => $row[0],            
+                    'link' => $row[0],
                     'account_id' => $account->id,
                     'description' => $row[2] ?? null,
                     'products' => $row[3] ?? null,
                     'sound' => $row[4] ?? null,
                     'volume' => $row[5] ?? null,
-                    'schedule' =>  $row[6] ?? null, 
+                    'schedule' =>  $row[6] ?? null,
                     'status' => 1,
                 ]);
             } catch (\Exception $e) {
@@ -95,17 +97,22 @@ class ImportController extends Controller implements ToCollection, WithStartRow
     {
         foreach ($rows as $row) {
             try {
+                // Skip the row if the comment (row[0]) is empty
+                if (empty($row[0])) {
+                    continue;
+                }
+
                 Comment::create([
-                    'comment' => $row[0], // Asumsi kolom 0 berisi komentar
-                    'comment_category_id' => $this->commentCategoryId, // Gunakan comment_category_id yang dikirim melalui request
-                    // Anda bisa menambahkan field lainnya jika diperlukan
+                    'comment' => $row[0], // Assuming column 0 contains the comment
+                    'comment_category_id' => $this->commentCategoryId, // Use the comment_category_id provided in the request
+                    // Add other fields as needed
                 ]);
             } catch (\Exception $e) {
                 Log::error("Failed to import comment row: " . $e->getMessage());
             }
         }
     }
-
+    
     public function startRow(): int
     {
         return 2; // Assuming the first row is the header
