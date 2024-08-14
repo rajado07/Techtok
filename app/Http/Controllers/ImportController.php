@@ -102,6 +102,17 @@ class ImportController extends Controller implements ToCollection, WithStartRow
                     continue;
                 }
 
+                // Check if the comment already exists in the same category
+                $existingComment = Comment::where('comment', $row[0])
+                    ->where('comment_category_id', $this->commentCategoryId)
+                    ->first();
+
+                // If the comment exists, skip to the next row
+                if ($existingComment) {
+                    continue;
+                }
+
+                // Create the comment if it does not exist
                 Comment::create([
                     'comment' => $row[0], // Assuming column 0 contains the comment
                     'comment_category_id' => $this->commentCategoryId, // Use the comment_category_id provided in the request
@@ -112,7 +123,7 @@ class ImportController extends Controller implements ToCollection, WithStartRow
             }
         }
     }
-    
+
     public function startRow(): int
     {
         return 2; // Assuming the first row is the header
