@@ -6,6 +6,7 @@ use App\Models\Device;
 use App\Models\DeviceGroup;
 use App\Models\EngagementComment;
 use App\Models\EngagementView;
+use App\Models\LiveComment;
 use App\Models\LiveView;
 use App\Models\ProfileAndCommentUsage;
 use Illuminate\Bus\Queueable;
@@ -83,6 +84,14 @@ class RunTaskJob implements ShouldQueue
                     $this->updateEnggagmentViewsCount($deviceResponse);
                 }
 
+                if (
+                    $deviceResponse['task_type'] == 'live_comment_multi_shopee' ||
+                    $deviceResponse['task_type'] == 'live_comment_multi_tiktok' ||
+                    $deviceResponse['task_type'] == 'live_comment_single_shopee' ||
+                    $deviceResponse['task_type'] == 'live_comment_single_tiktok'
+                ) {
+                    $this->updateLiveStatus($deviceResponse);
+                }
             } else {
                 $this->handleFailedResponse($response);
             }
@@ -101,6 +110,36 @@ class RunTaskJob implements ShouldQueue
                 'task_id' => $this->task['id'],
                 'added_like_count' => $deviceResponse['like_count'],
                 'new_like_count' => $liveView->like_count
+            ]);
+        } else {
+            Log::warning('LiveView not found', ['task_id' => $this->task['id']]);
+        }
+    }
+
+    protected function updateLiveStatus($deviceResponse)
+    {
+        $liveView = LiveComment::find($this->task['id']);
+
+        if ($liveView) {
+            $taskStatus = $this->task['status']; 
+
+            $statusMap = [
+                'offline' => 1,
+                'online' => 2,
+            ];
+
+            $newLiveStatus = $statusMap[$deviceResponse['live_status']] ?? $liveView->live_status;
+
+            if ($newLiveStatus == 2 && $taskStatus == 4) {
+                $newLiveStatus = 1;
+            }
+
+            $liveView->live_status = $newLiveStatus;
+            $liveView->save();
+
+            Log::info('Updated live_status for LiveView', [
+                'task_id' => $this->task['id'],
+                'new_live_status' => $liveView->live_status
             ]);
         } else {
             Log::warning('LiveView not found', ['task_id' => $this->task['id']]);

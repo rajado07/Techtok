@@ -344,7 +344,6 @@ $(document).ready(() => {
     });
   }
 
-
   function updateStatus(ids, type, status) {
     fetch(`/engagements/views/update/status`, {
       method: 'POST',
@@ -425,64 +424,6 @@ $(document).ready(() => {
         console.error('Error:', error);
         initialize.toast(data);
       });
-  }
-
-  window.getGroups = function (modalId) {
-    let url = `/devices/group/read`;
-
-    fetch(url)
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-        return response.json();
-      })
-      .then(data => {
-        const modal = document.querySelector(`#${modalId} .modal-body`);
-        const select = modal.querySelector('#selectGroup');
-        select.innerHTML = `<option disabled selected>Select Groups</option>`;
-
-        data.forEach(group => {
-          const option = document.createElement('option');
-          option.value = group.id;
-          option.textContent = `${group.name} - ${group.brand} (${group.type})`;
-          select.appendChild(option);
-        });
-
-        $(select).select2({
-          dropdownParent: $(modal),
-          closeOnSelect: true
-        });
-      })
-      .catch(error => console.error('Error:', error));
-  }
-
-  window.getChannels = function (modalId) {
-    const url = `/channels/channel/read`;
-    fetch(url)
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-        return response.json();
-      })
-      .then(data => {
-        const modal = document.querySelector(`#${modalId} .modal-body`);
-        const select = modal.querySelector('#selectChannel');
-        select.innerHTML = `<option disabled selected>Select Channel</option>`;
-
-        data.forEach(channel => {
-          const option = document.createElement('option');
-          option.value = channel.id;
-          option.textContent = channel.name;
-          select.appendChild(option);
-        });
-        $(select).select2({
-          dropdownParent: $(modal),
-          closeOnSelect: true
-        });
-      })
-      .catch(error => console.error('Error:', error));
   }
 
   function init() {

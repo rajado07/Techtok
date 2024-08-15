@@ -116,19 +116,18 @@ class EngagementViewController extends Controller
                 }
             }
 
-            $successMessage = "Updated successfully.";
-            if ($type == 'start') {
-                $successMessage = "$updateCount Task started successfully.";
-            } elseif ($type == 'archived') {
-                $successMessage = "$updateCount Task archived successfully.";
-            }
+            // Directly use the type in the success message
+            $successMessage = "$updateCount task(s) $type successfully.";
 
             return response()->json([
                 'message' => $successMessage,
                 'type' => 'success'
             ]);
         } catch (\Exception $e) {
-            return response()->json(['message' => 'Failed: ' . $e->getMessage(), 'type' => 'error']);
+            return response()->json([
+                'message' => 'Failed: ' . $e->getMessage(),
+                'type' => 'error'
+            ]);
         }
     }
 
@@ -164,5 +163,4 @@ class EngagementViewController extends Controller
             });
         return response()->json($engagementViews);
     }
-
 }

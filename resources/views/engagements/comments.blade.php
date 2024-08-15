@@ -157,14 +157,9 @@
                                 style="display: none;"><i class="ri-settings-5-line"></i> Settings</button>
                             <div class="dropdown-menu">
                                 <a class="dropdown-item" href="#" id="runSelected">Run Selected Task</a>
-                                {{-- <a class="dropdown-item" href="#" id="deleteSelected">Delete Selected Task</a> --}}
-                                <a class="dropdown-item" href="#" id="archivedSelected">Archived Selected Task</a>
-                                {{-- <a class="dropdown-item" href="#" id="editSelected">Edit Selected Task</a> --}}
+                                <a class="dropdown-item" href="#" id="stopSelected">Stop Selected Task</a>
                                 <a class="dropdown-item" id="forceStopSelected" href="#">Force Stop Selected Task</a>
                             </div>
-                            {{-- <button type="button" id="import" class="btn btn-outline-seconday"
-                                data-bs-toggle="modal" data-bs-target="#importModal"><i class="bi bi-upload"></i>
-                                Import</button> --}}
                             <button type="button" id="addNew"
                                 onclick="getCommentCategories('addModal'), getChannels('addModal'),getGroups('addModal'),getBrands('addModal')"
                                 class="btn btn-outline-scondary" data-bs-toggle="modal" data-bs-target="#addModal"><i

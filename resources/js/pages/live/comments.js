@@ -58,7 +58,13 @@ $(document).ready(() => {
                         }
                     },
                     {
-                        targets: [12, 13],
+                        targets: 13,
+                        render: function (data, type, row) {
+                            return type === 'display' ? dataTableHelper.translateStatusLive(data) : data;
+                        }
+                    },
+                    {
+                        targets: 12,
                         render: function (data, type, row) {
                             const statusBadge = dataTableHelper.translateStatus(data);
                             const message = row.message;
@@ -219,13 +225,13 @@ $(document).ready(() => {
 
     function stopSelected() {
         $(document).on('click', '#stopSelected', function () {
-            updateStatus(selectedData, 'start', 4);
+            updateStatus(selectedData, 'stop', 4);
         });
     }
 
     function forceStopSelected() {
         $(document).on('click', '#forceStopSelected', function () {
-            updateStatus(selectedData, 'start', 5);
+            updateStatus(selectedData, 'force stop', 5);
         });
     }
 
@@ -349,117 +355,6 @@ $(document).ready(() => {
                 initialize.toast(data);
             });
     }
-
-    window.getGroups = function (modalId) {
-        let url = `/devices/group/read`;
-
-        fetch(url)
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-                return response.json();
-            })
-            .then(data => {
-                const modal = document.querySelector(`#${modalId} .modal-body`);
-                const select = modal.querySelector('#selectGroup');
-                select.innerHTML = `<option disabled selected>Select Groups</option>`;
-
-                data.forEach(group => {
-                    const option = document.createElement('option');
-                    option.value = group.id;
-                    option.textContent = `${group.name} - ${group.brand} (${group.type})`;
-                    select.appendChild(option);
-                });
-
-                $(select).select2({
-                    dropdownParent: $(modal),
-                    closeOnSelect: true
-                });
-            })
-            .catch(error => console.error('Error:', error));
-    }
-
-    window.getCommentCategories = function (modalId) {
-        let url = `/comments/comment-categories/read`;
-
-        fetch(url)
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-                return response.json();
-            })
-            .then(data => {
-                const modal = document.querySelector(`#${modalId} .modal-body`);
-                const select = modal.querySelector('#selectCategories');
-                select.innerHTML = `<option disabled selected>Select Comment Categories</option>`;
-
-                data.forEach(category => {
-                    const option = document.createElement('option');
-                    option.value = category.id;
-                    option.textContent = `${category.name} - ${category.brand} (${category.type})`;
-                    select.appendChild(option);
-                });
-
-                $(select).select2({
-                    dropdownParent: $(modal),
-                    closeOnSelect: true
-                });
-            })
-            .catch(error => console.error('Error:', error));
-    }
-
-    window.getChannels = function (modalId) {
-        const url = `/channels/channel/read`;
-        fetch(url)
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-                return response.json();
-            })
-            .then(data => {
-                const modal = document.querySelector(`#${modalId} .modal-body`);
-                const select = modal.querySelector('#selectChannel');
-                select.innerHTML = ``;
-
-                data.forEach(channel => {
-                    const option = document.createElement('option');
-                    option.value = channel.id;
-                    option.textContent = channel.name;
-                    select.appendChild(option);
-                });
-                $(select).select2({
-                    dropdownParent: $(modal),
-                    closeOnSelect: true
-                });
-            })
-            .catch(error => console.error('Error:', error));
-    }
-
-    window.getBrands = function (modalId) {
-        fetch('/brands/brand/read')
-            .then(response => response.json())
-            .then(data => {
-                const modal = document.querySelector(`#${modalId} .modal-body`);
-                const select = modal.querySelector('#selectBrand');
-                select.innerHTML = `<option disabled selected>Select Brand</option>`;
-                data.forEach(brand => {
-                    const option = document.createElement('option');
-                    option.value = brand.id;
-                    option.textContent = brand.name;
-                    select.appendChild(option);
-                });
-                $(select).select2({
-                    dropdownParent: $(modal),
-                    closeOnSelect: true,
-                });
-            })
-            .catch(error => console.error('Error:', error));
-    }
-
-
 
     function init() {
         dataTableHelper.checkAll();

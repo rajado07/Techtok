@@ -1,26 +1,25 @@
 function translateStatus(status) {
   const statusMap = {
-    1: '<span class="badge bg-secondary text-light rounded-pill">Ready</span>',
-    2: '<span class="badge bg-info rounded-pill">Wait For Running</span>',
-    3: '<span class="badge bg-success rounded-pill">Running</span>',
-    4: '<span class="badge bg-info rounded-pill">Wait For Stopped</span>',
-    5: '<span class="badge bg-danger rounded-pill">Stopped</span>',
-    6: '<span class="badge bg-dark rounded-pill">Completed</span>',
-
+    1: '<span style="display: flex; align-items: center;"><i class="ri-check-line text-secondary" style="font-size: 1.5em; margin-right: 0.5em;"></i> Ready</span>',
+    2: '<span style="display: flex; align-items: center;"><i class="ri-time-line text-info" style="font-size: 1.5em; margin-right: 0.5em;"></i> Wait For Running</span>',
+    3: '<span style="display: flex; align-items: center;"><i class="ri-play-circle-line text-success" style="font-size: 1.5em; margin-right: 0.5em;"></i> Running</span>',
+    4: '<span style="display: flex; align-items: center;"><i class="ri-pause-circle-line text-info" style="font-size: 1.5em; margin-right: 0.5em;"></i> Wait For Stopped</span>',
+    5: '<span style="display: flex; align-items: center;"><i class="ri-stop-circle-line text-danger" style="font-size: 1.5em; margin-right: 0.5em;"></i> Stopped</span>',
+    6: '<span style="display: flex; align-items: center;"><i class="ri-checkbox-circle-line text-dark" style="font-size: 1.5em; margin-right: 0.5em;"></i> Completed</span>',
   };
-  return statusMap[parseInt(status, 10)] || '<span class="badge bg-dark rounded-pill">Unknown</span>';
+  return statusMap[parseInt(status, 10)] || '<span style="display: flex; align-items: center;"><i class="ri-question-line text-dark" style="font-size: 1.5em; margin-right: 0.5em;"></i> Unknown</span>';
 }
 
 function translateStatusDevice(status) {
   const statusMap = {
-    1: '<span class="badge bg-secondary text-light rounded-pill">Ready</span>',
-    2: '<span class="badge bg-success rounded-pill">Running</span>',
-    3: '<span class="badge bg-warning rounded-pill">Exeption</span>',
-    4: '<span class="badge bg-info rounded-pill">Wait For Reboot</span>',
-    5: '<span class="badge bg-info rounded-pill">Rebooting</span>',
-    6: '<span class="badge bg-warning rounded-pill">Under Maintenance</span>',
+    1: '<span style="display: flex; align-items: center;"><i class="ri-check-line text-secondary" style="font-size: 1.5em; margin-right: 0.5em;"></i> Ready</span>',
+    2: '<span style="display: flex; align-items: center;"><i class="ri-play-circle-line text-success" style="font-size: 1.5em; margin-right: 0.5em;"></i> Running</span>',
+    3: '<span style="display: flex; align-items: center;"><i class="ri-alert-line text-warning" style="font-size: 1.5em; margin-right: 0.5em;"></i> Exception</span>',
+    4: '<span style="display: flex; align-items: center;"><i class="ri-time-line text-info" style="font-size: 1.5em; margin-right: 0.5em;"></i> Wait For Reboot</span>',
+    5: '<span style="display: flex; align-items: center;"><i class="ri-restart-line text-info" style="font-size: 1.5em; margin-right: 0.5em;"></i> Rebooting</span>',
+    6: '<span style="display: flex; align-items: center;"><i class="ri-tools-line text-warning" style="font-size: 1.5em; margin-right: 0.5em;"></i> Under Maintenance</span>',
   };
-  return statusMap[parseInt(status, 10)] || '<span class="badge bg-dark rounded-pill">Unknown</span>';
+  return statusMap[parseInt(status, 10)] || '<span style="display: flex; align-items: center;"><i class="ri-question-line text-dark" style="font-size: 1.5em; margin-right: 0.5em;"></i> Unknown</span>';
 }
 
 function translateStatusAppiumServer(status) {
@@ -75,6 +74,14 @@ function translateMarketPlace(marketPlace) {
     4: '<i class="ri-shopping-bag-3-line"></i><span> Lazada</span>',
   };
   return marketPlaceMap[parseInt(marketPlace, 10)] || '<span class="badge bg-dark rounded-pill">Unknown</span>';
+}
+
+function translateStatusLive(status) {
+  const statusMap = {
+    1: '<span style="display: flex; align-items: center;"><i class="ri-live-line text-danger" style="font-size: 1.5em; margin-right: 0.5em;"></i> Offline</span>',
+    2: '<span style="display: flex; align-items: center;"><i class="ri-live-line text-success" style="font-size: 1.5em; margin-right: 0.5em;"></i> Online</span>',
+  };
+  return statusMap[parseInt(status, 10)] || '<span style="display: flex; align-items: center;"><i class="ri-question-line text-dark" style="font-size: 1.5em; margin-right: 0.5em;"></i> Unknown</span>';
 }
 
 function translateTimestampWithBadge(timestamp) {
@@ -187,6 +194,7 @@ export default {
   translateStatusLog,
   translateBrand,
   translateMarketPlace,
+  translateStatusLive,
   translateTimestampWithBadge,
   shortenText,
   formatSchedule,

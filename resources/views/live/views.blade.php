@@ -44,11 +44,11 @@
                     <form id="edit">
                         <input type="hidden" id="editRowId" name="id">
                         <div class="mb-3">
-                            <select id="editProfileType" name="profile" class="form-control select2"
+                            {{-- <select id="editProfileType" name="profile" class="form-control select2"
                                 data-toggle="select2">
-                                {{-- <option disabled selected>Select Profile Type</option> --}}
+                                <option disabled selected>Select Profile Type</option>
                                 <option value="single">Single</option>
-                            </select>
+                            </select> --}}
                         </div>
                         <div class="mb-3">
                             <select id="editType" name="type" class="form-control select2" data-toggle="select2"
@@ -64,13 +64,13 @@
                         </div>
                         <div class="mb-0">
                             <div class="row">
+                                {{-- <div class="col">
+                                    <input class="form-control mb-3" id="editLikeCount" name="like_count"
+                                        placeholder="Enter Like Count" required>
+                                </div> --}}
                                 <div class="col">
-                                    <input class="form-control mb-3" id="editLikeCount" name="like_count" placeholder="Enter Like Count"
-                                        required>
-                                </div>
-                                <div class="col">
-                                    <input class="form-control mb-3" id="editSpeedCount" name="like_speed" placeholder="Enter Speed Count"
-                                        required>
+                                    <input class="form-control mb-3" id="editSpeedCount" name="like_speed"
+                                        placeholder="Enter Speed Count" required>
                                 </div>
                             </div>
                         </div>
@@ -103,11 +103,11 @@
                 <div class="modal-body">
                     <form id="add">
                         <div class="mb-3">
-                            <select id="addProfileType" name="profile" class="form-control select2"
+                            {{-- <select id="addProfileType" name="profile" class="form-control select2"
                                 data-toggle="select2">
-                                {{-- <option disabled selected>Select Profile Type</option> --}}
+                                <option disabled selected>Select Profile Type</option>
                                 <option value="single">Single</option>
-                            </select>
+                            </select> --}}
                         </div>
                         <div class="mb-3">
                             <select id="addType" name="type" class="form-control select2" data-toggle="select2"
@@ -123,10 +123,10 @@
                         </div>
                         <div class="mb-0">
                             <div class="row">
-                                <div class="col">
+                                {{-- <div class="col">
                                     <input class="form-control mb-3" name="like_count" placeholder="Enter Like Count"
                                         required>
-                                </div>
+                                </div> --}}
                                 <div class="col">
                                     <input class="form-control mb-3" name="like_speed" placeholder="Enter Speed Count"
                                         required>
@@ -173,16 +173,10 @@
                                 style="display: none;"><i class="ri-settings-5-line"></i> Settings</button>
                             <div class="dropdown-menu">
                                 <a class="dropdown-item" href="#" id="runSelected">Run Selected Task</a>
-                                {{-- <a class="dropdown-item" href="#" id="deleteSelected">Delete Selected Task</a> --}}
-                                <a class="dropdown-item" href="#" id="archivedSelected">Archived Selected Task</a>
-                                {{-- <a class="dropdown-item" href="#" id="editSelected">Edit Selected Task</a> --}}
+                                <a class="dropdown-item" href="#" id="stopSelected">Stop Selected Task</a>
                                 <a class="dropdown-item" id="forceStopSelected" href="#">Force Stop Selected Task</a>
                             </div>
-                            {{-- <button type="button" id="import" class="btn btn-outline-seconday"
-                                data-bs-toggle="modal" data-bs-target="#importModal"><i class="bi bi-upload"></i>
-                                Import</button> --}}
-                            <button type="button" id="addNew"
-                                onclick="getGroups('addModal'), getChannels('addModal')"
+                            <button type="button" id="addNew" onclick="getGroups('addModal'), getChannels('addModal')"
                                 class="btn btn-outline-scondary" data-bs-toggle="modal" data-bs-target="#addModal"><i
                                     class="ri-play-list-add-line me-1"></i> Add New</button>
                         </div>
