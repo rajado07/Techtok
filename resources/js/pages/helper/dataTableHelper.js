@@ -35,7 +35,7 @@ function translateStatusAppiumServer(status) {
 function translateUsbStatus(status) {
   const statusMap = {
     'connected': '<i class="ri-checkbox-circle-line text-success"></i> Connected',
-    'not_connected': '<i class="ri-close-circle-line text-secondary"></i> Not Connected',
+    'not_connected': '<i class="ri-close-circle-line text-danger"></i> Disconnected',
     'unauthorized': '<i class="ri-error-warning-line text-warning"></i> Unauthorized',
     'offline': '<i class="ri-usb-line text-danger"></i> Offline',
   };
@@ -51,6 +51,8 @@ function translateStatusLog(status) {
     return `<span class="badge bg-danger rounded-pill">${status}</span>`;
   } else if (lowerCaseStatus.includes('warning')) {
     return `<span class="badge bg-warning rounded-pill">${status}</span>`;
+  } else if (lowerCaseStatus.includes('success')) {
+    return `<span class="badge bg-success rounded-pill">${status}</span>`;
   } else {
     return `<span class="badge bg-dark rounded-pill">${status}</span>`;
   }
