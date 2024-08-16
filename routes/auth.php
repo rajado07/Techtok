@@ -209,12 +209,6 @@ Route::get('/devices/device/read', [DeviceController::class, 'getDevices'])
 Route::get('/devices/device/status', [DeviceController::class, 'getDevicesStatus'])
     ->middleware('auth');
 
-Route::get('/devices/device/available', [DeviceController::class, 'getAvailableDevicesToAssign'])
-    ->middleware('auth');
-
-Route::get('/devices/device/group/{id}', [DeviceController::class, 'getDevicesByGroupId'])
-    ->middleware('auth');
-
 Route::post('/devices/device/store', [DeviceController::class, 'store'])
     ->middleware('auth');
 
@@ -228,6 +222,9 @@ Route::post('/devices/device/update', [DeviceController::class, 'update'])
     ->middleware('auth');
 
 Route::post('/devices/device/update-status', [DeviceController::class, 'updateStatus'])
+    ->middleware('auth');
+
+Route::post('/devices/device/update-device-group', [DeviceController::class, 'updateDeviceGroup'])
     ->middleware('auth');
 
 

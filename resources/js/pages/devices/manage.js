@@ -205,20 +205,107 @@ $(document).ready(() => {
     setInterval(getDeviceStatus, 1000); // Kemudian memperbarui status setiap 3 detik
   }
 
-  let selectedData = [];
+  let selectedData = [];  // Menyimpan ID
+  let selectedDevice = []; // Menyimpan no_hp
+
   function getSelectedData() {
     $(document).on('change', '.rowCheckbox, #checkAll', function () {
-      selectedData = [];
-      if ($('#checkAll').is(':checked')) {
-        $('.rowCheckbox').each(function () {
-          $(this).prop('checked', true);
-          selectedData.push($(this).val());
+      const isCheckAll = $(this).attr('id') === 'checkAll';
+
+      if (isCheckAll && $('#checkAll').is(':checked')) {
+        // Jika "Check All" dicentang
+        dataTableInstance.rows({ search: 'applied' }).every(function () {
+          const rowData = this.data();
+          if (!selectedData.includes(rowData.id)) {
+            selectedData.push(rowData.id); // Simpan ID
+            selectedDevice.push(rowData.no_hp); // Simpan no_hp
+          }
+        });
+      } else if (isCheckAll && !$('#checkAll').is(':checked')) {
+        // Jika "Check All" tidak dicentang
+        dataTableInstance.rows({ search: 'applied' }).every(function () {
+          const rowData = this.data();
+          const index = selectedData.indexOf(rowData.id);
+          if (index !== -1) {
+            selectedData.splice(index, 1); // Hapus ID
+            selectedDevice.splice(index, 1); // Hapus no_hp
+          }
         });
       } else {
-        $('.rowCheckbox:checked').each(function () {
-          selectedData.push($(this).val());
-        });
+        const rowId = $(this).val();
+        const rowData = dataTableInstance.row($(this).closest('tr')).data();
+        const index = selectedData.indexOf(rowId);
+
+        if ($(this).is(':checked')) {
+          if (index === -1) {
+            selectedData.push(rowId); // Simpan ID
+            selectedDevice.push(rowData.no_hp); // Simpan no_hp
+          }
+        } else {
+          if (index !== -1) {
+            selectedData.splice(index, 1); // Hapus ID
+            selectedDevice.splice(index, 1); // Hapus no_hp
+          }
+        }
       }
+
+      updateSelectedColumns();
+    });
+
+    // Memulihkan status checkbox setelah setiap redraw
+    $('#basic-datatable').on('draw.dt', function () {
+      dataTableInstance.rows().every(function () {
+        const rowData = this.data();
+        if (selectedData.includes(rowData.id)) {
+          $(this.node()).find('.rowCheckbox').prop('checked', true);
+        }
+      });
+      updateSelectedColumns();
+    });
+  }
+
+  function updateSelectedColumns() {
+    let selectedColumnsText = '';
+    if (selectedDevice.length > 0) {
+      selectedColumnsText = selectedDevice.map((no_hp, index) =>
+        `<span class="badge bg-secondary rounded-pill">
+                ${no_hp} 
+                <span class="badge-close" data-index="${index}" style="cursor:pointer;">&times;</span>
+            </span>`
+      ).join(' ');
+      $('#selectedColumns').show(); // Tampilkan elemen jika ada data yang dipilih
+      $('#settings').show(); // Tampilkan tombol settings
+    } else {
+      $('#selectedColumns').hide(); // Sembunyikan elemen jika tidak ada data yang dipilih
+      $('#settings').hide(); // Sembunyikan tombol settings
+    }
+
+    // Update the badges
+    $('#badgeContainer').html(selectedColumnsText);
+
+    // Panggil fungsi untuk menambahkan event listener ke badge-close
+    addBadgeCloseListener();
+  }
+
+  // Fungsi untuk menambahkan event listener ke badge-close
+  function addBadgeCloseListener() {
+    $('.badge-close').off('click').on('click', function () {
+      const index = $(this).data('index');
+      const idToRemove = selectedData[index];
+
+      // Hapus item dari selectedData dan selectedDevice
+      selectedData.splice(index, 1);
+      selectedDevice.splice(index, 1);
+
+      // Uncheck checkbox yang sesuai
+      dataTableInstance.rows().every(function () {
+        const rowData = this.data();
+        if (rowData.id == idToRemove) {
+          $(this.node()).find('.rowCheckbox').prop('checked', false);
+        }
+      });
+
+      updateSelectedColumns();
     });
   }
 
@@ -246,14 +333,30 @@ $(document).ready(() => {
     });
   }
 
-  // Action
+  function setDeviceToReboot() {
+    $(document).on('click', '#setDeviceToReboot', function () {
+      updateStatus(selectedData, 'wait for reboot', 4);
+    });
+  }
 
-  async function updateDeviceStatus(type, ids, status) {
-    // Pastikan IDs adalah array, jika tidak ubah menjadi array
+  function setDeviceToReady() {
+    $(document).on('click', '#setDeviceToReady', function () {
+      updateStatus(selectedData, 'ready', 1);
+    });
+  }
+
+  function setDeviceToMaintenance() {
+    $(document).on('click', '#setDeviceToMaintenance', function () {
+      updateStatus(selectedData, 'maintenance', 6);
+    });
+  }
+
+
+  // Action
+  async function updateStatus(ids, type, status) {
     if (!Array.isArray(ids)) {
       ids = [ids];
     }
-
     try {
       const response = await fetch('/devices/device/update-status', {
         method: "POST",
@@ -262,14 +365,21 @@ $(document).ready(() => {
           'X-CSRF-Token': csrfToken,
         },
         body: JSON.stringify({
-          type: type,
           ids: ids,
+          type: type,
           status: status,
         }),
       });
 
       const data = await response.json();
       initialize.toast(data); // Panggil fungsi toast dengan data response
+      // Reset selection
+      selectedData = [];
+      selectedDevice = [];
+      $('#selectedColumns').hide(); // Sembunyikan elemen yang menampilkan badge
+      $('.rowCheckbox').prop('checked', false); // Uncheck all checkboxes
+      $('#checkAll').prop('checked', false); // Uncheck "Check All" checkbox
+      $('#settings').hide(); // Sembunyikan tombol editGroup
 
     } catch (error) {
       initialize.toast({
@@ -400,6 +510,47 @@ $(document).ready(() => {
       });
   }
 
+  window.submitUpdateDeviceGroupForm = function () {
+    const form = document.getElementById('updateDeviceGroup');
+    const formData = new FormData(form);
+
+    // Tambahkan selectedData ke formData
+    selectedData.forEach(id => {
+      formData.append('ids[]', id);
+    });
+
+    fetch('/devices/device/update-device-group', {
+      method: 'POST',
+      body: formData,
+      headers: {
+        'X-CSRF-Token': csrfToken,
+      },
+    })
+      .then(response => response.json())
+      .then(data => {
+        $('#updateDeviceGroupFormSubmit').html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true">').prop('disabled', true);
+        // Reload dataTable dan tunggu hingga selesai
+        dataTableInstance.ajax.reload(() => {
+          $('#updateDeviceGroupFormSubmit').html('Save changes').prop('disabled', false);
+          initialize.toast(data);
+          $('#updateDeviceGroupModal').modal('hide');
+          form.reset();
+
+          // Reset selection
+          selectedData = [];
+          selectedDevice = [];
+          $('#selectedColumns').hide(); // Sembunyikan elemen yang menampilkan badge
+          $('.rowCheckbox').prop('checked', false); // Uncheck all checkboxes
+          $('#checkAll').prop('checked', false); // Uncheck "Check All" checkbox
+          $('#settings').hide(); // Sembunyikan tombol editGroup
+        });
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        initialize.toast(data);
+      });
+  }
+
   function init() {
     // Initialise External Helper
     initialize.dateTimePicker();
@@ -419,6 +570,9 @@ $(document).ready(() => {
     deleteAction();
     editAction();
     rebootAction();
+    setDeviceToReboot();
+    setDeviceToReady();
+    setDeviceToMaintenance();
 
   }
   init();

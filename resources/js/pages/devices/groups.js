@@ -54,9 +54,7 @@ $(document).ready(() => {
                         <i class="ri-settings-4-line"></i>
                       </a>
                       <ul class="dropdown-menu dropdown-menu-animated">
-                        <li><a class="dropdown-item action-reboot" data-id="${row.id}" href="#"><i class="ri-restart-line"></i> Reboot</a></li>
-                        <li><a class="dropdown-item action-edit" data-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editModal" href="#"><i class="ri-eye-line"></i> View Devices </a></li>
-                        <li><a class="dropdown-item action-edit" data-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editModal" href="#" onclick="getBrands('editModal'); getDeviceAvailableToAssign('editModal')"><i class="ri-settings-3-line"></i> Edit</a></li>
+                        <li><a class="dropdown-item action-edit" data-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editModal" href="#" onclick="getBrands('editModal')"><i class="ri-settings-3-line"></i> Edit</a></li>
                         <li><a class="dropdown-item action-delete" data-id="${row.id}" href="#"><i class="ri-delete-bin-2-line"></i> Delete</a></li>
                       </ul>
                   </div>
@@ -112,48 +110,7 @@ $(document).ready(() => {
       const rowId = $(this).data('id');
       $('#editRowId').val(rowId);
       editRow(rowId);
-      loadDevice(rowId);
     });
-  }
-
-  function rebootAction() {
-    $(document).on('click', '.action-reboot', function () {
-      const rowId = $(this).data('id');
-      updateDeviceStatus('group', rowId, '4');
-    });
-  }
-
-  // Action
-
-  async function updateDeviceStatus(type, ids, status) {
-    // Pastikan IDs adalah array, jika tidak ubah menjadi array
-    if (!Array.isArray(ids)) {
-      ids = [ids];
-    }
-
-    try {
-      const response = await fetch('/devices/device/update-status', {
-        method: "POST",
-        headers: {
-          'Content-Type': 'application/json',
-          'X-CSRF-Token': csrfToken,
-        },
-        body: JSON.stringify({
-          type: type,
-          ids: ids,
-          status: status,
-        }),
-      });
-
-      const data = await response.json();
-      initialize.toast(data); // Panggil fungsi toast dengan data response
-
-    } catch (error) {
-      initialize.toast({
-        message: 'Failed: ' + error.message,
-        type: 'error'
-      }); // Tampilkan error jika terjadi kesalahan
-    }
   }
 
   // Action
@@ -192,51 +149,6 @@ $(document).ready(() => {
       .catch(error => console.error('Failed to fetch data:', error));
   }
 
-  function loadDevice(groupId) {
-    let selectedDeviceIds = [];
-
-    fetch(`/devices/device/group/${groupId}`)
-      .then(response => response.json())
-      .then(groupData => {
-        const select = document.getElementById('editDevice');
-        while (select.firstChild) select.removeChild(select.firstChild);
-
-        if (groupData.length) {
-          groupData.forEach(device => {
-            const option = document.createElement('option');
-            option.value = device.id;
-            option.textContent = device.no_hp;
-            option.selected = true;
-            select.appendChild(option);
-            selectedDeviceIds.push(device.id);
-          });
-        }
-        $('#editDevice').select2({
-          dropdownParent: $('#addModal .modal-body'),
-          closeOnSelect: false,
-        }).trigger('change');
-
-        const groupType = document.getElementById('editType').value;
-        return fetch(`/devices/device/available/${groupType}`);
-      })
-      .then(response => response.json())
-      .then(availableDevices => {
-        availableDevices.forEach(device => {
-          if (!selectedDeviceIds.includes(device.id)) {
-            const option = document.createElement('option');
-            option.value = device.id;
-            option.textContent = device.no_hp;
-            document.getElementById('editDevice').appendChild(option);
-          }
-        });
-        $('#editDevice').select2({
-          dropdownParent: $('#editModal .modal-body'),
-          closeOnSelect: false,
-        }).trigger('change');
-      })
-      .catch(error => console.error('Error:', error));
-  }
-
   window.getBrands = function (modalId) {
     fetch('/brands/brand/read')
       .then(response => response.json())
@@ -253,31 +165,6 @@ $(document).ready(() => {
         $(select).select2({
           dropdownParent: $(modal),
           closeOnSelect: true,
-        });
-      })
-      .catch(error => console.error('Error:', error));
-  }
-
-  window.getDeviceAvailableToAssign = function (modalId) {
-    fetch('/devices/device/available')  // Menggunakan URL baru tanpa 'type'
-      .then(response => response.json())
-      .then(data => {
-        const modal = document.querySelector(`#${modalId} .modal-body`);
-        const select = modal.querySelector('#selectDevice');
-        
-        // Mengosongkan select sebelum menambahkan opsi baru
-        select.innerHTML = ''; 
-
-        data.forEach(device => {
-          const option = document.createElement('option');
-          option.value = device.id;
-          option.textContent = `${device.no_hp} - ${device.serial_number} - ${device.type}`;
-          select.appendChild(option);
-        });
-
-        $(select).select2({
-          dropdownParent: $(modal),
-          closeOnSelect: false,
         });
       })
       .catch(error => console.error('Error:', error));
@@ -354,7 +241,6 @@ $(document).ready(() => {
     // Action
     deleteAction();
     editAction();
-    rebootAction();
 
   }
   init();

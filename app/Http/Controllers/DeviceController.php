@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Device;
+use App\Models\DeviceGroup;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -183,50 +184,80 @@ class DeviceController extends Controller
 
     public function updateStatus(Request $request)
     {
+        $ids = $request->input('ids');
+        $type = $request->input('type');
+        $status = $request->input('status');
+
+        $updateCount = 0;
+
         try {
-            // Validasi input
-            $validatedData = $request->validate([
-                'type' => 'required|string|in:device,group',
-                'ids' => 'required|array',
-                'ids.*' => 'integer', // Memastikan setiap ID adalah integer
-                'status' => 'required|integer', // Status yang akan diupdate
-            ]);
-
-            // Ambil data dari request
-            $type = $validatedData['type'];
-            $ids = $validatedData['ids'];
-            $status = $validatedData['status'];
-
-            if ($type === 'device') {
-                // Jika tipe adalah device, update status berdasarkan ID langsung
-                Device::whereIn('id', $ids)->update(['status' => $status]);
-            } elseif ($type === 'group') {
-                // Jika tipe adalah group, cari semua device berdasarkan group IDs
-                $deviceIds = Device::whereIn('device_group_id', $ids)->pluck('id');
-
-                // Jika tidak ada perangkat yang ditemukan dalam grup
-                if ($deviceIds->isEmpty()) {
-                    return response()->json([
-                        'message' => 'No devices found in the specified group.',
-                        'type' => 'warning',
-                    ]);
+            foreach ($ids as $id) {
+                $model = Device::find($id);
+                if ($model) {
+                    $model->status = $status;
+                    $model->save();
+                    $updateCount++;
                 }
-
-                // Update status pada semua device yang ditemukan
-                Device::whereIn('id', $deviceIds)->update(['status' => $status]);
             }
 
-            // Kembalikan response JSON dengan format yang diinginkan
+            $successMessage = "$updateCount Device(s) updated to $type successfully.";
+
             return response()->json([
-                'message' => 'Device status updated successfully',
-                'type' => 'success',
+                'message' => $successMessage,
+                'type' => 'success'
             ]);
         } catch (\Exception $e) {
-            // Tangani kesalahan dan kembalikan response JSON dengan pesan error
             return response()->json([
                 'message' => 'Failed: ' . $e->getMessage(),
-                'type' => 'error',
+                'type' => 'error'
             ]);
         }
     }
+
+    public function updateDeviceGroup(Request $request)
+    {
+        $ids = $request->input('ids');
+        $deviceGroupId = $request->input('device_group_id');
+
+        $updateCount = 0;
+
+        try {
+            // Cari device group berdasarkan device_group_id
+            $deviceGroup = DeviceGroup::find($deviceGroupId);
+
+            if ($deviceGroup) {
+                $deviceGroupName = $deviceGroup->name; // Ambil nama dari device_group
+                $deviceGroupType = $deviceGroup->type; // Ambil type dari device_group
+
+                foreach ($ids as $id) {
+                    $model = Device::find($id);
+                    if ($model) {
+                        $model->device_group_id = $deviceGroupId;
+                        $model->type = $deviceGroupType; // Set type device dengan type dari device_group
+                        $model->save();
+                        $updateCount++;
+                    }
+                }
+
+                $successMessage = "$updateCount Device(s) updated with device Group Name '$deviceGroupName' and type $deviceGroupType";
+
+                return response()->json([
+                    'message' => $successMessage,
+                    'type' => 'success'
+                ]);
+            } else {
+                return response()->json([
+                    'message' => 'Device Group not found.',
+                    'type' => 'error'
+                ]);
+            }
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Failed: ' . $e->getMessage(),
+                'type' => 'error'
+            ]);
+        }
+    }
+
+    
 }

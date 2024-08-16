@@ -257,6 +257,7 @@ $(document).ready(() => {
                 $('#editLink').val(data.link || '');
                 $('#editLimit').val(data.limit || '');
                 $('#selectChannel').val(data.channel_id || '').trigger('change');
+                $('#editType').val(data.type || '').trigger('change');
                 $('#selectBrand').val(data.brand_id || '').trigger('change');
                 $('#selectCategories').val(data.comment_category_id || '').trigger('change');
                 $('#selectGroup').val(data.device_group_id || '').trigger('change');

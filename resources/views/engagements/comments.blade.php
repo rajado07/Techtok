@@ -44,7 +44,8 @@
                     <form id="edit">
                         <input type="hidden" id="editRowId" name="id">
                         <div class="mb-3">
-                            <select id="selectBrand" name="brand_id" class="form-control select2" data-toggle="select2" required></select>
+                            <select id="selectBrand" name="brand_id" class="form-control select2" data-toggle="select2"
+                                required></select>
                         </div>
                         <div class="mb-3">
                             <select id="selectCategories" name="comment_category_id" class="form-control select2"
@@ -57,7 +58,7 @@
                         <div class="mb-3">
                             <select id="editType" name="type" class="form-control select2" data-toggle="select2"
                                 required>
-                                <option disabled selected>Select Type</option>
+                                {{-- <option disabled selected>Select Type</option> --}}
                                 <option value="internal">Internal</option>
                                 <option value="external">External</option>
                             </select>
@@ -95,7 +96,8 @@
                 <div class="modal-body">
                     <form id="add">
                         <div class="mb-3">
-                            <select id="selectBrand" name="brand_id" class="form-control select2" data-toggle="select2"></select>
+                            <select id="selectBrand" name="brand_id" class="form-control select2"
+                                data-toggle="select2"></select>
                         </div>
                         <div class="mb-3">
                             <select id="selectCategories" name="comment_category_id" class="form-control select2"
@@ -127,7 +129,8 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-primary" onclick="submitAddForm()" id="addFormSubmit">Save changes</button>
+                    <button type="button" class="btn btn-primary" onclick="submitAddForm()" id="addFormSubmit">Save
+                        changes</button>
                 </div>
             </div>
         </div>
@@ -168,12 +171,14 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    <table id="basic-datatable" class="table table-hover table-responsive-sm nowrap w-100">
-                        <thead>
-                        </thead>
-                        <tbody>
-                        </tbody>
-                    </table>
+                    <div class="table-responsive">
+                        <table id="basic-datatable" class="table table-hover table-responsive-sm nowrap w-100">
+                            <thead>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>

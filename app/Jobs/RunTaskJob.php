@@ -92,6 +92,7 @@ class RunTaskJob implements ShouldQueue
                 ) {
                     $this->updateLiveStatus($deviceResponse);
                 }
+                
             } else {
                 $this->handleFailedResponse($response);
             }
@@ -118,9 +119,9 @@ class RunTaskJob implements ShouldQueue
 
     protected function updateLiveStatus($deviceResponse)
     {
-        $liveView = LiveComment::find($this->task['id']);
+        $liveComment = LiveComment::find($this->task['id']);
 
-        if ($liveView) {
+        if ($liveComment) {
             $taskStatus = $this->task['status']; 
 
             $statusMap = [
@@ -128,21 +129,21 @@ class RunTaskJob implements ShouldQueue
                 'online' => 2,
             ];
 
-            $newLiveStatus = $statusMap[$deviceResponse['live_status']] ?? $liveView->live_status;
+            $newLiveStatus = $statusMap[$deviceResponse['live_status']] ?? $liveComment->live_status;
 
             if ($newLiveStatus == 2 && $taskStatus == 4) {
                 $newLiveStatus = 1;
             }
 
-            $liveView->live_status = $newLiveStatus;
-            $liveView->save();
+            $liveComment->live_status = $newLiveStatus;
+            $liveComment->save();
 
-            Log::info('Updated live_status for LiveView', [
+            Log::info('Updated live_status for LiveComment', [
                 'task_id' => $this->task['id'],
-                'new_live_status' => $liveView->live_status
+                'new_live_status' => $liveComment->live_status
             ]);
         } else {
-            Log::warning('LiveView not found', ['task_id' => $this->task['id']]);
+            Log::warning('LiveComment not found', ['task_id' => $this->task['id']]);
         }
     }
 

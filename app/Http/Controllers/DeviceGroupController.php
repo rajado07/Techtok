@@ -29,8 +29,6 @@ class DeviceGroupController extends Controller
                 'name' => 'required|string|max:255',
                 'fast_api_url' => 'required|string|max:255',
                 'brand_id' => 'required|integer',
-                'device_ids' => 'required|array',
-                'device_ids.*' => 'exists:devices,id'
             ]);
 
             $deviceGroup = DeviceGroup::create([
@@ -39,9 +37,6 @@ class DeviceGroupController extends Controller
                 'brand_id' => $validatedData['brand_id'],
                 'fast_api_url' => $validatedData['fast_api_url'],
             ]);
-
-            Device::whereIn('id', $validatedData['device_ids'])
-                ->update(['device_group_id' => $deviceGroup->id]);
 
             return response()->json(['message' => 'Group Added Successfully', 'type' => 'success']);
         } catch (\Exception $e) {
@@ -81,12 +76,11 @@ class DeviceGroupController extends Controller
                 'name' => 'required|string|max:255',
                 'brand_id' => 'required|integer',
                 'fast_api_url' => 'required|string|max:255',
-                'device_ids' => 'nullable|array',
-                'device_ids.*' => 'exists:devices,id'
             ]);
 
             $deviceGroup = DeviceGroup::findOrFail($id);
 
+            // Update DeviceGroup
             $deviceGroup->update([
                 'type' => $validatedData['type'],
                 'name' => $validatedData['name'],
@@ -94,18 +88,17 @@ class DeviceGroupController extends Controller
                 'fast_api_url' => $validatedData['fast_api_url'],
             ]);
 
-            if (empty($validatedData['device_ids'])) {
-                Device::where('device_group_id', $deviceGroup->id)->update(['device_group_id' => null]);
-            } else {
-                Device::where('device_group_id', $deviceGroup->id)
-                    ->whereNotIn('id', $validatedData['device_ids'])
-                    ->update(['device_group_id' => null]);
+            // Cari semua perangkat yang memiliki device_group_id ini
+            $devices = Device::where('device_group_id', $id)->get();
 
-                Device::whereIn('id', $validatedData['device_ids'])
-                    ->update(['device_group_id' => $deviceGroup->id]);
+            // Update type semua perangkat yang ditemukan
+            foreach ($devices as $device) {
+                $device->update([
+                    'type' => $validatedData['type'],
+                ]);
             }
 
-            return response()->json(['message' => 'Group Updated Successfully', 'type' => 'success']);
+            return response()->json(['message' => 'Group and Devices Updated Successfully', 'type' => 'success']);
         } catch (\Exception $e) {
             return response()->json(['message' => 'Failed: ' . $e->getMessage(), 'type' => 'error']);
         }
