@@ -59,18 +59,25 @@ class ImportController extends Controller implements ToCollection, WithStartRow
     protected function importUploads(Collection $rows)
     {
         foreach ($rows as $row) {
+            // Cek jika baris kosong, lewati iterasi ini
+            if ($row->filter()->isEmpty()) {
+                continue;
+            }
+
             try {
-                $account = Account::where('username', $row[1])->firstOrFail();
+                $account = Account::where('username', $row[1])->first();
 
                 Upload::create([
                     'link' => $row[0],
-                    'account_id' => $account->id,
+                    'account_id' => $account ? $account->id : null,
                     'description' => $row[2] ?? null,
                     'products' => $row[3] ?? null,
                     'sound' => $row[4] ?? null,
                     'volume' => $row[5] ?? null,
                     'schedule' =>  $row[6] ?? null,
-                    'status' => 1,
+                    'type' => 'mobile_schedule_upload',
+                    'name' => 'Upload Video',
+                    'status' => $account ? 1 : 6, // Set status menjadi 6 jika account tidak ditemukan
                 ]);
             } catch (\Exception $e) {
                 Log::error("Failed to import upload row: " . $e->getMessage());

@@ -9,8 +9,7 @@ class Account extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['account_id', 'username'];
-
+    protected $guarded = ['id'];
 
     // Relasi ke Device
     public function device()

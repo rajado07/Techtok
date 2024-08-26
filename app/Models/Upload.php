@@ -9,8 +9,8 @@ class Upload extends Model
 {   
     use HasFactory;
 
-    protected $fillable = ['account_id', 'name', 'link', 'description' , 'products','type', 'status','sound','volume', 'schedule','message'];
-
+    protected $guarded = ['id'];
+    
     public function account()
     {
         return $this->belongsTo(Account::class, 'account_id');
