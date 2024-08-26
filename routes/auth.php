@@ -107,6 +107,14 @@ Route::post('/uploads/task/update/status', [UploadController::class, 'updateStat
 Route::post('/uploads/exception/runall', [UploadController::class, 'runAll'])
     ->middleware('auth');
 
+Route::post('/uploads/exception/runall', [UploadController::class, 'runAll'])
+    ->middleware('auth');
+
+Route::post('/upload/exception-details', [UploadController::class, 'getExceptionDetails'])
+    ->middleware('auth');
+
+
+
 // Accounts
 Route::get('/accounts/read', [AccountController::class, 'getAccounts'])
     ->middleware('auth');

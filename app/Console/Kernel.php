@@ -21,7 +21,16 @@ class Kernel extends ConsoleKernel
             return $currentHour >= 5 && $currentHour < 24; // 05:00 hingga 23:59
         });
 
+        $schedule->command('run:upload-task')
+        ->everyTenSeconds()
+        ->when(function () {
+            $currentHour = now()->hour;
+            return $currentHour >= 5 && $currentHour < 24; // 05:00 hingga 23:59
+        });
+
         // $schedule->command('run:task')->everyTenSeconds();
+         // $schedule->command('run:upload-task')->everyTenSeconds();
+         
         $schedule->command('run:check-usb-connections')->everyMinute();
         $schedule->command('run:set-devices-for-scheduled-reboot')->dailyAt('01:00');
         $schedule->command('run:check-and-start-appium-server')->dailyAt('06:00');
