@@ -9,6 +9,7 @@ use App\Models\EngagementView;
 use App\Models\LiveComment;
 use App\Models\LiveView;
 use App\Models\ProfileAndCommentUsage;
+use App\Models\Upload;
 use Illuminate\Bus\Queueable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
@@ -92,7 +93,10 @@ class RunTaskJob implements ShouldQueue
                 ) {
                     $this->updateLiveStatus($deviceResponse);
                 }
-                
+
+                if ($deviceResponse['task_type'] == 'upload_mobile' || $deviceResponse['task_type'] == 'upload_web') {
+                    $this->updateUploadStatus($deviceResponse);
+                }
             } else {
                 $this->handleFailedResponse($response);
             }
@@ -122,7 +126,7 @@ class RunTaskJob implements ShouldQueue
         $liveComment = LiveComment::find($this->task['id']);
 
         if ($liveComment) {
-            $taskStatus = $this->task['status']; 
+            $taskStatus = $this->task['status'];
 
             $statusMap = [
                 'offline' => 1,
@@ -160,6 +164,33 @@ class RunTaskJob implements ShouldQueue
             ]);
         } else {
             Log::warning('LiveView not found', ['task_id' => $this->task['id']]);
+        }
+    }
+
+    protected function updateUploadStatus($deviceResponse)
+    {
+        $task = Upload::find($this->task['id']);
+        if ($task) {
+            if ($deviceResponse['status'] == 'error') {
+                $task->status = 4; // Update task status to 4 (error)
+            } elseif ($deviceResponse['status'] == 'success') {
+                $task->status = 5; // Update task status to 5 (success)
+            }
+
+            // Assign the message from the deviceResponse to the task
+            if (isset($deviceResponse['message'])) {
+                $task->message = $deviceResponse['message'];
+            }
+
+            $task->save();
+
+            Log::info('Task status and message updated', [
+                'task_id' => $task->id,
+                'new_status' => $task->status,
+                'message' => $task->message,
+            ]);
+        } else {
+            Log::warning('Task not found for ID:', ['task_id' => $this->task['id']]);
         }
     }
 

@@ -66,16 +66,15 @@ class RunTask extends Command
             return true;
         });
 
-        if ($tasksWithStatus3->isEmpty()) {
-            $tasksWithStatus2 = $this->getTasks(EngagementComment::class, 2);
+        // Now promote tasks with status 2 if their device group is not running
+        $tasksWithStatus2 = $this->getTasks(EngagementComment::class, 2);
 
-            foreach ($tasksWithStatus2 as $task) {
-                if (!in_array($task->device_group_id, $runningDeviceGroups)) {
-                    $task->status = 3;
-                    $task->save();
-                    $tasksWithStatus3->push($task);
-                    $runningDeviceGroups[] = $task->device_group_id;
-                }
+        foreach ($tasksWithStatus2 as $task) {
+            if (!in_array($task->device_group_id, $runningDeviceGroups)) {
+                $task->status = 3;
+                $task->save();
+                $tasksWithStatus3->push($task);
+                $runningDeviceGroups[] = $task->device_group_id;
             }
         }
 
@@ -320,7 +319,7 @@ class RunTask extends Command
             ->pluck('comment_id')
             ->toArray();
 
-        $availableComments = $comments->reject(fn ($comment) => in_array($comment->id, $usedCommentIds));
+        $availableComments = $comments->reject(fn($comment) => in_array($comment->id, $usedCommentIds));
 
         if ($availableComments->isEmpty()) {
             Log::info('All comments used. Resetting usage for task', [
@@ -390,9 +389,9 @@ class RunTask extends Command
     private function shouldCheckLimit($scriptName)
     {
         return in_array($scriptName, [
-            'engagement_comment_tiktok', 
-            'engagement_comment_instagram', 
-            
+            'engagement_comment_tiktok',
+            'engagement_comment_instagram',
+
         ]);
     }
 

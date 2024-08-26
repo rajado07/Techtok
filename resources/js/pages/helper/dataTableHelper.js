@@ -10,6 +10,22 @@ function translateStatus(status) {
   return statusMap[parseInt(status, 10)] || '<span style="display: flex; align-items: center;"><i class="ri-question-line text-dark" style="font-size: 1.5em; margin-right: 0.5em;"></i> Unknown</span>';
 }
 
+function translateStatusUpload(status, rowId) {
+  const statusMap = {
+    1: '<span style="display: flex; align-items: center;"><i class="ri-check-line text-secondary" style="font-size: 1.5em; margin-right: 0.5em;"></i> Ready</span>',
+    2: '<span style="display: flex; align-items: center;"><i class="ri-time-line text-info" style="font-size: 1.5em; margin-right: 0.5em;"></i> Wait For Running</span>',
+    3: '<span style="display: flex; align-items: center;"><i class="ri-play-circle-line text-success" style="font-size: 1.5em; margin-right: 0.5em;"></i> Running</span>',
+    4: `<span style="display: flex; align-items: center; cursor: pointer;" onclick="showExceptionModal(${rowId});">
+          <i class="ri-error-warning-line text-warning" style="font-size: 1.5em; margin-right: 0.5em;"></i> 
+          Exception
+        </span>`,
+    5: '<span style="display: flex; align-items: center;"><i class="ri-check-double-line text-success" style="font-size: 1.5em; margin-right: 0.5em;"></i> Completed</span>',
+    6: '<span style="display: flex; align-items: center;"><i class="ri-close-circle-line text-danger" style="font-size: 1.5em; margin-right: 0.5em;"></i> Account Not Found</span>',
+    7: '<span style="display: flex; align-items: center;"><i class="ri-inbox-archive-line text-dark" style="font-size: 1.5em; margin-right: 0.5em;"></i> Archived</span>',
+  };
+  return statusMap[parseInt(status, 10)] || '<span style="display: flex; align-items: center;"><i class="ri-question-line text-dark" style="font-size: 1.5em; margin-right: 0.5em;"></i> Unknown</span>';
+}
+
 function translateStatusDevice(status) {
   const statusMap = {
     1: '<span style="display: flex; align-items: center;"><i class="ri-check-line text-secondary" style="font-size: 1.5em; margin-right: 0.5em;"></i> Ready</span>',
@@ -45,15 +61,15 @@ function translateStatusLog(status) {
   const lowerCaseStatus = status.toLowerCase();
 
   if (lowerCaseStatus.includes('info')) {
-    return `<span class="badge bg-info rounded-pill">${status}</span>`;
+    return `<i class="ri-information-line" style="color: #00bcd4;"></i> ${status}`;
   } else if (lowerCaseStatus.includes('error')) {
-    return `<span class="badge bg-danger rounded-pill">${status}</span>`;
+    return `<i class="ri-close-circle-line" style="color: #f44336;"></i> ${status}`;
   } else if (lowerCaseStatus.includes('warning')) {
-    return `<span class="badge bg-warning rounded-pill">${status}</span>`;
+    return `<i class="ri-alert-line" style="color: #ff9800;"></i> ${status}`;
   } else if (lowerCaseStatus.includes('success')) {
-    return `<span class="badge bg-success rounded-pill">${status}</span>`;
+    return `<i class="ri-checkbox-circle-fill" style="color: #4caf50;"></i> ${status}`;
   } else {
-    return `<span class="badge bg-dark rounded-pill">${status}</span>`;
+    return `<i class="ri-question-line" style="color: #607d8b;"></i> ${status}`;
   }
 }
 
@@ -188,6 +204,7 @@ function toggleSettings() {
 
 export default {
   translateStatus,
+  translateStatusUpload,
   translateStatusDevice,
   translateStatusAppiumServer,
   translateUsbStatus,
