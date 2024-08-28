@@ -19,7 +19,6 @@ use App\Http\Controllers\DeviceGroupController;
 use App\Http\Controllers\EngagementCommentController;
 use App\Http\Controllers\EngagementViewController;
 use App\Http\Controllers\HelperController;
-use App\Http\Controllers\LiveCommentController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\LiveCommentController;
 use App\Http\Controllers\LiveViewController;
@@ -290,7 +289,6 @@ Route::post('/devices/device/update-status', [DeviceController::class, 'updateSt
 
 Route::post('/devices/device/update-device-group', [DeviceController::class, 'updateDeviceGroup'])
     ->middleware('auth');
-
 
 // DeviceGroup
 Route::get('/devices/group/read', [DeviceGroupController::class, 'getGroups'])
