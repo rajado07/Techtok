@@ -86,6 +86,9 @@ Route::get('/uploads/task/read', [UploadController::class, 'getUploads'])
 Route::get('/uploads/exception/read', [UploadController::class, 'getUploadsException'])
     ->middleware('auth');
 
+Route::get('/uploads/complete/read', [UploadController::class, 'getUploadsComplete'])
+    ->middleware('auth');
+
 Route::get('/uploads/task/status', [UploadController::class, 'getUploadsStatus'])
     ->middleware('auth');
 
@@ -113,10 +116,20 @@ Route::post('/uploads/exception/runall', [UploadController::class, 'runAll'])
 Route::post('/upload/exception-details', [UploadController::class, 'getExceptionDetails'])
     ->middleware('auth');
 
-
-
 // Accounts
-Route::get('/accounts/read', [AccountController::class, 'getAccounts'])
+Route::get('/accounts/list/read', [AccountController::class, 'getAccounts'])
+    ->middleware('auth');
+
+Route::post('/accounts/list/store', [AccountController::class, 'store'])
+    ->middleware('auth');
+
+Route::delete('/accounts/list/destroy/{id}', [AccountController::class, 'destroy'])
+    ->middleware('auth');
+
+Route::get('/accounts/list/edit/{id}', [AccountController::class, 'edit'])
+    ->middleware('auth');
+
+Route::post('/accounts/list/update', [AccountController::class, 'update'])
     ->middleware('auth');
 
 // Actions

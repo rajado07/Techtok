@@ -72,20 +72,22 @@
                                 <input type="checkbox" class="form-check-input" id="autoloadLog" checked>
                                 <label class="form-check-label" for="autoloadLog">Auto Load</label>
                             </div>
-                            <button type="button" class="btn btn-outline" data-bs-toggle="modal" data-bs-target="#selectLogModal">
+                            <button type="button" class="btn btn-outline" data-bs-toggle="modal"
+                                data-bs-target="#selectLogModal">
                                 <i class="ri-terminal-box-line me-1"></i> Select Log
                             </button>
                         </div>
                     </div>
                 </div>
                 <div class="card-body">
-                    <table id="basic-datatable" class="table table-hover table-responsive-sm nowrap w-100">
-                        <thead>
-                        </thead>
-                        <tbody>
-
-                        </tbody>
-                    </table>
+                    <div class="table-responsive">
+                        <table id="basic-datatable" class="table table-hover table-responsive-sm nowrap w-100">
+                            <thead>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>

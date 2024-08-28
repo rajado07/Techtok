@@ -5,7 +5,7 @@ function translateStatus(status) {
     3: '<span style="display: flex; align-items: center;"><i class="ri-play-circle-line text-success" style="font-size: 1.5em; margin-right: 0.5em;"></i> Running</span>',
     4: '<span style="display: flex; align-items: center;"><i class="ri-pause-circle-line text-info" style="font-size: 1.5em; margin-right: 0.5em;"></i> Wait For Stopped</span>',
     5: '<span style="display: flex; align-items: center;"><i class="ri-stop-circle-line text-danger" style="font-size: 1.5em; margin-right: 0.5em;"></i> Stopped</span>',
-    6: '<span style="display: flex; align-items: center;"><i class="ri-checkbox-circle-line text-dark" style="font-size: 1.5em; margin-right: 0.5em;"></i> Completed</span>',
+    6: '<span style="display: flex; align-items: center;"><i class="ri-checkbox-circle-line text-success" style="font-size: 1.5em; margin-right: 0.5em;"></i> Completed</span>',
   };
   return statusMap[parseInt(status, 10)] || '<span style="display: flex; align-items: center;"><i class="ri-question-line text-dark" style="font-size: 1.5em; margin-right: 0.5em;"></i> Unknown</span>';
 }
@@ -19,7 +19,7 @@ function translateStatusUpload(status, rowId) {
           <i class="ri-error-warning-line text-warning" style="font-size: 1.5em; margin-right: 0.5em;"></i> 
           Exception
         </span>`,
-    5: '<span style="display: flex; align-items: center;"><i class="ri-check-double-line text-success" style="font-size: 1.5em; margin-right: 0.5em;"></i> Completed</span>',
+    5: '<span style="display: flex; align-items: center;"><i class="ri-checkbox-circle-line text-success" style="font-size: 1.5em; margin-right: 0.5em;"></i> Completed</span>',
     6: '<span style="display: flex; align-items: center;"><i class="ri-close-circle-line text-danger" style="font-size: 1.5em; margin-right: 0.5em;"></i> Account Not Found</span>',
     7: '<span style="display: flex; align-items: center;"><i class="ri-inbox-archive-line text-dark" style="font-size: 1.5em; margin-right: 0.5em;"></i> Archived</span>',
   };

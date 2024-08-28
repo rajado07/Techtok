@@ -84,7 +84,6 @@ $(document).ready(() => {
                     </a>
                     <ul class="dropdown-menu dropdown-menu-animated">
                       <li><a class="dropdown-item action-edit" data-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editModal" href="#" onclick="getAccounts('editModal');"><i class="ri-settings-3-line"></i> Edit</a></li>
-                      <li><a class="dropdown-item action-delete" data-id="${row.id}" href="#"><i class="ri-delete-bin-2-line"></i> Delete</a></li>
                     </ul>
                 </div>
               `;
@@ -182,13 +181,6 @@ $(document).ready(() => {
   }
 
   // Click Action
-  function deleteAction() {
-    $(document).on('click', '.action-delete', function () {
-      const id = $(this).data('id');
-      deleteRow(id);
-    });
-  }
-
   function editAction() {
     $(document).on('click', '.action-edit', function () {
       const rowId = $(this).data('id');
@@ -249,48 +241,6 @@ $(document).ready(() => {
   }
 
   // Action
-  async function deleteRow(id) {
-    try {
-      const response = await fetch(`task/destroy/${id}`, {
-        method: "DELETE",
-        headers: {
-          'Content-Type': 'application/json',
-          'X-CSRF-Token': csrfToken,
-        },
-      });
-
-      const data = await response.json();
-      if (response.ok) {
-        dataTableInstance.ajax.reload(() => {
-          initialize.toast(data);
-        });
-
-      } else {
-        initialize.toast(data);
-      }
-    } catch (error) {
-      initialize.toast(error);
-    }
-  }
-
-  window.getAccounts = function (modalId) {
-    fetch('/accounts/read')
-      .then(response => response.json())
-      .then(data => {
-        const $modal = $(`#${modalId} .modal-body`);
-        const $select = $modal.find('#selectAccount');
-        $select.empty();
-
-        data.forEach(account => {
-          const option = new Option(account.username, account.id);
-          $select.append(option);
-        });
-        $select.select2({
-          dropdownParent: $modal,
-        }).trigger('change');
-      })
-      .catch(error => console.error('Error:', error));
-  }
 
   window.submitEditForm = function () {
     const form = document.getElementById('edit');
@@ -388,10 +338,8 @@ $(document).ready(() => {
 
     initializeOrUpdateDataTable();
     periodicallyUpdateAllDataTable()
-    // periodicallyUpdateStatus();
     getSelectedData();
 
-    deleteAction();
     editAction();
     runSelected();
     archivedSelected();

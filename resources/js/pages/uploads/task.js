@@ -305,29 +305,6 @@ $(document).ready(() => {
       .catch(error => console.error('Failed to fetch data:', error));
   }
 
-  window.getAccounts = function (modalId) {
-    fetch('/accounts/read')
-      .then(response => response.json())
-      .then(data => {
-        const $modal = $(`#${modalId} .modal-body`);
-        const $select = $modal.find('#selectAccount');
-        $select.empty();
-
-        const defaultOption = new Option('Select Account', '', true, true);
-        defaultOption.disabled = true;
-        $select.append(defaultOption);
-
-        data.forEach(account => {
-          const option = new Option(account.username, account.id);
-          $select.append(option);
-        });
-        $select.select2({
-          dropdownParent: $modal,
-        }).trigger('change');
-      })
-      .catch(error => console.error('Error:', error));
-  }
-
   window.submitAddForm = function () {
     const form = document.getElementById('add');
     const selectedAccountId = document.getElementById('selectAccount').value;

@@ -22,11 +22,11 @@
             <div class="page-title-box">
                 <div class="page-title-right">
                     <ol class="breadcrumb m-0">
-                        <li class="breadcrumb-item"><a href="javascript: void(0);">Action</a></li>
-                        <li class="breadcrumb-item active">Cron</a></li>
+                        <li class="breadcrumb-item"><a href="javascript: void(0);">Comments</a></li>
+                        <li class="breadcrumb-item active">List Comments</a></li>
                     </ol>
                 </div>
-                <h4 class="page-title">Cron</h4>
+                <h4 class="page-title">List Comments</h4>
             </div>
         </div>
     </div>

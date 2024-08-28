@@ -56,7 +56,8 @@
             <li class="side-nav-title">Task</li>
 
             <li class="side-nav-item">
-                <a data-bs-toggle="collapse" href="#sidebarUpload" aria-expanded="false" aria-controls="sidebarEmail" class="side-nav-link">
+                <a data-bs-toggle="collapse" href="#sidebarUpload" aria-expanded="false" aria-controls="sidebarEmail"
+                    class="side-nav-link">
                     <i class=" ri-upload-2-line"></i>
                     <span> Uploads </span>
                     <span class="menu-arrow"></span>
@@ -74,7 +75,8 @@
             </li>
 
             <li class="side-nav-item">
-                <a data-bs-toggle="collapse" href="#sidebarEnggagment" aria-expanded="false" aria-controls="sidebarTasks" class="side-nav-link">
+                <a data-bs-toggle="collapse" href="#sidebarEnggagment" aria-expanded="false"
+                    aria-controls="sidebarTasks" class="side-nav-link">
                     <i class="ri-share-line"></i>
                     <span> Engagements </span>
                     <span class="menu-arrow"></span>
@@ -95,7 +97,8 @@
             </li>
 
             <li class="side-nav-item">
-                <a data-bs-toggle="collapse" href="#sidebarOrder" aria-expanded="false" aria-controls="sidebarTasks" class="side-nav-link">
+                <a data-bs-toggle="collapse" href="#sidebarOrder" aria-expanded="false" aria-controls="sidebarTasks"
+                    class="side-nav-link">
                     <i class="ri-shopping-cart-line"></i>
                     <span> Orders </span>
                     <span class="menu-arrow"></span>
@@ -116,7 +119,8 @@
             </li>
 
             <li class="side-nav-item">
-                <a data-bs-toggle="collapse" href="#sidebarLiveStreaming" aria-expanded="false" aria-controls="sidebarTasks" class="side-nav-link">
+                <a data-bs-toggle="collapse" href="#sidebarLiveStreaming" aria-expanded="false"
+                    aria-controls="sidebarTasks" class="side-nav-link">
                     <i class="ri-signal-tower-line"></i>
                     <span> Live Streamings </span>
                     <span class="menu-arrow"></span>
@@ -136,7 +140,8 @@
             <li class="side-nav-title">Manage</li>
 
             <li class="side-nav-item">
-                <a data-bs-toggle="collapse" href="#sidebarDevice" aria-expanded="false" aria-controls="sidebarTasks" class="side-nav-link">
+                <a data-bs-toggle="collapse" href="#sidebarDevice" aria-expanded="false" aria-controls="sidebarTasks"
+                    class="side-nav-link">
                     <i class="ri-smartphone-line"></i>
                     <span> Device </span>
                     <span class="menu-arrow"></span>
@@ -154,14 +159,15 @@
             </li>
 
             <li class="side-nav-item">
-                <a href="{{ route('any', 'account') }}" class="side-nav-link">
+                <a href="{{ route('second', ['accounts', 'list']) }}" class="side-nav-link">
                     <i class="ri-contacts-book-2-line"></i>
                     <span> Accounts </span>
                 </a>
-            </li> 
+            </li>
 
             <li class="side-nav-item">
-                <a data-bs-toggle="collapse" href="#sidebarUsers" aria-expanded="false" aria-controls="sidebarTasks" class="side-nav-link">
+                <a data-bs-toggle="collapse" href="#sidebarUsers" aria-expanded="false" aria-controls="sidebarTasks"
+                    class="side-nav-link">
                     <i class="ri-user-line"></i>
                     <span> Users </span>
                     <span class="menu-arrow"></span>
@@ -189,7 +195,7 @@
                     <i class="ri-bubble-chart-line"></i>
                     <span> Channels </span>
                 </a>
-            </li> 
+            </li>
 
             <li class="side-nav-item">
                 <a href="{{ route('second', ['brands', 'brand']) }}" class="side-nav-link">
@@ -199,7 +205,8 @@
             </li>
 
             <li class="side-nav-item">
-                <a data-bs-toggle="collapse" href="#sidebarComments" aria-expanded="false" aria-controls="sidebarTasks" class="side-nav-link">
+                <a data-bs-toggle="collapse" href="#sidebarComments" aria-expanded="false" aria-controls="sidebarTasks"
+                    class="side-nav-link">
                     <i class="ri-message-line"></i>
                     <span> Comments </span>
                     <span class="menu-arrow"></span>
@@ -219,7 +226,8 @@
             <li class="side-nav-title">Action</li>
 
             <li class="side-nav-item">
-                <a data-bs-toggle="collapse" href="#sidebarActions" aria-expanded="false" aria-controls="sidebarTasks" class="side-nav-link">
+                <a data-bs-toggle="collapse" href="#sidebarActions" aria-expanded="false" aria-controls="sidebarTasks"
+                    class="side-nav-link">
                     <i class="ri-code-line"></i>
                     <span> Actions </span>
                     <span class="menu-arrow"></span>

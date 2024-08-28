@@ -542,3 +542,57 @@ window.getGroups = function (modalId) {
         })
         .catch(error => console.error('Error:', error));
 }
+
+window.getDevices = function (modalId) {
+    let url = `/devices/device/read`;
+
+    fetch(url)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            const modal = document.querySelector(`#${modalId} .modal-body`);
+            const select = modal.querySelector('#selectDevice');
+            select.innerHTML = `<option disabled selected>Select Device</option>`;
+
+            data.forEach(device => {
+                const option = document.createElement('option');
+                option.value = device.id;
+                option.textContent = `${device.no_hp} - ${device.serial_number}`;
+                select.appendChild(option);
+            });
+
+            $(select).select2({
+                dropdownParent: $(modal),
+                closeOnSelect: true
+            });
+        })
+        .catch(error => console.error('Error:', error));
+}
+
+
+window.getAccounts = function (modalId) {
+    fetch('/accounts/list/read')
+      .then(response => response.json())
+      .then(data => {
+        const $modal = $(`#${modalId} .modal-body`);
+        const $select = $modal.find('#selectAccount');
+        $select.empty();
+
+        const defaultOption = new Option('Select Account', '', true, true);
+        defaultOption.disabled = true;
+        $select.append(defaultOption);
+
+        data.forEach(account => {
+          const option = new Option(account.username, account.id);
+          $select.append(option);
+        });
+        $select.select2({
+          dropdownParent: $modal,
+        }).trigger('change');
+      })
+      .catch(error => console.error('Error:', error));
+  }
