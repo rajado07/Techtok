@@ -73,7 +73,7 @@
                     </div>
                 </div>
             </div>
-        </div>                
+        </div>
         <!-- End Form Modal Edit -->
 
         <!-- Start Form Modal Add -->
@@ -117,7 +117,7 @@
                     </div>
                 </div>
             </div>
-        </div>                
+        </div>
         <!-- End Form Modal Add -->
 
         <!-- Start Form Modal Import -->
@@ -142,7 +142,7 @@
                     </form>
                 </div>
             </div>
-        </div>                
+        </div>
         <!-- End Form Modal Import -->
 
         <!-- Start Data Table-->
@@ -168,18 +168,18 @@
                                 </div>
                                 <button type="button" id="addNew" onclick="getBrands('addModal') ; getDeviceAvailableToAssignByType()" class="btn btn-outline-scondary" data-bs-toggle="modal" data-bs-target="#addModal"><i class="ri-play-list-add-line me-1"></i> Add New</button>
                             </div>
-                        </div>                        
+                        </div>
                     </div>
                     <div class="card-body">
                         <table id="basic-datatable" class="table table-hover table-responsive-sm nowrap w-100">
                             <thead>
                             </thead>
                             <tbody>
-                                
+
                             </tbody>
                         </table>
                     </div>
-                </div> 
+                </div>
             </div>
         <!-- End Data Table-->
 
@@ -190,4 +190,3 @@
 @section('script')
     @vite(['resources/js/pages/devices/groups.js'])
 @endsection
-
