@@ -208,10 +208,7 @@
                     <span> Channels </span>
                 </a>
             </li>
-<<<<<<< HEAD
             @endcan
-=======
->>>>>>> 8932c4eeec6d3acf737012af433700eea541d63f
 
             @can('access brands')
             <li class="side-nav-item">

@@ -26,6 +26,8 @@ class RoleSeeder extends Seeder
             'access devices',
             'access accounts',
             'access users',
+            'access roles',
+            'access permissions',
             'access channels',
             'access brands',
             'access comments',
