@@ -19,13 +19,56 @@ use App\Http\Controllers\DeviceGroupController;
 use App\Http\Controllers\EngagementCommentController;
 use App\Http\Controllers\EngagementViewController;
 use App\Http\Controllers\HelperController;
-use App\Http\Controllers\LiveCommentController;
 use App\Http\Controllers\ImportController;
+use App\Http\Controllers\LiveCommentController;
 use App\Http\Controllers\LiveViewController;
 use App\Http\Controllers\LogController;
+use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UploadController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
+//USER
+Route::get('/users/index/read', [UserController::class, 'index'])
+    ->middleware('auth');
+
+Route::post('/users/index/store', [UserController::class, 'store'])
+    ->middleware('auth');
+
+Route::get('/users/index/edit/{id}', [UserController::class, 'edit'])
+    ->middleware('auth');
+
+Route::post('/users/index/update', [UserController::class, 'update'])
+    ->middleware('auth');
+
+//ROLES
+Route::get('/roles/read', [RoleController::class, 'index'])
+    ->middleware('auth');
+
+Route::get('/roles/store', [RoleController::class, 'store'])
+    ->middleware('auth');
+
+Route::get('/roles/edit/{id}', [RoleController::class, 'edit'])
+    ->middleware('auth');
+
+Route::post('/roles/update', [RoleController::class, 'update'])
+    ->middleware('auth');
+
+//PERMISSION
+Route::get('/permissions/read', [PermissionController::class, 'index'])
+    ->middleware('auth');
+
+Route::post('/permissions/store', [PermissionController::class, 'store'])
+    ->middleware('auth');
+
+Route::get('/permissions/edit/{id}', [PermissionController::class, 'edit'])
+    ->middleware('auth');
+
+Route::post('/permissions/update', [PermissionController::class, 'update'])
+    ->middleware('auth');
+
+//USER
 Route::get('/register', [RegisteredUserController::class, 'create'])
     ->middleware('guest')
     ->name('register');
@@ -81,7 +124,7 @@ Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
 
 // uploads
 Route::get('/uploads/task/read', [UploadController::class, 'getUploads'])
-    ->middleware('auth');
+    ->middleware(['auth', 'permission:access uploads']);
 
 Route::get('/uploads/exception/read', [UploadController::class, 'getUploadsException'])
     ->middleware('auth');
@@ -198,7 +241,7 @@ Route::get('/comments/comment-list/edit/{id}', [CommentController::class, 'edit'
 
 Route::post('/comments/comment-list/update', [CommentController::class, 'update'])
     ->middleware('auth');
-    
+
 // Comments-Categories
 Route::get('/comments/comment-categories/read', [CommentCategoryController::class, 'getCommentCategories'])
     ->middleware('auth');
@@ -217,7 +260,6 @@ Route::get('/comments/comment-categories/edit/{id}', [CommentCategoryController:
 
 Route::post('/comments/comment-categories/update', [CommentCategoryController::class, 'update'])
     ->middleware('auth');
-    
 
 // Import
 Route::post('/import/data', [ImportController::class, 'import'])
@@ -248,7 +290,6 @@ Route::post('/devices/device/update-status', [DeviceController::class, 'updateSt
 Route::post('/devices/device/update-device-group', [DeviceController::class, 'updateDeviceGroup'])
     ->middleware('auth');
 
-
 // DeviceGroup
 Route::get('/devices/group/read', [DeviceGroupController::class, 'getGroups'])
     ->middleware('auth');
@@ -268,7 +309,6 @@ Route::get('/devices/group/edit/{id}', [DeviceGroupController::class, 'edit'])
 Route::post('/devices/group/update', [DeviceGroupController::class, 'update'])
     ->middleware('auth');
 
-
 // EngagementViews
 Route::get('/engagements/views/read', [EngagementViewController::class, 'getEngagementViews'])
     ->middleware('auth');
@@ -287,7 +327,7 @@ Route::post('/engagements/views/update', [EngagementViewController::class, 'upda
 
 Route::post('/engagements/views/update/status', [EngagementViewController::class, 'updateStatus'])
     ->middleware('auth');
-    
+
 // EngagementComments
 Route::get('/engagements/comments/read', [EngagementCommentController::class, 'getEngagementComments'])
     ->middleware('auth');
@@ -307,7 +347,6 @@ Route::post('/engagements/comments/update', [EngagementCommentController::class,
 Route::post('/engagements/comments/update/status', [EngagementCommentController::class, 'updateStatus'])
     ->middleware('auth');
 
-
 // LiveComments
 Route::get('/live/comments/read', [LiveCommentController::class, 'getLiveComments'])
     ->middleware('auth');
@@ -326,7 +365,6 @@ Route::post('/live/comments/update', [LiveCommentController::class, 'update'])
 
 Route::post('/live/comments/update/status', [LiveCommentController::class, 'updateStatus'])
     ->middleware('auth');
-
 
 // LiveViews
 Route::get('/live/views/read', [LiveViewController::class, 'getLiveViews'])
@@ -351,7 +389,7 @@ Route::post('/live/views/update/status', [LiveViewController::class, 'updateStat
 Route::get('/logs/list/{logFileName}', [LogController::class, 'showLogs'])
     ->middleware('auth');
 
-Route::get('/logs/list', [LogController::class, 'getLogList']) 
+Route::get('/logs/list', [LogController::class, 'getLogList'])
     ->middleware('auth');
 
 // Helper

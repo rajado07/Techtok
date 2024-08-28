@@ -74,6 +74,7 @@
                 </div>
             </li>
 
+            @can('access engagements')
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarEnggagment" aria-expanded="false"
                     aria-controls="sidebarTasks" class="side-nav-link">
@@ -95,7 +96,9 @@
                     </ul>
                 </div>
             </li>
+            @endcan
 
+            @can('access orders')
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarOrder" aria-expanded="false" aria-controls="sidebarTasks"
                     class="side-nav-link">
@@ -117,7 +120,9 @@
                     </ul>
                 </div>
             </li>
+            @endcan
 
+            @can('access lives')
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarLiveStreaming" aria-expanded="false"
                     aria-controls="sidebarTasks" class="side-nav-link">
@@ -136,9 +141,13 @@
                     </ul>
                 </div>
             </li>
+            @endcan
 
-            <li class="side-nav-title">Manage</li>
+            @if(Auth::user()->can('access devices') || Auth::user()->can('access accounts') || Auth::user()->can('access users') || Auth::user()->can('access channels') || Auth::user()->can('access brands') || Auth::user()->can('access comments'))
+                <li class="side-nav-title">Manage</li>
+            @endif
 
+            @can('access devices')
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarDevice" aria-expanded="false" aria-controls="sidebarTasks"
                     class="side-nav-link">
@@ -157,14 +166,18 @@
                     </ul>
                 </div>
             </li>
+            @endcan
 
+            @can('access accounts')
             <li class="side-nav-item">
                 <a href="{{ route('second', ['accounts', 'list']) }}" class="side-nav-link">
                     <i class="ri-contacts-book-2-line"></i>
                     <span> Accounts </span>
                 </a>
             </li>
+            @endcan
 
+            @can('access users')
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarUsers" aria-expanded="false" aria-controls="sidebarTasks"
                     class="side-nav-link">
@@ -175,35 +188,41 @@
                 <div class="collapse" id="sidebarUsers">
                     <ul class="side-nav-second-level">
                         <li>
-                            <a href="{{ route('second', ['task', 'list']) }}">All Users</a>
+                            <a href="{{ route('second', ['users', 'index']) }}">All Users</a>
                         </li>
                         <li>
-                            <a href="{{ route('second', ['task', 'details']) }}">User Roles</a>
+                            <a href="{{ route('second', ['roles', 'index']) }}">User Roles</a>
                         </li>
                         <li>
-                            <a href="{{ route('second', ['task', 'details']) }}">User Rules</a>
-                        </li>
-                        <li>
-                            <a href="{{ route('second', ['task', 'details']) }}">Company</a>
+                            <a href="{{ route('second', ['permissions', 'index']) }}">User Permissions</a>
                         </li>
                     </ul>
                 </div>
             </li>
+            @endcan
 
+            @can('access channels')
             <li class="side-nav-item">
                 <a href="{{ route('second', ['channels', 'channel']) }}" class="side-nav-link">
                     <i class="ri-bubble-chart-line"></i>
                     <span> Channels </span>
                 </a>
             </li>
+<<<<<<< HEAD
+            @endcan
+=======
+>>>>>>> 8932c4eeec6d3acf737012af433700eea541d63f
 
+            @can('access brands')
             <li class="side-nav-item">
                 <a href="{{ route('second', ['brands', 'brand']) }}" class="side-nav-link">
                     <i class="ri-leaf-line"></i>
                     <span> Brands </span>
                 </a>
             </li>
+            @endcan
 
+            @can('access comments')
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarComments" aria-expanded="false" aria-controls="sidebarTasks"
                     class="side-nav-link">
@@ -222,7 +241,9 @@
                     </ul>
                 </div>
             </li>
+            @endcan
 
+            @can('access actions')
             <li class="side-nav-title">Action</li>
 
             <li class="side-nav-item">
@@ -243,6 +264,7 @@
                     </ul>
                 </div>
             </li>
+            @endcan
 
 
         </ul>
