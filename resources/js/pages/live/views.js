@@ -28,7 +28,7 @@ $(document).ready(() => {
           { title: "ID", data: "id" },
           { title: "Channel", data: "channel" },
           { title: "Group", data: "group" },
-          { title: "Profile", data: "profile" },
+          // { title: "Profile", data: "profile" },
           { title: "Type", data: "type" },
           { title: "links", data: "links" },
           { title: "Like", data: "like_count" },
@@ -48,13 +48,13 @@ $(document).ready(() => {
             }
           },
           {
-            targets: 6,
+            targets: 5,
             render: function (data, type, row) {
               return type === 'display' ? dataTableHelper.shortenText(data) : data;
             }
           },
           {
-            targets: 9,
+            targets: 8,
             render: function (data, type, row) {
               const statusBadge = dataTableHelper.translateStatus(data);
               const message = row.message;
@@ -67,7 +67,7 @@ $(document).ready(() => {
             }
           },
           {
-            targets: 10,
+            targets: 9,
             orderable: false,
             searchable: false,
             render: function (data, type, row) {
@@ -79,7 +79,7 @@ $(document).ready(() => {
                         <ul class="dropdown-menu dropdown-menu-animated">
                             <li><a class="dropdown-item action-start" data-id="${row.id}" href="#"><i class="ri-play-circle-line"></i> Start</a></li>
                             <li><a class="dropdown-item action-stop" data-id="${row.id}" href="#"><i class="ri-stop-circle-line"></i> Stop</a></li>
-                            <li><a class="dropdown-item action-edit" data-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editModal" href="#" onclick="getGroupsByFilter('editModal','live'), getChannels('editModal')"><i class="ri-settings-3-line"></i> Edit</a></li>
+                            <li><a class="dropdown-item action-edit" data-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editModal" href="#" onclick="getGroups('editModal'), getChannels('editModal')"><i class="ri-settings-3-line"></i> Edit</a></li>
                             <li><a class="dropdown-item action-delete" data-id="${row.id}" href="#"><i class="ri-delete-bin-2-line"></i> Delete</a></li>
                         </ul>
                     </div>
@@ -215,15 +215,16 @@ $(document).ready(() => {
 
   function stopSelected() {
     $(document).on('click', '#stopSelected', function () {
-      updateStatus(selectedData, 'start', 4);
+      updateStatus(selectedData, 'stop', 4);
     });
   }
 
   function forceStopSelected() {
     $(document).on('click', '#forceStopSelected', function () {
-      updateStatus(selectedData, 'start', 5);
+      updateStatus(selectedData, 'force stop', 5);
     });
   }
+
 
   // Action
   async function deleteRow(id) {
@@ -255,7 +256,7 @@ $(document).ready(() => {
         $('#editRowId').val(data.id || '').trigger('change');
         $('#editProfileType').val(data.profile || '').trigger('change');
         $('#editType').val(data.type || '').trigger('change');
-        $('#editLikeCount').val(data.like_count || '').trigger('change');
+        // $('#editLikeCount').val(data.like_count || '').trigger('change');
         $('#editSpeedCount').val(data.like_speed || '').trigger('change');
         $('#selectChannel').val(data.channel_id || '').trigger('change');
         $('#selectGroup').val(data.device_group_id || '').trigger('change');
@@ -274,7 +275,7 @@ $(document).ready(() => {
     if (links.length === 0) {
       addInputField(container); // Add a blank field if no data provided
     } else {
-        links.forEach(function (link) {
+      links.forEach(function (link) {
         addInputField(container, link);
       });
     }
@@ -425,62 +426,6 @@ $(document).ready(() => {
         console.error('Error:', error);
         initialize.toast(data);
       });
-  }
-
-  window.getGroupsByFilter = function (modalId, type) {
-    const url = `/devices/group/filter?type=${encodeURIComponent(type)}`;
-    fetch(url)
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-        return response.json();
-      })
-      .then(data => {
-        const modal = document.querySelector(`#${modalId} .modal-body`);
-        const select = modal.querySelector('#selectGroup');
-        select.innerHTML = `<option disabled selected>Select Device Group</option>`;
-
-        data.forEach(group => {
-          const option = document.createElement('option');
-          option.value = group.id;
-          option.textContent = group.name;
-          select.appendChild(option);
-        });
-        $(select).select2({
-          dropdownParent: $(modal),
-          closeOnSelect: true
-        });
-      })
-      .catch(error => console.error('Error:', error));
-  }
-
-  window.getChannels = function (modalId) {
-    const url = `/channels/channel/read`;
-    fetch(url)
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-        return response.json();
-      })
-      .then(data => {
-        const modal = document.querySelector(`#${modalId} .modal-body`);
-        const select = modal.querySelector('#selectChannel');
-        select.innerHTML = `<option disabled selected>Select Channel</option>`;
-
-        data.forEach(channel => {
-          const option = document.createElement('option');
-          option.value = channel.id;
-          option.textContent = channel.name;
-          select.appendChild(option);
-        });
-        $(select).select2({
-          dropdownParent: $(modal),
-          closeOnSelect: true
-        });
-      })
-      .catch(error => console.error('Error:', error));
   }
 
   function init() {

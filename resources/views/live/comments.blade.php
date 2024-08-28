@@ -45,7 +45,6 @@
                         <input type="hidden" id="editRowId" name="id">
                         <div class="mb-3">
                             <select id="selectBrand" name="brand_id" class="form-control select2" data-toggle="select2"
-                                onchange="getGroupsByFilter('editModal', this.value); getCommentCategoriesByFilter('editModal', this.value);"
                                 required></select>
                         </div>
                         <div class="mb-3">
@@ -79,16 +78,16 @@
                         <div class="mb-0">
                             <div class="row">
                                 <div class="col">
-                                    <input class="form-control mb-3" id="editComment" name="comment" placeholder="Enter Limit Comment"
-                                        required>
+                                    <input class="form-control mb-3" id="editComment" name="comment"
+                                        placeholder="Enter Limit Comment" required>
                                 </div>
                                 <div class="col">
-                                    <input class="form-control mb-3" id="editShare" name="share" placeholder="Enter Limit Share"
-                                        required>
+                                    <input class="form-control mb-3" id="editShare" name="share"
+                                        placeholder="Enter Limit Share" required>
                                 </div>
                                 <div class="col">
-                                    <input class="form-control mb-3" id="editDelay" name="delay" placeholder="Enter Limit Delay"
-                                        required>
+                                    <input class="form-control mb-3" id="editDelay" name="delay"
+                                        placeholder="Enter Limit Delay" required>
                                 </div>
                             </div>
                         </div>
@@ -119,8 +118,8 @@
                 <div class="modal-body">
                     <form id="add">
                         <div class="mb-3">
-                            <select id="selectBrand" name="brand_id" class="form-control select2" data-toggle="select2"
-                                onchange="getGroupsByFilter('addModal', this.value); getCommentCategoriesByFilter('addModal', this.value);"></select>
+                            <select id="selectBrand" name="brand_id" class="form-control select2"
+                                data-toggle="select2"></select>
                         </div>
                         <div class="mb-3">
                             <select id="selectCategories" name="comment_category_id" class="form-control select2"
@@ -139,7 +138,7 @@
                             <select id="addType" name="type" class="form-control select2" data-toggle="select2"
                                 required>
                                 {{-- <option disabled selected>Select Type</option> --}}
-                                <option value="internal">Intenal</option>
+                                <option value="internal">Internal</option>
                                 <option value="external">External</option>
                             </select>
                         </div>
@@ -204,28 +203,25 @@
                                 style="display: none;"><i class="ri-settings-5-line"></i> Settings</button>
                             <div class="dropdown-menu">
                                 <a class="dropdown-item" href="#" id="runSelected">Run Selected Task</a>
-                                {{-- <a class="dropdown-item" href="#" id="deleteSelected">Delete Selected Task</a> --}}
-                                <a class="dropdown-item" href="#" id="archivedSelected">Archived Selected Task</a>
-                                {{-- <a class="dropdown-item" href="#" id="editSelected">Edit Selected Task</a> --}}
+                                <a class="dropdown-item" href="#" id="stopSelected">Stop Selected Task</a>
                                 <a class="dropdown-item" id="forceStopSelected" href="#">Force Stop Selected Task</a>
                             </div>
-                            {{-- <button type="button" id="import" class="btn btn-outline-seconday"
-                                data-bs-toggle="modal" data-bs-target="#importModal"><i class="bi bi-upload"></i>
-                                Import</button> --}}
                             <button type="button" id="addNew"
-                                onclick="getGroupsByFilter('addModal'), getChannels('addModal'),getCommentCategoriesByFilter('addModal'),getBrands('addModal')"
+                                onclick="getGroups('addModal'), getChannels('addModal'),getCommentCategories('addModal'),getBrands('addModal')"
                                 class="btn btn-outline-scondary" data-bs-toggle="modal" data-bs-target="#addModal"><i
                                     class="ri-play-list-add-line me-1"></i> Add New</button>
                         </div>
                     </div>
                 </div>
                 <div class="card-body">
-                    <table id="basic-datatable" class="table table-hover table-responsive-sm nowrap w-100">
-                        <thead>
-                        </thead>
-                        <tbody>
-                        </tbody>
-                    </table>
+                    <div class="table-responsive">
+                        <table id="basic-datatable" class="table table-hover table-responsive-sm nowrap w-100">
+                            <thead>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>

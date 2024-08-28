@@ -8,9 +8,9 @@ use App\Models\DeviceGroup;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Log;
 
-class CheckUsbConnectionsFastApi extends Command
+class CheckUsbConnections extends Command
 {
-    protected $signature = 'usb:check-connections-fastapi';
+    protected $signature = 'run:check-usb-connections';
     protected $description = 'Check USB connection status through FastAPI';
 
     public function __construct()
@@ -20,7 +20,7 @@ class CheckUsbConnectionsFastApi extends Command
 
     public function handle()
     {
-        Log::info("Starting CheckUsbConnectionsFastApi command");
+        // Log::info("Starting CheckUsbConnectionsFastApi command");
 
         $client = new Client();
 
@@ -42,11 +42,18 @@ class CheckUsbConnectionsFastApi extends Command
                 // Menyimpan perangkat yang terdeteksi ke dalam array
                 $allDetectedDevices = array_merge($allDetectedDevices, array_keys($devicesStatus));
 
-                // Memperbarui status koneksi USB di database
+                // Memperbarui status koneksi USB di database dan mengubah status menjadi 1 jika statusnya 5
                 foreach ($devicesStatus as $deviceId => $status) {
                     $device = Device::where('serial_number', $deviceId)->first();
                     if ($device) {
                         $device->usb_connection_status = $status;
+                        
+                        // Cek jika status perangkat adalah 5, maka ubah menjadi 1 (ready)
+                        if ($device->status == 5) {
+                            $device->status = 1;
+                            $device->last_reboot = now();
+                        }
+
                         $device->save();
                     } else {
                         Log::warning("Device with serial_number $deviceId not found in database.");

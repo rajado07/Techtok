@@ -58,7 +58,13 @@ $(document).ready(() => {
                         }
                     },
                     {
-                        targets: [12,13],
+                        targets: 13,
+                        render: function (data, type, row) {
+                            return type === 'display' ? dataTableHelper.translateStatusLive(data) : data;
+                        }
+                    },
+                    {
+                        targets: 12,
                         render: function (data, type, row) {
                             const statusBadge = dataTableHelper.translateStatus(data);
                             const message = row.message;
@@ -83,7 +89,7 @@ $(document).ready(() => {
                         <ul class="dropdown-menu dropdown-menu-animated">
                             <li><a class="dropdown-item action-start" data-id="${row.id}" href="#"><i class="ri-play-circle-line"></i> Start</a></li>
                             <li><a class="dropdown-item action-stop" data-id="${row.id}" href="#"><i class="ri-stop-circle-line"></i> Stop</a></li>
-                            <li><a class="dropdown-item action-edit" data-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editModal" href="#" onclick="getBrands('editModal'), getChannels('editModal'),getCommentCategoriesByFilter('editModal'),getGroupsByFilter('editModal')"><i class="ri-settings-3-line"></i> Edit</a></li>
+                            <li><a class="dropdown-item action-edit" data-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editModal" href="#" onclick="getBrands('editModal'), getChannels('editModal'),getCommentCategories('editModal'),getGroups('editModal')"><i class="ri-settings-3-line"></i> Edit</a></li>
                             <li><a class="dropdown-item action-delete" data-id="${row.id}" href="#"><i class="ri-delete-bin-2-line"></i> Delete</a></li>
                         </ul>
                     </div>
@@ -207,7 +213,7 @@ $(document).ready(() => {
     function StopAction() {
         $(document).on('click', '.action-stop', function () {
             const rowId = $(this).data('id');
-            updateStatus([rowId], 'stop', 5);
+            updateStatus([rowId], 'stop', 4);
         });
     }
 
@@ -219,13 +225,13 @@ $(document).ready(() => {
 
     function stopSelected() {
         $(document).on('click', '#stopSelected', function () {
-            updateStatus(selectedData, 'start', 5);
+            updateStatus(selectedData, 'stop', 4);
         });
     }
 
     function forceStopSelected() {
         $(document).on('click', '#forceStopSelected', function () {
-            updateStatus(selectedData, 'start', 6);
+            updateStatus(selectedData, 'force stop', 5);
         });
     }
 
@@ -265,10 +271,10 @@ $(document).ready(() => {
                 $('#editComment').val(data.comment || '');
                 $('#editShare').val(data.share || '');
                 $('#editDelay').val(data.delay || '');
-                
+
                 $('#selectBrand').val(data.brand_id || '').trigger('change');
                 $('#selectCategories').val(data.comment_category_id || '').trigger('change');
-                $('#selectGroup').val(data.device_group_id || '').trigger('change');  
+                $('#selectGroup').val(data.device_group_id || '').trigger('change');
             })
             .catch(error => console.error('Failed to fetch data:', error));
     }
@@ -349,127 +355,6 @@ $(document).ready(() => {
                 initialize.toast(data);
             });
     }
-
-    window.getGroupsByFilter = function (modalId, brandId = null) {
-        let queryParams = ['type=engagement'];
-
-        if (brandId) {
-            queryParams.push(`brandId=${encodeURIComponent(brandId)}`);
-        }
-        let queryString = queryParams.join('&');
-        let url = `/devices/group/filter${queryString ? '?' + queryString : ''}`;
-
-        fetch(url)
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-                return response.json();
-            })
-            .then(data => {
-                const modal = document.querySelector(`#${modalId} .modal-body`);
-                const select = modal.querySelector('#selectGroup');
-                select.innerHTML = '';
-
-                data.forEach(group => {
-                    const option = document.createElement('option');
-                    option.value = group.id;
-                    option.textContent = group.name;
-                    select.appendChild(option);
-                });
-                $(select).select2({
-                    dropdownParent: $(modal),
-                    closeOnSelect: true
-                });
-            })
-            .catch(error => console.error('Error:', error));
-    }
-
-    window.getCommentCategoriesByFilter = function (modalId, brandId = null) {
-        let queryParams = ['type=engagement'];
-        if (brandId) {
-            queryParams.push(`brandId=${encodeURIComponent(brandId)}`);
-        }
-
-        let queryString = queryParams.join('&');
-        let url = `/comments/comment-categories/filter${queryString ? '?' + queryString : ''}`;
-
-        fetch(url)
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-                return response.json();
-            })
-            .then(data => {
-                const modal = document.querySelector(`#${modalId} .modal-body`);
-                const select = modal.querySelector('#selectCategories');
-                select.innerHTML = '';
-
-                data.forEach(category => {
-                    const option = document.createElement('option');
-                    option.value = category.id;
-                    option.textContent = category.name;
-                    select.appendChild(option);
-                });
-                $(select).select2({
-                    dropdownParent: $(modal),
-                    closeOnSelect: true
-                });
-            })
-            .catch(error => console.error('Error:', error));
-    }
-
-    window.getChannels = function (modalId) {
-        const url = `/channels/channel/read`;
-        fetch(url)
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-                return response.json();
-            })
-            .then(data => {
-                const modal = document.querySelector(`#${modalId} .modal-body`);
-                const select = modal.querySelector('#selectChannel');
-                select.innerHTML = ``;
-
-                data.forEach(channel => {
-                    const option = document.createElement('option');
-                    option.value = channel.id;
-                    option.textContent = channel.name;
-                    select.appendChild(option);
-                });
-                $(select).select2({
-                    dropdownParent: $(modal),
-                    closeOnSelect: true
-                });
-            })
-            .catch(error => console.error('Error:', error));
-    }
-
-    window.getBrands = function (modalId) {
-        fetch('/brands/brand/read')
-            .then(response => response.json())
-            .then(data => {
-                const modal = document.querySelector(`#${modalId} .modal-body`);
-                const select = modal.querySelector('#selectBrand');
-                select.innerHTML = `<option disabled selected>Select Brand</option>`;
-                data.forEach(brand => {
-                    const option = document.createElement('option');
-                    option.value = brand.id;
-                    option.textContent = brand.name;
-                    select.appendChild(option);
-                });
-                $(select).select2({
-                    dropdownParent: $(modal),
-                    closeOnSelect: true,
-                });
-            })
-            .catch(error => console.error('Error:', error));
-    }
-
-
 
     function init() {
         dataTableHelper.checkAll();

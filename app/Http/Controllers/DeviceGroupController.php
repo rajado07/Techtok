@@ -27,24 +27,19 @@ class DeviceGroupController extends Controller
             $validatedData = $request->validate([
                 'type' => 'required|string|max:255',
                 'name' => 'required|string|max:255',
+                'fast_api_url' => 'required|string|max:255',
                 'brand_id' => 'required|integer',
-                'device_ids' => 'required|array',
-                'device_ids.*' => 'exists:devices,id'
             ]);
 
             $deviceGroup = DeviceGroup::create([
                 'name' => $validatedData['name'],
                 'type' => $validatedData['type'],
                 'brand_id' => $validatedData['brand_id'],
+                'fast_api_url' => $validatedData['fast_api_url'],
             ]);
-
-            Device::whereIn('id', $validatedData['device_ids'])
-                ->update(['device_group_id' => $deviceGroup->id]);
 
             return response()->json(['message' => 'Group Added Successfully', 'type' => 'success']);
         } catch (\Exception $e) {
-            // Log exception
-            \Log::error($e->getMessage());
             return response()->json(['message' => 'Failed: ' . $e->getMessage(), 'type' => 'error']);
         }
     }
@@ -64,10 +59,10 @@ class DeviceGroupController extends Controller
             'id' => $deviceGroup->id,
             'type' => $deviceGroup->type,
             'name' => $deviceGroup->name,
+            'fast_api_url' => $deviceGroup->fast_api_url,
             'brand_id' => $deviceGroup->brand_id,
         ];
         return response()->json($data);
-
     }
 
 
@@ -80,30 +75,30 @@ class DeviceGroupController extends Controller
                 'type' => 'required|string|max:255',
                 'name' => 'required|string|max:255',
                 'brand_id' => 'required|integer',
-                'device_ids' => 'nullable|array',
-                'device_ids.*' => 'exists:devices,id'
+                'fast_api_url' => 'required|string|max:255',
             ]);
 
             $deviceGroup = DeviceGroup::findOrFail($id);
 
+            // Update DeviceGroup
             $deviceGroup->update([
                 'type' => $validatedData['type'],
                 'name' => $validatedData['name'],
-                'brand_id' => $validatedData['brand_id']
+                'brand_id' => $validatedData['brand_id'],
+                'fast_api_url' => $validatedData['fast_api_url'],
             ]);
 
-            if (empty($validatedData['device_ids'])) {
-                Device::where('device_group_id', $deviceGroup->id)->update(['device_group_id' => null]);
-            } else {
-                Device::where('device_group_id', $deviceGroup->id)
-                    ->whereNotIn('id', $validatedData['device_ids'])
-                    ->update(['device_group_id' => null]);
+            // Cari semua perangkat yang memiliki device_group_id ini
+            $devices = Device::where('device_group_id', $id)->get();
 
-                Device::whereIn('id', $validatedData['device_ids'])
-                    ->update(['device_group_id' => $deviceGroup->id]);
+            // Update type semua perangkat yang ditemukan
+            foreach ($devices as $device) {
+                $device->update([
+                    'type' => $validatedData['type'],
+                ]);
             }
 
-            return response()->json(['message' => 'Group Updated Successfully', 'type' => 'success']);
+            return response()->json(['message' => 'Group and Devices Updated Successfully', 'type' => 'success']);
         } catch (\Exception $e) {
             return response()->json(['message' => 'Failed: ' . $e->getMessage(), 'type' => 'error']);
         }
@@ -126,7 +121,7 @@ class DeviceGroupController extends Controller
 
     public function getGroups()
     {
-        $deviceGroups = DeviceGroup::with(['brand'])
+        $deviceGroups = DeviceGroup::with(['brand', 'devices'])
             ->orderBy('updated_at', 'desc')
             ->get()
             ->map(function ($deviceGroup) {
@@ -135,8 +130,11 @@ class DeviceGroupController extends Controller
                     'brand' => $deviceGroup->brand->name ?? null,
                     'type' => $deviceGroup->type,
                     'name' => $deviceGroup->name,
+                    'fast_api_url' => $deviceGroup->fast_api_url,
+                    'total_devices' => $deviceGroup->devices->count(), // Add total device count
                 ];
             });
+
         return response()->json($deviceGroups);
     }
 
@@ -158,5 +156,4 @@ class DeviceGroupController extends Controller
         $deviceGroups = $query->get();
         return response()->json($deviceGroups);
     }
-
 }

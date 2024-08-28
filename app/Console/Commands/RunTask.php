@@ -66,16 +66,15 @@ class RunTask extends Command
             return true;
         });
 
-        if ($tasksWithStatus3->isEmpty()) {
-            $tasksWithStatus2 = $this->getTasks(EngagementComment::class, 2);
+        // Now promote tasks with status 2 if their device group is not running
+        $tasksWithStatus2 = $this->getTasks(EngagementComment::class, 2);
 
-            foreach ($tasksWithStatus2 as $task) {
-                if (!in_array($task->device_group_id, $runningDeviceGroups)) {
-                    $task->status = 3;
-                    $task->save();
-                    $tasksWithStatus3->push($task);
-                    $runningDeviceGroups[] = $task->device_group_id;
-                }
+        foreach ($tasksWithStatus2 as $task) {
+            if (!in_array($task->device_group_id, $runningDeviceGroups)) {
+                $task->status = 3;
+                $task->save();
+                $tasksWithStatus3->push($task);
+                $runningDeviceGroups[] = $task->device_group_id;
             }
         }
 
@@ -244,12 +243,12 @@ class RunTask extends Command
                 2 => 'live_view_tiktok',
                 default => 'live_view_unknown',
             },
-            EngagementView::class => $task->type == 'home' ? 'engagement_view_home' : 'engagement_view_targeted',
+            EngagementView::class => $task->type == 'home' ? 'engagement_view_home_tiktok' : 'engagement_view_targeted_tiktok',
             EngagementComment::class => match ($task->channel_id) {
-                1 => 'engagement_shopee',
-                2 => 'engagement_tiktok',
-                3 => 'engagement_twitter',
-                4 => 'engagement_instagram',
+                1 => 'engagement_comment_shopee',
+                2 => 'engagement_comment_tiktok',
+                3 => 'engagement_comment_twitter',
+                4 => 'engagement_comment_instagram',
                 default => 'engagement_unknown',
             },
             default => 'unknown_script',
@@ -320,7 +319,7 @@ class RunTask extends Command
             ->pluck('comment_id')
             ->toArray();
 
-        $availableComments = $comments->reject(fn ($comment) => in_array($comment->id, $usedCommentIds));
+        $availableComments = $comments->reject(fn($comment) => in_array($comment->id, $usedCommentIds));
 
         if ($availableComments->isEmpty()) {
             Log::info('All comments used. Resetting usage for task', [
@@ -370,8 +369,8 @@ class RunTask extends Command
             'live_comment_single_shopee',
             'live_comment_multi_tiktok',
             'live_comment_multi_shopee',
-            'engagement_view_home',
-            'engagement_tiktok',
+            'engagement_comment_tiktok',
+            'engagement_comment_instagram',
         ]);
     }
 
@@ -382,15 +381,17 @@ class RunTask extends Command
             'live_comment_single_shopee',
             'live_comment_multi_tiktok',
             'live_comment_multi_shopee',
-            'engagement_tiktok',
+            'engagement_comment_tiktok',
+            'engagement_comment_instagram',
         ]);
     }
 
     private function shouldCheckLimit($scriptName)
     {
         return in_array($scriptName, [
-            'engagement_tiktok', // Add script names that should check for task limit
-            // 'another_script_name', // Add more script names as needed
+            'engagement_comment_tiktok',
+            'engagement_comment_instagram',
+
         ]);
     }
 

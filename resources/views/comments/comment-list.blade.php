@@ -22,11 +22,11 @@
             <div class="page-title-box">
                 <div class="page-title-right">
                     <ol class="breadcrumb m-0">
-                        <li class="breadcrumb-item"><a href="javascript: void(0);">Action</a></li>
-                        <li class="breadcrumb-item active">Cron</a></li>
+                        <li class="breadcrumb-item"><a href="javascript: void(0);">Comments</a></li>
+                        <li class="breadcrumb-item active">List Comments</a></li>
                     </ol>
                 </div>
-                <h4 class="page-title">Cron</h4>
+                <h4 class="page-title">List Comments</h4>
             </div>
         </div>
     </div>
@@ -93,6 +93,42 @@
     </div>
     <!-- End Form Modal Add -->
 
+    <!-- Start Form Modal Import -->
+    <div id="importModal" class="modal fade">
+        <div class="modal-dialog  modal-dialog-centered">
+            <div class="modal-content modal-lg">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="standard-modalLabel">Import</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="import">
+                        <div class="mb-3">
+                            <select id="selectCategories" name="comment_category_id" class="form-control select2"
+                                data-toggle="select2"></select>
+                        </div>
+
+                        <!-- DROPZONE DISINI -->
+                        <div class="mb-3">
+                            <div id="my-dropzone" class="dropzone">
+                                <div class="dz-message" data-dz-message>
+                                    <span>Drag and drop files here or click to upload</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- END DROPZONE -->
+
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="submit-button">Import</button> <!-- Tombol Submit -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Form Modal Import -->
+
 
     <!-- Start Data Table-->
     <div class="row">
@@ -120,22 +156,23 @@
                                 {{-- <a class="dropdown-item" id="deleteSelected" href="#">Delete Selected Task</a> --}}
                                 <a class="dropdown-item" id="forceStopSelected" href="#">Force Stop Selected Task</a>
                             </div>
-                            <button type="button" id="import" class="btn btn-outline-seconday" data-bs-toggle="modal"
+                            <button type="button" id="import"onclick="getCategories('importModal')" class="btn btn-outline-seconday" data-bs-toggle="modal"
                                 data-bs-target="#importModal"><i class="bi bi-upload"></i> Import</button>
-                            <button type="button" id="addNew" onclick="getBrands('addModal');getCategories('addModal')"
+                            <button type="button" id="addNew" onclick="getCategories('addModal')"
                                 class="btn btn-outline-scondary" data-bs-toggle="modal" data-bs-target="#addModal"><i
                                     class="ri-play-list-add-line me-1"></i> Add New</button>
                         </div>
                     </div>
                 </div>
                 <div class="card-body">
-                    <table id="basic-datatable" class="table table-hover table-responsive-sm nowrap w-100">
-                        <thead>
-                        </thead>
-                        <tbody>
-
-                        </tbody>
-                    </table>
+                    <div class="table-responsive">
+                        <table id="basic-datatable" class="table table-hover table-responsive-sm nowrap w-100">
+                            <thead>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>

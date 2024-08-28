@@ -427,3 +427,172 @@ $(document).ready(() => {
 
     })(jQuery)
 })
+
+
+// Window Function
+window.getCommentCategories = function (modalId) {
+    let url = `/comments/comment-categories/read`;
+
+    fetch(url)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            const modal = document.querySelector(`#${modalId} .modal-body`);
+            const select = modal.querySelector('#selectCategories');
+            select.innerHTML = `<option disabled selected>Select Comment Categories</option>`;
+
+            data.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category.id;
+                option.textContent = `${category.name} - ${category.brand} - ${category.type} - (${category.total_comments})`;
+                select.appendChild(option);
+            });
+
+            $(select).select2({
+                dropdownParent: $(modal),
+                closeOnSelect: true
+            });
+        })
+        .catch(error => console.error('Error:', error));
+};
+
+window.getChannels = function (modalId) {
+    const url = `/channels/channel/read`;
+    fetch(url)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            const modal = document.querySelector(`#${modalId} .modal-body`);
+            const select = modal.querySelector('#selectChannel');
+
+            // Clear existing options to prevent duplicate channels
+            select.innerHTML = `<option disabled selected>Select Channel</option>`;
+
+            // Add channel options
+            data.forEach(channel => {
+                const option = document.createElement('option');
+                option.value = channel.id;
+                option.textContent = channel.name;
+                select.appendChild(option);
+            });
+
+            $(select).select2({
+                dropdownParent: $(modal),
+                closeOnSelect: true
+            });
+        })
+        .catch(error => console.error('Error:', error));
+}
+
+window.getBrands = function (modalId) {
+    fetch('/brands/brand/read')
+        .then(response => response.json())
+        .then(data => {
+            const modal = document.querySelector(`#${modalId} .modal-body`);
+            const select = modal.querySelector('#selectBrand');
+            select.innerHTML = `<option disabled selected>Select Brand</option>`;
+            data.forEach(brand => {
+                const option = document.createElement('option');
+                option.value = brand.id;
+                option.textContent = brand.name;
+                select.appendChild(option);
+            });
+            $(select).select2({
+                dropdownParent: $(modal),
+                closeOnSelect: true,
+            });
+        })
+        .catch(error => console.error('Error:', error));
+}
+
+window.getGroups = function (modalId) {
+    let url = `/devices/group/read`;
+
+    fetch(url)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            const modal = document.querySelector(`#${modalId} .modal-body`);
+            const select = modal.querySelector('#selectGroup');
+            select.innerHTML = `<option disabled selected>Select Groups</option>`;
+
+            data.forEach(group => {
+                const option = document.createElement('option');
+                option.value = group.id;
+                option.textContent = `${group.name} - ${group.brand} - ${group.type} - (${group.total_devices})`;
+                select.appendChild(option);
+            });
+
+            $(select).select2({
+                dropdownParent: $(modal),
+                closeOnSelect: true
+            });
+        })
+        .catch(error => console.error('Error:', error));
+}
+
+window.getDevices = function (modalId) {
+    let url = `/devices/device/read`;
+
+    fetch(url)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            const modal = document.querySelector(`#${modalId} .modal-body`);
+            const select = modal.querySelector('#selectDevice');
+            select.innerHTML = `<option disabled selected>Select Device</option>`;
+
+            data.forEach(device => {
+                const option = document.createElement('option');
+                option.value = device.id;
+                option.textContent = `${device.no_hp} - ${device.serial_number}`;
+                select.appendChild(option);
+            });
+
+            $(select).select2({
+                dropdownParent: $(modal),
+                closeOnSelect: true
+            });
+        })
+        .catch(error => console.error('Error:', error));
+}
+
+
+window.getAccounts = function (modalId) {
+    fetch('/accounts/list/read')
+      .then(response => response.json())
+      .then(data => {
+        const $modal = $(`#${modalId} .modal-body`);
+        const $select = $modal.find('#selectAccount');
+        $select.empty();
+
+        const defaultOption = new Option('Select Account', '', true, true);
+        defaultOption.disabled = true;
+        $select.append(defaultOption);
+
+        data.forEach(account => {
+          const option = new Option(account.username, account.id);
+          $select.append(option);
+        });
+        $select.select2({
+          dropdownParent: $modal,
+        }).trigger('change');
+      })
+      .catch(error => console.error('Error:', error));
+  }

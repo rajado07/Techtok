@@ -5,8 +5,11 @@ namespace App\Jobs;
 use App\Models\Device;
 use App\Models\DeviceGroup;
 use App\Models\EngagementComment;
+use App\Models\EngagementView;
+use App\Models\LiveComment;
 use App\Models\LiveView;
 use App\Models\ProfileAndCommentUsage;
+use App\Models\Upload;
 use Illuminate\Bus\Queueable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
@@ -63,7 +66,7 @@ class RunTaskJob implements ShouldQueue
                 $deviceResponse = $response->json();
 
                 // Tambahkan log untuk memastikan struktur respons
-                // Log::info('Response from FastAPI', ['response' => $deviceResponse]);
+                Log::info('Response from FastAPI', ['response' => $deviceResponse]);
 
                 $device = Device::find($deviceResponse['device_id'] ?? null);
                 if ($device) {
@@ -75,7 +78,24 @@ class RunTaskJob implements ShouldQueue
                 }
 
                 if ($deviceResponse['task_type'] == 'live_view_shopee' || $deviceResponse['task_type'] == 'live_view_tiktok') {
-                    $this->updateLiveViewCount($deviceResponse);
+                    $this->updateLiveViewsLikeCount($deviceResponse);
+                }
+
+                if ($deviceResponse['task_type'] == 'engagement_view_targeted_tiktok' || $deviceResponse['task_type'] == 'engagement_view_home_tiktok') {
+                    $this->updateEnggagmentViewsCount($deviceResponse);
+                }
+
+                if (
+                    $deviceResponse['task_type'] == 'live_comment_multi_shopee' ||
+                    $deviceResponse['task_type'] == 'live_comment_multi_tiktok' ||
+                    $deviceResponse['task_type'] == 'live_comment_single_shopee' ||
+                    $deviceResponse['task_type'] == 'live_comment_single_tiktok'
+                ) {
+                    $this->updateLiveStatus($deviceResponse);
+                }
+
+                if ($deviceResponse['task_type'] == 'upload_mobile' || $deviceResponse['task_type'] == 'upload_web') {
+                    $this->updateUploadStatus($deviceResponse);
                 }
             } else {
                 $this->handleFailedResponse($response);
@@ -85,7 +105,7 @@ class RunTaskJob implements ShouldQueue
         }
     }
 
-    protected function updateLiveViewCount($deviceResponse)
+    protected function updateLiveViewsLikeCount($deviceResponse)
     {
         $liveView = LiveView::find($this->task['id']);
         if ($liveView) {
@@ -98,6 +118,79 @@ class RunTaskJob implements ShouldQueue
             ]);
         } else {
             Log::warning('LiveView not found', ['task_id' => $this->task['id']]);
+        }
+    }
+
+    protected function updateLiveStatus($deviceResponse)
+    {
+        $liveComment = LiveComment::find($this->task['id']);
+
+        if ($liveComment) {
+            $taskStatus = $this->task['status'];
+
+            $statusMap = [
+                'offline' => 1,
+                'online' => 2,
+            ];
+
+            $newLiveStatus = $statusMap[$deviceResponse['live_status']] ?? $liveComment->live_status;
+
+            if ($newLiveStatus == 2 && $taskStatus == 4) {
+                $newLiveStatus = 1;
+            }
+
+            $liveComment->live_status = $newLiveStatus;
+            $liveComment->save();
+
+            Log::info('Updated live_status for LiveComment', [
+                'task_id' => $this->task['id'],
+                'new_live_status' => $liveComment->live_status
+            ]);
+        } else {
+            Log::warning('LiveComment not found', ['task_id' => $this->task['id']]);
+        }
+    }
+
+    protected function updateEnggagmentViewsCount($deviceResponse)
+    {
+        $enggagmentView = EngagementView::find($this->task['id']);
+        if ($enggagmentView) {
+            $enggagmentView->views += $deviceResponse['views_count'] ?? 0;
+            $enggagmentView->save();
+            Log::info('Updated views_count for EngagementView', [
+                'task_id' => $this->task['id'],
+                'added_views_count' => $deviceResponse['views_count'],
+                'new_views_count' => $enggagmentView->views
+            ]);
+        } else {
+            Log::warning('LiveView not found', ['task_id' => $this->task['id']]);
+        }
+    }
+
+    protected function updateUploadStatus($deviceResponse)
+    {
+        $task = Upload::find($this->task['id']);
+        if ($task) {
+            if ($deviceResponse['status'] == 'error') {
+                $task->status = 4; // Update task status to 4 (error)
+            } elseif ($deviceResponse['status'] == 'success') {
+                $task->status = 5; // Update task status to 5 (success)
+            }
+
+            // Assign the message from the deviceResponse to the task
+            if (isset($deviceResponse['message'])) {
+                $task->message = $deviceResponse['message'];
+            }
+
+            $task->save();
+
+            Log::info('Task status and message updated', [
+                'task_id' => $task->id,
+                'new_status' => $task->status,
+                'message' => $task->message,
+            ]);
+        } else {
+            Log::warning('Task not found for ID:', ['task_id' => $this->task['id']]);
         }
     }
 

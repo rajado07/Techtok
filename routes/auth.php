@@ -18,6 +18,8 @@ use App\Http\Controllers\DeviceController;
 use App\Http\Controllers\DeviceGroupController;
 use App\Http\Controllers\EngagementCommentController;
 use App\Http\Controllers\EngagementViewController;
+use App\Http\Controllers\HelperController;
+use App\Http\Controllers\LiveCommentController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\LiveCommentController;
 use App\Http\Controllers\LiveViewController;
@@ -128,6 +130,9 @@ Route::get('/uploads/task/read', [UploadController::class, 'getUploads'])
 Route::get('/uploads/exception/read', [UploadController::class, 'getUploadsException'])
     ->middleware('auth');
 
+Route::get('/uploads/complete/read', [UploadController::class, 'getUploadsComplete'])
+    ->middleware('auth');
+
 Route::get('/uploads/task/status', [UploadController::class, 'getUploadsStatus'])
     ->middleware('auth');
 
@@ -149,8 +154,26 @@ Route::post('/uploads/task/update/status', [UploadController::class, 'updateStat
 Route::post('/uploads/exception/runall', [UploadController::class, 'runAll'])
     ->middleware('auth');
 
+Route::post('/uploads/exception/runall', [UploadController::class, 'runAll'])
+    ->middleware('auth');
+
+Route::post('/upload/exception-details', [UploadController::class, 'getExceptionDetails'])
+    ->middleware('auth');
+
 // Accounts
-Route::get('/accounts/read', [AccountController::class, 'getAccounts'])
+Route::get('/accounts/list/read', [AccountController::class, 'getAccounts'])
+    ->middleware('auth');
+
+Route::post('/accounts/list/store', [AccountController::class, 'store'])
+    ->middleware('auth');
+
+Route::delete('/accounts/list/destroy/{id}', [AccountController::class, 'destroy'])
+    ->middleware('auth');
+
+Route::get('/accounts/list/edit/{id}', [AccountController::class, 'edit'])
+    ->middleware('auth');
+
+Route::post('/accounts/list/update', [AccountController::class, 'update'])
     ->middleware('auth');
 
 // Actions
@@ -250,12 +273,6 @@ Route::get('/devices/device/read', [DeviceController::class, 'getDevices'])
 Route::get('/devices/device/status', [DeviceController::class, 'getDevicesStatus'])
     ->middleware('auth');
 
-Route::get('/devices/device/available/{type}', [DeviceController::class, 'getDeviceAvailbleToAssignByType'])
-    ->middleware('auth');
-
-Route::get('/devices/device/group/{id}', [DeviceController::class, 'getDevicesByGroupId'])
-    ->middleware('auth');
-
 Route::post('/devices/device/store', [DeviceController::class, 'store'])
     ->middleware('auth');
 
@@ -267,6 +284,13 @@ Route::get('/devices/device/edit/{id}', [DeviceController::class, 'edit'])
 
 Route::post('/devices/device/update', [DeviceController::class, 'update'])
     ->middleware('auth');
+
+Route::post('/devices/device/update-status', [DeviceController::class, 'updateStatus'])
+    ->middleware('auth');
+
+Route::post('/devices/device/update-device-group', [DeviceController::class, 'updateDeviceGroup'])
+    ->middleware('auth');
+
 
 // DeviceGroup
 Route::get('/devices/group/read', [DeviceGroupController::class, 'getGroups'])
@@ -369,3 +393,6 @@ Route::get('/logs/list/{logFileName}', [LogController::class, 'showLogs'])
 
 Route::get('/logs/list', [LogController::class, 'getLogList'])
     ->middleware('auth');
+
+// Helper
+Route::get('/helper/check-task-status/{model}/{id}', [HelperController::class, 'checkTaskStatus']);

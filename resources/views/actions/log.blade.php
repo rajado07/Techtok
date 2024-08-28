@@ -53,34 +53,41 @@
         <div class="col">
             <div class="card">
                 <div class="card-header">
-                    <div class="d-flex flex-wrap gap-2 justify-content-between">
-                        <div class="d-flex flex-wrap">
+                    <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                        <div class="d-flex flex-wrap gap-2">
                             <!-- Grup Tombol Kiri -->
-                            <button type="button" class="btn btn-outline-scondary"><i
-                                    class="ri-file-excel-2-line me-1"></i> Export</button>
-                            <button type="button" class="btn btn-outline-scondary"><i class="bi bi-file-pdf"></i>
-                                PDF</button>
-                            <button type="button" class="btn btn-outline-scondary"><i
-                                    class="ri-file-copy-line me-1"></i> Copy</button>
+                            <button type="button" class="btn btn-outline">
+                                <i class="ri-file-excel-2-line me-1"></i> Export
+                            </button>
+                            <button type="button" class="btn btn-outline">
+                                <i class="bi bi-file-pdf"></i> PDF
+                            </button>
+                            <button type="button" class="btn btn-outline">
+                                <i class="ri-file-copy-line me-1"></i> Copy
+                            </button>
                         </div>
-                        <div class="d-flex flex-wrap align-items-center">
+                        <div class="d-flex flex-wrap align-items-center gap-2">
                             <!-- Grup Tombol Kanan -->
-                            {{-- <select id="logFileSelector" class="form-control select2" data-toggle="select2"
-                                required style="min-width: 500px;">
-                            </select> --}}
+                            <div class="form-check form-switch">
+                                <input type="checkbox" class="form-check-input" id="autoloadLog" checked>
+                                <label class="form-check-label" for="autoloadLog">Auto Load</label>
+                            </div>
+                            <button type="button" class="btn btn-outline" data-bs-toggle="modal"
+                                data-bs-target="#selectLogModal">
+                                <i class="ri-terminal-box-line me-1"></i> Select Log
+                            </button>
                         </div>
-                        <button type="button" class="btn btn-outline-scondary" data-bs-toggle="modal"
-                            data-bs-target="#selectLogModal"><i class="ri-terminal-box-line me-1"></i> Select Log</button>
                     </div>
                 </div>
                 <div class="card-body">
-                    <table id="basic-datatable" class="table table-hover table-responsive-sm nowrap w-100">
-                        <thead>
-                        </thead>
-                        <tbody>
-
-                        </tbody>
-                    </table>
+                    <div class="table-responsive">
+                        <table id="basic-datatable" class="table table-hover table-responsive-sm nowrap w-100">
+                            <thead>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>

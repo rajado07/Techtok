@@ -77,7 +77,7 @@ $(document).ready(() => {
                         <ul class="dropdown-menu dropdown-menu-animated">
                             <li><a class="dropdown-item action-start" data-id="${row.id}" href="#"><i class="ri-play-circle-line"></i> Start</a></li>
                             <li><a class="dropdown-item action-stop" data-id="${row.id}" href="#"><i class="ri-stop-circle-line"></i> Stop</a></li>
-                            <li><a class="dropdown-item action-edit" data-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editModal" href="#" onclick="getGroupsByFilter('editModal','engagement'), getChannels('editModal')"><i class="ri-settings-3-line"></i> Edit</a></li>
+                            <li><a class="dropdown-item action-edit" data-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editModal" href="#" onclick="getGroups('editModal','engagement'), getChannels('editModal')"><i class="ri-settings-3-line"></i> Edit</a></li>
                             <li><a class="dropdown-item action-delete" data-id="${row.id}" href="#"><i class="ri-delete-bin-2-line"></i> Delete</a></li>
                         </ul>
                     </div>
@@ -201,7 +201,7 @@ $(document).ready(() => {
   function StopAction() {
     $(document).on('click', '.action-stop', function () {
       const rowId = $(this).data('id');
-      updateStatus([rowId], 'stop', 5);
+      updateStatus([rowId], 'stop', 4);
     });
   }
 
@@ -213,13 +213,13 @@ $(document).ready(() => {
 
   function stopSelected() {
     $(document).on('click', '#stopSelected', function () {
-      updateStatus(selectedData, 'start', 5);
+      updateStatus(selectedData, 'start', 4);
     });
   }
 
   function forceStopSelected() {
     $(document).on('click', '#forceStopSelected', function () {
-      updateStatus(selectedData, 'start', 6);
+      updateStatus(selectedData, 'start', 5);
     });
   }
 
@@ -344,7 +344,6 @@ $(document).ready(() => {
     });
   }
 
-
   function updateStatus(ids, type, status) {
     fetch(`/engagements/views/update/status`, {
       method: 'POST',
@@ -425,62 +424,6 @@ $(document).ready(() => {
         console.error('Error:', error);
         initialize.toast(data);
       });
-  }
-
-  window.getGroupsByFilter = function (modalId, type) {
-    const url = `/devices/group/filter?type=${encodeURIComponent(type)}`;
-    fetch(url)
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-        return response.json();
-      })
-      .then(data => {
-        const modal = document.querySelector(`#${modalId} .modal-body`);
-        const select = modal.querySelector('#selectGroup');
-        select.innerHTML = `<option disabled selected>Select Device Group</option>`;
-
-        data.forEach(group => {
-          const option = document.createElement('option');
-          option.value = group.id;
-          option.textContent = group.name;
-          select.appendChild(option);
-        });
-        $(select).select2({
-          dropdownParent: $(modal),
-          closeOnSelect: true
-        });
-      })
-      .catch(error => console.error('Error:', error));
-  }
-
-  window.getChannels = function (modalId) {
-    const url = `/channels/channel/read`;
-    fetch(url)
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-        return response.json();
-      })
-      .then(data => {
-        const modal = document.querySelector(`#${modalId} .modal-body`);
-        const select = modal.querySelector('#selectChannel');
-        select.innerHTML = `<option disabled selected>Select Channel</option>`;
-
-        data.forEach(channel => {
-          const option = document.createElement('option');
-          option.value = channel.id;
-          option.textContent = channel.name;
-          select.appendChild(option);
-        });
-        $(select).select2({
-          dropdownParent: $(modal),
-          closeOnSelect: true
-        });
-      })
-      .catch(error => console.error('Error:', error));
   }
 
   function init() {

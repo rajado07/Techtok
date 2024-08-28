@@ -8,9 +8,9 @@ use App\Models\DeviceGroup;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Log;
 
-class StopAppiumServerFastApi extends Command
+class StopAppiumServer extends Command
 {
-    protected $signature = 'appium:stop-fastapi';
+    protected $signature = 'run:stop-appium';
     protected $description = 'Stop Appium server through FastAPI';
 
     public function __construct()

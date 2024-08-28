@@ -11,8 +11,6 @@ class Comment extends Model
 
     protected $guarded = ['id'];
 
-    // protected $fillable = ['comment','comment_category_id'];
-
     public function commentCategory()
     {
         return $this->belongsTo(CommentCategory::class);

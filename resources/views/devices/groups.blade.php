@@ -57,10 +57,7 @@
                                 </select>
                             </div>
                             <div class="mb-3">
-                                <select id="editDevice" name="device_ids[]" class="form-control select2" data-toggle="select2" multiple></select>
-                            </div>
-                            <div class="mb-3">
-                                <input type="text"  class="datetime-datepicker form-control" name="schedule" placeholder="Date and Time">
+                                <input id="editFastApiUrl" type="text" class="form-control" name="fast_api_url"  placeholder="Fast API URL" required >
                             </div>
                             <div class="mb-3">
                                 <input id="editName" class="form-control" name="name"  placeholder="Enter Name" required >
@@ -92,7 +89,7 @@
                                 </select>
                             </div>
                             <div class="mb-3">
-                                <select id="selectType" name="type" class="form-control select2" data-toggle="select2" onchange="getDeviceAvailableToAssignByType($(this).val())">
+                                <select id="selectType" name="type" class="form-control select2" data-toggle="select2">
                                     <option disabled selected>Select Type</option>
                                     <option value="upload">Upload</option>
                                     <option value="order">Order</option>
@@ -101,10 +98,7 @@
                                 </select>
                             </div>
                             <div class="mb-3">
-                                <select id="selectDevice" name="device_ids[]" class="form-control select2" data-toggle="select2" multiple></select>
-                            </div>
-                            <div class="mb-3">
-                                <input type="text" name="schedule" class="datetime-datepicker form-control" name="schedule" placeholder="Date and Time">
+                                <input id="editFastApiUrl" type="text" class="form-control" name="fast_api_url"  placeholder="Fast API URL" required >
                             </div>
                             <div class="mb-3">
                                 <input type="text" class="form-control" name="name"  placeholder="Enter Name" required >
@@ -161,23 +155,22 @@
                                 <!-- Grup Tombol Kanan -->
                                 <button type="button" id="settings" class="btn btn-outline-seconday" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="display: none;"><i class="ri-settings-5-line"></i> Settings</button>
                                 <div class="dropdown-menu">
-                                    <a class="dropdown-item" href="#">Run Selected</a>
-                                    <a class="dropdown-item" href="#">Stop Selected</a>
-                                    <a class="dropdown-item" href="#">Delete Selected Task</a>
-                                    <a class="dropdown-item" href="#">Force Stop Selected Task</a>
+                                    <a class="dropdown-item" href="#">Delete Selected</a>
+                                    <a class="dropdown-item" href="#">Reboot Selected</a>
                                 </div>
-                                <button type="button" id="addNew" onclick="getBrands('addModal') ; getDeviceAvailableToAssignByType()" class="btn btn-outline-scondary" data-bs-toggle="modal" data-bs-target="#addModal"><i class="ri-play-list-add-line me-1"></i> Add New</button>
+                                <button type="button" id="addNew" onclick="getBrands('addModal')" class="btn btn-outline-scondary" data-bs-toggle="modal" data-bs-target="#addModal"><i class="ri-play-list-add-line me-1"></i> Add New</button>
                             </div>
                         </div>
                     </div>
                     <div class="card-body">
-                        <table id="basic-datatable" class="table table-hover table-responsive-sm nowrap w-100">
-                            <thead>
-                            </thead>
-                            <tbody>
-
-                            </tbody>
-                        </table>
+                        <div class="table-responsive">
+                            <table id="basic-datatable" class="table table-hover table-responsive-sm nowrap w-100">
+                                <thead>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
