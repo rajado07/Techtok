@@ -171,7 +171,7 @@ class UploadController extends Controller
     {
         $uploads = Upload::with(['account.device'])
             ->orderBy('updated_at', 'desc')
-            ->whereIn('status', [1, 2, 3, 4, 5, 6])
+            ->whereIn('status', [1, 2, 3, 6])
             ->get()
             ->map(function ($upload) {
                 return [
@@ -214,6 +214,30 @@ class UploadController extends Controller
         return response()->json($uploads);
     }
 
+    public function getUploadsComplete()
+    {
+        $uploads = Upload::with(['account.device'])
+            ->where('status', 5)
+            ->orderBy('updated_at', 'desc')
+            ->get()
+            ->map(function ($upload) {
+                return [
+                    'id' => $upload->id,
+                    'no_hp' => $upload->account->device->no_hp ?? null,
+                    'username' => $upload->account->username ?? null,
+                    'link' => $upload->link,
+                    'description' => $upload->description,
+                    'products' => $upload->products,
+                    'sound' => $upload->sound,
+                    'volume' => $upload->volume,
+                    'schedule' => $upload->schedule,
+                    'status' => $upload->status,
+                    'posted_time' => $upload->updated_at,
+                ];
+            });
+        return response()->json($uploads);
+    }
+
     public function getUploadsStatus()
     {
         // Mengambil jumlah uploads berdasarkan status yang ditentukan
@@ -250,7 +274,7 @@ class UploadController extends Controller
         $fastApiUrl = optional($upload->account->device->deviceGroup)->fast_api_url;
 
         if (!$fastApiUrl) {
-            $fastApiUrl = "http://127.0.0.1:8000";  
+            $fastApiUrl = "http://127.0.0.1:8000";
         }
 
         $fastApiEndpoint = "{$fastApiUrl}/screenshot/{$id}";
@@ -258,15 +282,17 @@ class UploadController extends Controller
         try {
             $response = Http::get($fastApiEndpoint);
 
-            if ($response->successful()) {
-                $data = [
-                    'imageUrl' => $response->json()['imageUrl'],  
-                    'exceptionMessage' => $upload->message,
-                ];
-                return response()->json($data);
+            $data = [
+                'exceptionMessage' => $upload->message,
+            ];
+
+            if ($response->successful() && isset($response->json()['imageUrl'])) {
+                $data['imageUrl'] = $response->json()['imageUrl'];
             } else {
-                return response()->json(['error' => 'Failed to fetch data from FastAPI', 'details' => $response->body()], $response->status());
+                $data['imageUrl'] = null; // or you can omit this line to not include imageUrl if not available
             }
+
+            return response()->json($data);
         } catch (\Exception $e) {
             return response()->json(['error' => 'Exception occurred while fetching data from FastAPI', 'message' => $e->getMessage()], 500);
         }

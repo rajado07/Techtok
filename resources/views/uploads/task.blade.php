@@ -227,7 +227,7 @@
             </div>
         </div>
 
-        <div class="col-xxl-2 col-sm-6">
+        <div class="col-xxl-2 col-sm-6" style="cursor: pointer;" onclick="window.location.href='/uploads/complete'">
             <div class="card widget-flat">
                 <div class="card-body">
                     <div class="float-end mt-1">
@@ -239,13 +239,13 @@
             </div>
         </div>
 
-        <div class="col-xxl-2 col-sm-6">
+        <div class="col-xxl-2 col-sm-6" style="cursor: pointer;" onclick="window.location.href='/uploads/exception'">
             <div class="card widget-flat">
                 <div class="card-body">
                     <div class="float-end mt-1">
                         <i class="ri-close-line widget-icon text-bg-warning rounded-circle fs-24"></i>
                     </div>
-                    <h5 class="text-muted fw-normal mt-0" title="error">Exeption</h5>
+                    <h5 class="text-muted fw-normal mt-0" title="error">Exception</h5>
                     <h4 class="my-0 counter" id="exception">0</h4>
                 </div>
             </div>

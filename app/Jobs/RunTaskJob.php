@@ -66,7 +66,7 @@ class RunTaskJob implements ShouldQueue
                 $deviceResponse = $response->json();
 
                 // Tambahkan log untuk memastikan struktur respons
-                // Log::info('Response from FastAPI', ['response' => $deviceResponse]);
+                Log::info('Response from FastAPI', ['response' => $deviceResponse]);
 
                 $device = Device::find($deviceResponse['device_id'] ?? null);
                 if ($device) {
