@@ -34,7 +34,11 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(RouteServiceProvider::HOME);
+        // Original nya ini tetap langsung  diarahkan ke halaman yang diakses sebelum nya, sementara user tidak memiliki akses ke halaman login sehingga selalu kena forbidden permission
+        // return redirect()->intended(RouteServiceProvider::HOME);
+
+        // diganti dengan ini agar langsung di redirect ke home
+        return redirect('/home');
     }
 
     /**

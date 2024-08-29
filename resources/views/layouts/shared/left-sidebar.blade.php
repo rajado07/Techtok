@@ -55,6 +55,7 @@
 
             <li class="side-nav-title">Task</li>
 
+            @can('access uploads')
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarUpload" aria-expanded="false" aria-controls="sidebarEmail"
                     class="side-nav-link">
@@ -73,6 +74,7 @@
                     </ul>
                 </div>
             </li>
+            @endcan
 
             @can('access engagements')
             <li class="side-nav-item">
@@ -84,9 +86,9 @@
                 </a>
                 <div class="collapse" id="sidebarEnggagment">
                     <ul class="side-nav-second-level">
-                        <li>
+                        {{-- <li>
                             <a href="{{ route('second', ['engagements', 'dashboard']) }}">Dashboard</a>
-                        </li>
+                        </li> --}}
                         <li>
                             <a href="{{ route('second', ['engagements', 'views']) }}">Views</a>
                         </li>

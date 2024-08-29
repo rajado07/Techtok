@@ -66,7 +66,7 @@ $(document).ready(() => {
             },
           },
           {
-            targets: 6,
+            targets: 5,
             orderable: false,
             searchable: false,
             render: function (data, type, row) {

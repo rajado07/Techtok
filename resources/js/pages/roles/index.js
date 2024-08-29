@@ -293,7 +293,7 @@ $(document).ready(() => {
   window.submitAddForm = function () {
     const form = document.getElementById("add");
     const formData = new FormData(form);
-    fetch("/users/index/store", {
+    fetch("/roles/store", {
       method: "POST",
       body: formData,
       headers: {

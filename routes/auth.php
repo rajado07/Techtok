@@ -46,7 +46,7 @@ Route::post('/users/index/update', [UserController::class, 'update'])
 Route::get('/roles/read', [RoleController::class, 'index'])
     ->middleware('auth');
 
-Route::get('/roles/store', [RoleController::class, 'store'])
+Route::post('/roles/store', [RoleController::class, 'store'])
     ->middleware('auth');
 
 Route::get('/roles/edit/{id}', [RoleController::class, 'edit'])
