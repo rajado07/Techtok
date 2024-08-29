@@ -159,6 +159,18 @@ export default defineConfig({
                 'resources/js/pages/devices/manage.js',
                 'resources/js/pages/devices/groups.js',
 
+                // Accounts
+                'resources/js/pages/accounts/list.js',
+
+                // Permission
+                'resources/js/pages/permissions/index.js',
+
+                // Roles
+                'resources/js/pages/roles/index.js',
+
+                // Users
+                'resources/js/pages/users/index.js',
+               
                 // Channels
                 'resources/js/pages/channels/channel.js',
 
