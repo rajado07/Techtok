@@ -410,6 +410,45 @@ $(document).ready(() => {
             }
         }
 
+        // Fungsi untuk mengaktifkan scroll otomatis pada tabel
+        function enableSmoothAutoScrollOnTable(scrollSpeed = 5, scrollZone = 50) {
+            document.querySelectorAll('.table-responsive').forEach(function (table) {
+                let scrollInterval;
+
+                function startScrolling(direction) {
+                    if (scrollInterval) return;
+                    scrollInterval = requestAnimationFrame(function step() {
+                        table.scrollLeft += direction * scrollSpeed;
+                        scrollInterval = requestAnimationFrame(step);
+                    });
+                }
+
+                function stopScrolling() {
+                    if (scrollInterval) {
+                        cancelAnimationFrame(scrollInterval);
+                        scrollInterval = null;
+                    }
+                }
+
+                table.addEventListener('mousemove', function (e) {
+                    const visibleWidth = table.clientWidth;
+                    const mouseX = e.clientX - table.getBoundingClientRect().left;
+
+                    if (mouseX < scrollZone) {
+                        startScrolling(-1); // Scroll ke kiri
+                    } else if (mouseX > visibleWidth - scrollZone) {
+                        startScrolling(1); // Scroll ke kanan
+                    } else {
+                        stopScrolling(); // Berhenti scroll jika mouse tidak di area scroll
+                    }
+                });
+
+                table.addEventListener('mouseleave', stopScrolling);
+            });
+        }
+
+
+
         function init() {
             initComponents();
             initPortletCard();
@@ -421,6 +460,7 @@ $(document).ready(() => {
             initShowHidePassword();
             initFormValidation();
             initFormAdvance();
+            enableSmoothAutoScrollOnTable(5);
         }
 
         init();
@@ -576,23 +616,23 @@ window.getDevices = function (modalId) {
 
 window.getAccounts = function (modalId) {
     fetch('/accounts/list/read')
-      .then(response => response.json())
-      .then(data => {
-        const $modal = $(`#${modalId} .modal-body`);
-        const $select = $modal.find('#selectAccount');
-        $select.empty();
+        .then(response => response.json())
+        .then(data => {
+            const $modal = $(`#${modalId} .modal-body`);
+            const $select = $modal.find('#selectAccount');
+            $select.empty();
 
-        const defaultOption = new Option('Select Account', '', true, true);
-        defaultOption.disabled = true;
-        $select.append(defaultOption);
+            const defaultOption = new Option('Select Account', '', true, true);
+            defaultOption.disabled = true;
+            $select.append(defaultOption);
 
-        data.forEach(account => {
-          const option = new Option(account.username, account.id);
-          $select.append(option);
-        });
-        $select.select2({
-          dropdownParent: $modal,
-        }).trigger('change');
-      })
-      .catch(error => console.error('Error:', error));
-  }
+            data.forEach(account => {
+                const option = new Option(account.username, account.id);
+                $select.append(option);
+            });
+            $select.select2({
+                dropdownParent: $modal,
+            }).trigger('change');
+        })
+        .catch(error => console.error('Error:', error));
+}

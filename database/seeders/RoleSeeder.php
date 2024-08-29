@@ -32,6 +32,8 @@ class RoleSeeder extends Seeder
             'access brands',
             'access comments',
             'access any',
+            'access actions	',
+            
         ];
 
         foreach ($permissions as $permission) {

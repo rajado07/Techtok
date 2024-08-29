@@ -145,6 +145,7 @@ export default defineConfig({
                 // Upload
                 'resources/js/pages/uploads/task.js',
                 'resources/js/pages/uploads/exception.js',
+                'resources/js/pages/uploads/complete.js',
 
                 // Engagements
                 'resources/js/pages/engagements/dashboard.js',

@@ -124,7 +124,7 @@
             </li>
             @endcan
 
-            @can('access lives')
+            @can('access live')
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarLiveStreaming" aria-expanded="false"
                     aria-controls="sidebarTasks" class="side-nav-link">
