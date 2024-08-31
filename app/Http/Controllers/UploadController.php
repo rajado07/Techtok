@@ -287,9 +287,15 @@ class UploadController extends Controller
             ];
 
             if ($response->successful() && isset($response->json()['imageUrl'])) {
-                $data['imageUrl'] = $response->json()['imageUrl'];
+                $imageUrl = $response->json()['imageUrl'];
+
+                // Replace only the base URL (http://127.0.0.1:8000) with the new HTTPS URL
+                $newBaseUrl = "https://server-automation-1.urlnya.com";
+                $imageUrl = preg_replace('/^http:\/\/127\.0\.0\.1:\d+/', $newBaseUrl, $imageUrl);
+
+                $data['imageUrl'] = $imageUrl;
             } else {
-                $data['imageUrl'] = null; // or you can omit this line to not include imageUrl if not available
+                $data['imageUrl'] = null;
             }
 
             return response()->json($data);

@@ -148,11 +148,28 @@ function escapeHtml(unsafe) {
     .replace(/'/g, "&#039;");
 }
 
-function formatSchedule(schedule, locale = 'en-US') {
+function formatSchedule(schedule) {
   try {
     const date = new Date(schedule);
     if (isNaN(date.getTime())) throw new Error('Invalid date');
-    return `${new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', hour12: false }).format(date)} ${new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', day: 'numeric' }).format(date)}`;
+    
+    // Format tanggal sebagai YYYY-MM-DD
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    
+    // Format waktu sebagai HH:MM
+    const hours = String(date.getHours()).padStart(2, '0');
+    const minutes = String(date.getMinutes()).padStart(2, '0');
+    
+    // Gabungkan tanggal dan waktu
+    const formattedDate = `${year}-${month}-${day} ${hours}:${minutes}`;
+    
+    // Ikon Remix untuk jam dan kalender
+    const clockIcon = '<i class="ri-time-line"></i>';
+    const calendarIcon = '<i class="ri-calendar-line"></i>';
+
+    return `${calendarIcon} ${year}-${month}-${day} ${clockIcon} ${hours}:${minutes}`;
   } catch (error) {
     console.error(error);
     return "Invalid date";

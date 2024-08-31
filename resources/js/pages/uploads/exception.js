@@ -48,7 +48,7 @@ $(document).ready(() => {
             }
           },
           {
-            targets: [4, 5, 6],
+            targets: [4, 5, 6, 7],
             render: function (data, type, row) {
               return type === 'display' ? dataTableHelper.shortenText(data) : data;
             }
@@ -296,6 +296,11 @@ $(document).ready(() => {
     const formData = new FormData();
     formData.append('id', rowId);
 
+    // Show loading spinner and hide content sections
+    document.getElementById('loadingSpinner').style.display = 'block';
+    document.getElementById('imageSection').style.display = 'none';
+    document.getElementById('messageSection').style.display = 'none';
+
     // Fetch the data from the backend using POST method
     fetch(url, {
       method: 'POST',
@@ -319,6 +324,11 @@ $(document).ready(() => {
           exceptionImage.alt = 'Image not found';
         };
 
+        // Hide loading spinner and show content sections
+        document.getElementById('loadingSpinner').style.display = 'none';
+        document.getElementById('imageSection').style.display = 'block';
+        document.getElementById('messageSection').style.display = 'block';
+
         // Show the modal
         var exceptionModal = new bootstrap.Modal(document.getElementById('exceptionModal'));
         exceptionModal.show();
@@ -327,6 +337,9 @@ $(document).ready(() => {
         console.error('Error fetching exception details:', error);
         // Optionally, display an error message in the modal or a toast notification
         document.getElementById('exceptionDetails').textContent = 'Failed to load exception details. Please try again.';
+        // Hide the spinner and display the error message
+        document.getElementById('loadingSpinner').style.display = 'none';
+        document.getElementById('messageSection').style.display = 'block';
       });
   };
 

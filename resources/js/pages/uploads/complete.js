@@ -48,7 +48,7 @@ $(document).ready(() => {
             }
           },
           {
-            targets: [4, 5, 6],
+            targets: [4, 5, 6, 7],
             render: function (data, type, row) {
               return type === 'display' ? dataTableHelper.shortenText(data) : data;
             }
