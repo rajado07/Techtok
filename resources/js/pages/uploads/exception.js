@@ -83,7 +83,7 @@ $(document).ready(() => {
                       <i class="ri-settings-4-line"></i>
                     </a>
                     <ul class="dropdown-menu dropdown-menu-animated">
-                      <li><a class="dropdown-item action-edit" data-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editModal" href="#" onclick="getAccounts('editModal');"><i class="ri-settings-3-line"></i> Edit</a></li>
+                      <li><a class="dropdown-item action-edit" data-id="${row.id}"><i class="ri-settings-3-line"></i> Edit</a></li>
                     </ul>
                 </div>
               `;
@@ -184,9 +184,20 @@ $(document).ready(() => {
   function editAction() {
     $(document).on('click', '.action-edit', function () {
       const rowId = $(this).data('id');
+
       // Store the row ID in the hidden input field
       $('#editRowId').val(rowId);
-      editRow(rowId);
+
+      // Call getAccounts and then editRow after accounts are loaded
+      window.getAccounts('editModal').then(() => {
+        editRow(rowId);
+
+        // After getAccounts and editRow are done, show the modal
+        $('#editModal').modal('show');
+      }).catch((error) => {
+        console.error('Failed to get accounts:', error);
+        // Optionally handle the error (e.g., show a notification)
+      });
     });
   }
 

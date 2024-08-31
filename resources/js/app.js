@@ -615,24 +615,32 @@ window.getDevices = function (modalId) {
 
 
 window.getAccounts = function (modalId) {
-    fetch('/accounts/list/read')
-        .then(response => response.json())
-        .then(data => {
-            const $modal = $(`#${modalId} .modal-body`);
-            const $select = $modal.find('#selectAccount');
-            $select.empty();
+    return new Promise((resolve, reject) => {
+        fetch('/accounts/list/read')
+            .then(response => response.json())
+            .then(data => {
+                const $modal = $(`#${modalId} .modal-body`);
+                const $select = $modal.find('#selectAccount');
+                $select.empty();
 
-            const defaultOption = new Option('Select Account', '', true, true);
-            defaultOption.disabled = true;
-            $select.append(defaultOption);
+                const defaultOption = new Option('Select Account', '', true, true);
+                defaultOption.disabled = true;
+                $select.append(defaultOption);
 
-            data.forEach(account => {
-                const option = new Option(account.username, account.id);
-                $select.append(option);
+                data.forEach(account => {
+                    const option = new Option(account.username, account.id);
+                    $select.append(option);
+                });
+
+                $select.select2({
+                    dropdownParent: $modal,
+                }).trigger('change');
+
+                resolve(); // Resolve the promise when the accounts are successfully loaded
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                reject(error); // Reject the promise if there's an error
             });
-            $select.select2({
-                dropdownParent: $modal,
-            }).trigger('change');
-        })
-        .catch(error => console.error('Error:', error));
-}
+    });
+};
