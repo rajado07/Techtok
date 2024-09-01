@@ -66,7 +66,12 @@ export default defineConfig({
 
                 // Dashboard js
                 'resources/js/pages/demo.dashboard.js',
+                'resources/js/pages/demo.dashboard-backup.js',
                 'resources/js/pages/demo.dashboard-analytics.js',
+
+                'resources/js/pages/dashboard/index.js',
+
+
 
                 // Apps js
                 'resources/js/pages/demo.calendar.js',

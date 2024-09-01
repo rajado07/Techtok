@@ -159,6 +159,9 @@ Route::post('/uploads/exception/runall', [UploadController::class, 'runAll'])
 Route::post('/upload/exception-details', [UploadController::class, 'getExceptionDetails'])
     ->middleware('auth');
 
+Route::get('/upload/success-history', [UploadController::class, 'getUploadSuccessHistory'])
+    ->middleware('auth');
+
 // Accounts
 Route::get('/accounts/list/read', [AccountController::class, 'getAccounts'])
     ->middleware('auth');

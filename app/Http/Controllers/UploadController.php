@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use App\Models\Upload;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class UploadController extends Controller
@@ -302,5 +303,38 @@ class UploadController extends Controller
         } catch (\Exception $e) {
             return response()->json(['error' => 'Exception occurred while fetching data from FastAPI', 'message' => $e->getMessage()], 500);
         }
+    }
+
+
+    public function getUploadSuccessHistory()
+    {
+        // Get the last 14 days
+        $dates = collect();
+        for ($i = 13; $i >= 0; $i--) {
+            $date = Carbon::now()->subDays($i)->format('Y/m/d');
+            $dates->put($date, 0); // Initialize with 0 counts
+        }
+
+        // Fetch and group data using Eloquent ORM
+        $uploads = Upload::where('status', 5)
+            ->where('updated_at', '>=', Carbon::now()->subDays(14)->startOfDay())
+            ->get()
+            ->groupBy(function ($date) {
+                return Carbon::parse($date->updated_at)->format('Y/m/d'); // Group by date
+            });
+
+        // Fill the dates with the actual data from the ORM
+        foreach ($uploads as $date => $uploadGroup) {
+            $dates->put($date, $uploadGroup->count());
+        }
+
+        // Prepare the data for the chart
+        $historicalData['categories'] = $dates->keys()->toArray();
+        $historicalData['series'] = [
+            'name' => 'Upload Success',
+            'data' => $dates->values()->toArray()
+        ];
+
+        return response()->json($historicalData);
     }
 }
