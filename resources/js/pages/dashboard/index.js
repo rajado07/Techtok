@@ -29,43 +29,35 @@ $(document).ready(() => {
     }
 
     function createUploadHistoryChart(elementId, categories, seriesData) {
-        var colors = ["#3e60d5"];
+        var colors = ["#3b7ddd"];
         var dataColors = $(`#${elementId}`).data('colors');
         if (dataColors) {
             colors = dataColors.split(",");
         }
-
+    
         var options = {
             chart: {
                 height: 380,
-                type: 'line', // Line chart
+                type: 'area',
                 toolbar: {
                     show: false
                 }
             },
             stroke: {
                 curve: 'smooth',
-                width: 3, // Increased line width for better visibility
-                colors: colors // Line color
-            },
-            markers: {
-                size: 5, // Size of the points on the line
-                colors: colors, // Color of the points
-                strokeWidth: 2,
-                hover: {
-                    size: 7 // Increase size when hovering over points
-                }
+                width: 3,
+                colors: colors
             },
             dataLabels: {
-                enabled: true, // Enable data labels on the line
+                enabled: false,
                 formatter: function(val) {
-                    return val; // Display the integer values directly
+                    return val;
                 },
                 style: {
                     fontSize: '12px',
-                    colors: colors // Set the label color to match the line color
+                    colors: colors
                 },
-                offsetY: -10 // Adjust label position slightly above the points
+                offsetY: -10
             },
             legend: {
                 show: true,
@@ -80,7 +72,7 @@ $(document).ready(() => {
             xaxis: {
                 categories: categories,
                 labels: {
-                    show: false // Hide x-axis labels
+                    show: false
                 },
                 axisBorder: {
                     show: false
@@ -89,7 +81,7 @@ $(document).ready(() => {
                     show: false
                 },
                 tooltip: {
-                    enabled: false // Disable default x-axis tooltip
+                    enabled: false
                 }
             },
             tooltip: {
@@ -97,12 +89,18 @@ $(document).ready(() => {
                 x: {
                     show: true,
                     formatter: function(value, { series, seriesIndex, dataPointIndex, w }) {
-                        return categories[dataPointIndex]; // Show date on hover
+                        return categories[dataPointIndex];
                     }
                 }
             },
             fill: {
-                opacity: 0.9, // Slightly transparent fill for a softer look
+                type: 'gradient',
+                gradient: {
+                    shadeIntensity: 1,
+                    opacityFrom: 0.1,
+                    opacityTo: 0.7,
+                    stops: [0, 90, 100]
+                },
             },
             yaxis: {
                 axisBorder: {
@@ -112,23 +110,23 @@ $(document).ready(() => {
                     show: false,
                 },
                 labels: {
-                    show: false // Hide y-axis labels
+                    show: false
                 }
             },
             grid: {
                 row: {
-                    colors: ['transparent', 'transparent'], // Keep background transparent
+                    colors: ['transparent', 'transparent'],
                     opacity: 0.2
                 },
                 borderColor: '#f1f3fa'
             }
         };
-
+    
         var chart = new ApexCharts(
             document.querySelector(`#${elementId}`),
             options
         );
-
+    
         chart.render();
     }
 

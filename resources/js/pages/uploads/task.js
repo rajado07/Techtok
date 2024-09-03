@@ -2,6 +2,8 @@ import "datatables.net-bs5";
 import DataTable from "datatables.net";
 import initialize from "../helper/initialize";
 import dataTableHelper from "../helper/dataTableHelper";
+import * as XLSX from 'xlsx';
+
 
 $.fn.dataTable = DataTable;
 
@@ -444,6 +446,81 @@ $(document).ready(() => {
       });
   };
 
+  window.analyzeFile = function (input) {
+    const file = input.files[0];
+    const alertPlaceholder = document.getElementById('allert-placeholder');
+    const importButton = document.getElementById('importFormSubmit');
+    alertPlaceholder.innerHTML = ''; // Clear any existing errors or success messages
+    importButton.disabled = true; // Ensure the import button is disabled initially
+
+    if (file) {
+      const reader = new FileReader();
+
+      reader.onload = function (e) {
+        const data = new Uint8Array(e.target.result);
+        const workbook = XLSX.read(data, { type: 'array' });
+
+        // Count the total number of worksheets
+        const totalWorksheets = workbook.SheetNames.length;
+        document.getElementById('total-worksheets').innerText = totalWorksheets;
+
+        // Count the total number of rows across all worksheets
+        let totalRows = 0;
+        let warnings = [];
+
+        workbook.SheetNames.forEach(function (sheetName) {
+          const worksheet = workbook.Sheets[sheetName];
+          const range = XLSX.utils.decode_range(worksheet['!ref']);
+          totalRows += range.e.r - range.s.r + 1;
+
+          for (let rowNum = range.s.r + 1; rowNum <= range.e.r; rowNum++) {
+            const col1 = worksheet[XLSX.utils.encode_cell({ r: rowNum, c: 0 })]; // Column 1
+            const col2 = worksheet[XLSX.utils.encode_cell({ r: rowNum, c: 1 })]; // Column 2
+
+            // Check if Column 1 is a link (starts with http or https)
+            if (col1 && col1.v && !/^https?:\/\//i.test(col1.v)) {
+              warnings.push(`Worksheet: ${sheetName}, Row: ${rowNum + 1}, Column 1 (Link Video) must be a valid link.`);
+            }
+
+            // Check if Column 2 is empty
+            if (!col2 || !col2.v) {
+              warnings.push(`Worksheet: ${sheetName}, Row: ${rowNum + 1}, Column 2 (Account) must not be empty.`);
+            }
+          }
+        });
+
+        document.getElementById('total-rows').innerText = totalRows;
+
+        if (warnings.length > 0) {
+          const errorHtml = `
+                    <div class="alert alert-danger d-flex align-items-center" role="alert">
+                        <i class="ri-error-warning-line ri-lg me-2"></i>
+                        <div>
+                            <strong>Errors found:</strong><br>
+                            ${warnings.join('<br>')}
+                        </div>
+                    </div>`;
+          alertPlaceholder.innerHTML = errorHtml;
+          importButton.disabled = true; // Keep the import button disabled if there are errors
+        } else {
+          const successHtml = `
+                    <div class="alert alert-success d-flex align-items-center" role="alert">
+                        <i class="ri-check-line ri-lg me-2"></i>
+                        <div>
+                            <strong>Success!</strong> A total of ${totalRows} Task are ready to be imported.
+                        </div>
+                    </div>`;
+          alertPlaceholder.innerHTML = successHtml;
+          importButton.disabled = false; // Enable the import button if there are no errors
+        }
+      };
+
+      reader.readAsArrayBuffer(file);
+    } else {
+      importButton.disabled = true; // Disable the import button if no file is selected
+    }
+  }
+
   function init() {
     // Initialise External Helper
     initialize.dateTimePicker();
@@ -455,9 +532,9 @@ $(document).ready(() => {
     // Data Table
     initializeOrUpdateDataTable();
     periodicallyUpdateAllDataTable();
+    periodicallyUpdateStatusCount();
     getSelectedData();
 
-    periodicallyUpdateStatusCount();
 
     // Action
     deleteAction();

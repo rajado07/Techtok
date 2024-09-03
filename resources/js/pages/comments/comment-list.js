@@ -59,7 +59,7 @@ $(document).ready(() => {
                             <i class="ri-settings-4-line"></i>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-animated">
-                            <li><a class="dropdown-item action-edit" data-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editModal" href="#" onclick="getCategories('editModal')"><i class="ri-settings-3-line"></i> Edit</a></li>
+                            <li><a class="dropdown-item action-edit" data-id="${row.id}"><i class="ri-settings-3-line"></i> Edit</a></li>
                             <li><a class="dropdown-item action-delete" data-id="${row.id}" href="#"><i class="ri-delete-bin-2-line"></i> Delete</a></li>
                         </ul>
                     </div>
@@ -170,7 +170,18 @@ $(document).ready(() => {
       const rowId = $(this).data('id');
       // Store the row ID in the hidden input field
       $('#editRowId').val(rowId);
-      editRow(rowId);
+      // Call all necessary functions and wait for them to complete
+      Promise.all([
+        window.getCommentCategories('editModal'),
+      ]).then(() => {
+        // console.log('All data loaded, now calling editRow');
+        editRow(rowId);
+        // After all data is loaded and editRow is done, show the modal
+        $('#editModal').modal('show');
+      }).catch((error) => {
+        console.error('Failed to load data:', error);
+        // Optionally handle the error (e.g., show a notification)
+      });
     });
   }
 
@@ -263,28 +274,6 @@ $(document).ready(() => {
         initialize.toast(data);
       });
   }
-
-  window.getCategories = function (modalId) {
-    fetch('/comments/comment-categories/read')
-      .then(response => response.json())
-      .then(data => {
-        const modal = document.querySelector(`#${modalId} .modal-body`);
-        const select = modal.querySelector('#selectCategories');
-        select.innerHTML = `<option disabled selected>Select Category</option>`;
-        data.forEach(category => {
-          const option = document.createElement('option');
-          option.value = category.id;
-          option.textContent = category.name;
-          select.appendChild(option);
-        });
-        $(select).select2({
-          dropdownParent: $(modal),
-          closeOnSelect: true,
-        });
-      })
-      .catch(error => console.error('Error:', error));
-  }
-
 
   function initializeDropzone() {
     const previewTemplate = `

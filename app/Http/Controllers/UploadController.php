@@ -308,16 +308,16 @@ class UploadController extends Controller
 
     public function getUploadSuccessHistory()
     {
-        // Get the last 14 days
+        // Get the last 30 days
         $dates = collect();
-        for ($i = 13; $i >= 0; $i--) {
+        for ($i = 29; $i >= 0; $i--) {
             $date = Carbon::now()->subDays($i)->format('Y/m/d');
             $dates->put($date, 0); // Initialize with 0 counts
         }
 
         // Fetch and group data using Eloquent ORM
         $uploads = Upload::where('status', 5)
-            ->where('updated_at', '>=', Carbon::now()->subDays(14)->startOfDay())
+            ->where('updated_at', '>=', Carbon::now()->subDays(30)->startOfDay())
             ->get()
             ->groupBy(function ($date) {
                 return Carbon::parse($date->updated_at)->format('Y/m/d'); // Group by date
@@ -328,8 +328,11 @@ class UploadController extends Controller
             $dates->put($date, $uploadGroup->count());
         }
 
+        // Sort the dates by the key (date) in ascending order
+        $dates = $dates->sortKeys();
+
         // Prepare the data for the chart
-        $historicalData['categories'] = $dates->keys()->toArray();
+        $historicalData['categories'] = $dates->keys()->values()->toArray(); // Sorted categories
         $historicalData['series'] = [
             'name' => 'Upload Success',
             'data' => $dates->values()->toArray()
