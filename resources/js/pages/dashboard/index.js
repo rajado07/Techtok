@@ -6,10 +6,10 @@ $(document).ready(() => {
         $.ajax({
             url: '/upload/success-history',
             method: 'GET',
-            success: function(response) {
+            success: function (response) {
                 createUploadHistoryChart('upload', response.categories, response.series);
             },
-            error: function(error) {
+            error: function (error) {
                 console.error('Error fetching upload success history:', error);
             }
         });
@@ -19,46 +19,66 @@ $(document).ready(() => {
         $.ajax({
             url: '/devices/group/read',
             method: 'GET',
-            success: function(response) {
+            success: function (response) {
                 createDeviceAllocationChart('device-allocation', response);
             },
-            error: function(error) {
+            error: function (error) {
                 console.error('Error fetching device allocation data:', error);
             }
         });
     }
 
     function createUploadHistoryChart(elementId, categories, seriesData) {
-        var colors = ["#3b7ddd"];
+        var colors = ["#3e60d5"];
         var dataColors = $(`#${elementId}`).data('colors');
         if (dataColors) {
             colors = dataColors.split(",");
         }
-    
+
         var options = {
             chart: {
                 height: 380,
-                type: 'area',
+                type: 'bar',
                 toolbar: {
-                    show: false
+                    show: true, // Enable toolbar
+                    tools: {
+                        download: true, // Enable download button
+                        selection: false,
+                        zoom: false,
+                        zoomin: false,
+                        zoomout: false,
+                        pan: false,
+                        reset: false,
+                        customIcons: []
+                    },
+                    export: {
+                        csv: {
+                            filename: 'upload_success_data',
+                            columnDelimiter: ',',
+                            headerCategory: 'Date',
+                            headerValue: 'Success Count'
+                        },
+                        svg: {
+                            filename: 'upload_success_chart'
+                        },
+                        png: {
+                            filename: 'upload_success_chart'
+                        }
+                    }
                 }
             },
-            stroke: {
-                curve: 'smooth',
-                width: 3,
-                colors: colors
+            plotOptions: {
+                bar: {
+                    borderRadius: 10,
+                    dataLabels: {
+                        position: 'top', // top, center, bottom
+                    },
+                }
             },
             dataLabels: {
-                enabled: false,
-                formatter: function(val) {
-                    return val;
-                },
-                style: {
-                    fontSize: '12px',
-                    colors: colors
-                },
-                offsetY: -10
+                enabled: false // Disable data labels on top of the bars
             },
+            colors: colors,
             legend: {
                 show: true,
                 horizontalAlign: "center",
@@ -72,7 +92,7 @@ $(document).ready(() => {
             xaxis: {
                 categories: categories,
                 labels: {
-                    show: false
+                    show: false, // Hide x-axis labels (dates)
                 },
                 axisBorder: {
                     show: false
@@ -80,26 +100,35 @@ $(document).ready(() => {
                 axisTicks: {
                     show: false
                 },
-                tooltip: {
-                    enabled: false
-                }
             },
             tooltip: {
                 enabled: true,
                 x: {
                     show: true,
-                    formatter: function(value, { series, seriesIndex, dataPointIndex, w }) {
-                        return categories[dataPointIndex];
+                    formatter: function (val) {
+                        return val; // Show the date (category) in the tooltip
                     }
+                },
+                y: {
+                    formatter: function (val) {
+                        return val; // Show only the value in the tooltip
+                    }
+                },
+                marker: {
+                    show: false // Hide the series marker since we're not showing the series name again
                 }
             },
             fill: {
-                type: 'gradient',
                 gradient: {
-                    shadeIntensity: 1,
-                    opacityFrom: 0.1,
-                    opacityTo: 0.7,
-                    stops: [0, 90, 100]
+                    enabled: false,
+                    shade: 'light',
+                    type: "horizontal",
+                    shadeIntensity: 0.25,
+                    gradientToColors: undefined,
+                    inverseColors: true,
+                    opacityFrom: 1,
+                    opacityTo: 1,
+                    stops: [50, 0, 100, 100]
                 },
             },
             yaxis: {
@@ -110,7 +139,14 @@ $(document).ready(() => {
                     show: false,
                 },
                 labels: {
-                    show: false
+                    show: true,
+                    formatter: function (val) {
+                        return Math.round(val);
+                    },
+                    style: {
+                        fontSize: '12px',
+                        colors: ["#304758"]
+                    }
                 }
             },
             grid: {
@@ -120,16 +156,15 @@ $(document).ready(() => {
                 },
                 borderColor: '#f1f3fa'
             }
-        };
-    
+        }
+
         var chart = new ApexCharts(
             document.querySelector(`#${elementId}`),
             options
         );
-    
+
         chart.render();
     }
-
     function createDeviceAllocationChart(elementId, data) {
         // Group data by type and then by brand, summing the total devices for each brand within each type
         const typeGroupedData = data.reduce((acc, item) => {
@@ -142,11 +177,11 @@ $(document).ready(() => {
             acc[item.type][item.brand] += item.total_devices;
             return acc;
         }, {});
-    
+
         // Prepare data for the radar chart
         const types = Object.keys(typeGroupedData);
         const brands = [...new Set(data.map(item => item.brand))]; // Get unique brands across all types
-    
+
         const seriesData = types.map(type => {
             const seriesValues = brands.map(brand => typeGroupedData[type][brand] || 0);
             return {
@@ -154,13 +189,13 @@ $(document).ready(() => {
                 data: seriesValues
             };
         });
-    
+
         var colors = ['#47ad77', '#3e60d5', '#FF4560', '#00E396']; // Adjust colors as needed
         var dataColors = $(`#${elementId}`).data('colors');
         if (dataColors) {
             colors = dataColors.split(",");
         }
-    
+
         var options = {
             chart: {
                 height: 380,
@@ -189,7 +224,7 @@ $(document).ready(() => {
             },
             dataLabels: {
                 enabled: true, // Enable data labels
-                formatter: function(val) {
+                formatter: function (val) {
                     return val; // Display the values directly
                 },
                 style: {
@@ -206,7 +241,7 @@ $(document).ready(() => {
             yaxis: {
                 show: true, // Show y-axis
                 labels: {
-                    formatter: function(val) {
+                    formatter: function (val) {
                         return Math.round(val); // Round the values for display
                     }
                 }
@@ -229,12 +264,12 @@ $(document).ready(() => {
                 }
             }
         };
-    
+
         var chart = new ApexCharts(
             document.querySelector(`#${elementId}`),
             options
         );
-    
+
         chart.render();
     }
 
