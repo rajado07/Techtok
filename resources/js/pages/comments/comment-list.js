@@ -276,8 +276,8 @@ $(document).ready(() => {
   }
 
   function initializeDropzone() {
-    const previewTemplate = `
-        <div class="dz-preview dz-file-preview">
+    const previewTemplate =
+      `<div class="dz-preview dz-file-preview">
             <div class="dz-image">
                 <i class="ri-file-excel-line" style="font-size: 48px; color: #28a745;"></i>
             </div>
@@ -301,11 +301,16 @@ $(document).ready(() => {
       autoProcessQueue: false, // Nonaktifkan unggahan otomatis
       init: function () {
         this.on("sending", function (file, xhr, formData) {
+          // Disable tombol submit dan tampilkan animasi loading
+          const submitButton = $('#submit-button');
+          submitButton.prop('disabled', true);
+          submitButton.html('<i class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></i> Importing...');
+
           // Ambil nilai dari selectCategories yang berada dalam modal importModal
-          const importModal = $('#importModal'); // Seleksi modal importModal
-          const commentCategoryId = importModal.find('#selectCategories').val(); // Cari selectCategories di dalam modal importModal
-          formData.append("comment_category_id", commentCategoryId); // Menambahkan parameter 'comment_category_id'
-          formData.append("type", "comment"); // Menambahkan parameter 'type' dengan nilai 'comment'
+          const importModal = $('#importModal');
+          const commentCategoryId = importModal.find('#selectCategories').val();
+          formData.append("comment_category_id", commentCategoryId);
+          formData.append("type", "comment");
         });
         this.on("success", function (file, response) {
           // Tampilkan pesan sukses menggunakan toaster
@@ -313,16 +318,26 @@ $(document).ready(() => {
 
           // Tutup modal setelah file berhasil diunggah
           const importModal = $('#importModal');
-          const modalInstance = bootstrap.Modal.getInstance(importModal[0]); // Menggunakan Bootstrap 5 modal instance
-          modalInstance.hide(); // Menutup modal
+          const modalInstance = bootstrap.Modal.getInstance(importModal[0]);
+          modalInstance.hide();
 
           // Reset form dan Dropzone setelah modal ditutup
-          this.removeAllFiles(true); // Hapus semua file dari Dropzone
-          importModal.find('form')[0].reset(); // Reset form
+          this.removeAllFiles(true);
+          importModal.find('form')[0].reset();
+
+          // Enable tombol submit dan reset teks
+          const submitButton = $('#submit-button');
+          submitButton.prop('disabled', false);
+          submitButton.html('Import');
         });
         this.on("error", function (file, errorMessage) {
           console.error("Error uploading file: ", errorMessage);
           initialize.toast(errorMessage);
+
+          // Enable tombol submit dan reset teks setelah error
+          const submitButton = $('#submit-button');
+          submitButton.prop('disabled', false);
+          submitButton.html('Import');
         });
       }
     });

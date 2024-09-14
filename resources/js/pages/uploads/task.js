@@ -471,15 +471,18 @@ $(document).ready(() => {
         workbook.SheetNames.forEach(function (sheetName) {
           const worksheet = workbook.Sheets[sheetName];
           const range = XLSX.utils.decode_range(worksheet['!ref']);
-          totalRows += range.e.r - range.s.r + 1;
 
-          for (let rowNum = range.s.r + 1; rowNum <= range.e.r; rowNum++) {
+          // Calculate total rows, excluding the header (assumed to be the first row)
+          const rowCount = range.e.r - range.s.r; // exclude header row by subtracting 1
+          totalRows += rowCount; // add rows from this sheet to total
+
+          for (let rowNum = range.s.r + 1; rowNum <= range.e.r; rowNum++) { // Start from row 1, skipping header row (rowNum = 1)
             const col1 = worksheet[XLSX.utils.encode_cell({ r: rowNum, c: 0 })]; // Column 1
             const col2 = worksheet[XLSX.utils.encode_cell({ r: rowNum, c: 1 })]; // Column 2
 
-            // Check if Column 1 is a link (starts with http or https)
-            if (col1 && col1.v && !/^https?:\/\//i.test(col1.v)) {
-              warnings.push(`Worksheet: ${sheetName}, Row: ${rowNum + 1}, Column 1 (Link Video) must be a valid link.`);
+            // Check if Column 1 is a valid link (starts with https and contains drive.com, dropbox.com, or sharepoint.com)
+            if (col1 && col1.v && !/^https:\/\/.*(drive\.com|dropbox\.com|sharepoint\.com)/i.test(col1.v)) {
+              warnings.push(`Worksheet: ${sheetName}, Row: ${rowNum + 1}, Column 1 (Link Video) must be a valid link containing drive.com, dropbox.com, or sharepoint.com.`);
             }
 
             // Check if Column 2 is empty
