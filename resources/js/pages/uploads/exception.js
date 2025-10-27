@@ -48,7 +48,7 @@ $(document).ready(() => {
             }
           },
           {
-            targets: [4, 5, 6],
+            targets: [4, 5, 6, 7],
             render: function (data, type, row) {
               return type === 'display' ? dataTableHelper.shortenText(data) : data;
             }
@@ -83,8 +83,7 @@ $(document).ready(() => {
                       <i class="ri-settings-4-line"></i>
                     </a>
                     <ul class="dropdown-menu dropdown-menu-animated">
-                      <li><a class="dropdown-item action-edit" data-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editModal" href="#" onclick="getAccounts('editModal');"><i class="ri-settings-3-line"></i> Edit</a></li>
-                      <li><a class="dropdown-item action-delete" data-id="${row.id}" href="#"><i class="ri-delete-bin-2-line"></i> Delete</a></li>
+                      <li><a class="dropdown-item action-edit" data-id="${row.id}"><i class="ri-settings-3-line"></i> Edit</a></li>
                     </ul>
                 </div>
               `;
@@ -182,19 +181,23 @@ $(document).ready(() => {
   }
 
   // Click Action
-  function deleteAction() {
-    $(document).on('click', '.action-delete', function () {
-      const id = $(this).data('id');
-      deleteRow(id);
-    });
-  }
-
   function editAction() {
     $(document).on('click', '.action-edit', function () {
       const rowId = $(this).data('id');
+
       // Store the row ID in the hidden input field
       $('#editRowId').val(rowId);
-      editRow(rowId);
+
+      // Call getAccounts and then editRow after accounts are loaded
+      window.getAccounts('editModal').then(() => {
+        editRow(rowId);
+
+        // After getAccounts and editRow are done, show the modal
+        $('#editModal').modal('show');
+      }).catch((error) => {
+        console.error('Failed to get accounts:', error);
+        // Optionally handle the error (e.g., show a notification)
+      });
     });
   }
 
@@ -249,48 +252,6 @@ $(document).ready(() => {
   }
 
   // Action
-  async function deleteRow(id) {
-    try {
-      const response = await fetch(`task/destroy/${id}`, {
-        method: "DELETE",
-        headers: {
-          'Content-Type': 'application/json',
-          'X-CSRF-Token': csrfToken,
-        },
-      });
-
-      const data = await response.json();
-      if (response.ok) {
-        dataTableInstance.ajax.reload(() => {
-          initialize.toast(data);
-        });
-
-      } else {
-        initialize.toast(data);
-      }
-    } catch (error) {
-      initialize.toast(error);
-    }
-  }
-
-  window.getAccounts = function (modalId) {
-    fetch('/accounts/read')
-      .then(response => response.json())
-      .then(data => {
-        const $modal = $(`#${modalId} .modal-body`);
-        const $select = $modal.find('#selectAccount');
-        $select.empty();
-
-        data.forEach(account => {
-          const option = new Option(account.username, account.id);
-          $select.append(option);
-        });
-        $select.select2({
-          dropdownParent: $modal,
-        }).trigger('change');
-      })
-      .catch(error => console.error('Error:', error));
-  }
 
   window.submitEditForm = function () {
     const form = document.getElementById('edit');
@@ -346,6 +307,11 @@ $(document).ready(() => {
     const formData = new FormData();
     formData.append('id', rowId);
 
+    // Show loading spinner and hide content sections
+    document.getElementById('loadingSpinner').style.display = 'block';
+    document.getElementById('imageSection').style.display = 'none';
+    document.getElementById('messageSection').style.display = 'none';
+
     // Fetch the data from the backend using POST method
     fetch(url, {
       method: 'POST',
@@ -369,6 +335,11 @@ $(document).ready(() => {
           exceptionImage.alt = 'Image not found';
         };
 
+        // Hide loading spinner and show content sections
+        document.getElementById('loadingSpinner').style.display = 'none';
+        document.getElementById('imageSection').style.display = 'block';
+        document.getElementById('messageSection').style.display = 'block';
+
         // Show the modal
         var exceptionModal = new bootstrap.Modal(document.getElementById('exceptionModal'));
         exceptionModal.show();
@@ -377,6 +348,9 @@ $(document).ready(() => {
         console.error('Error fetching exception details:', error);
         // Optionally, display an error message in the modal or a toast notification
         document.getElementById('exceptionDetails').textContent = 'Failed to load exception details. Please try again.';
+        // Hide the spinner and display the error message
+        document.getElementById('loadingSpinner').style.display = 'none';
+        document.getElementById('messageSection').style.display = 'block';
       });
   };
 
@@ -388,10 +362,8 @@ $(document).ready(() => {
 
     initializeOrUpdateDataTable();
     periodicallyUpdateAllDataTable()
-    // periodicallyUpdateStatus();
     getSelectedData();
 
-    deleteAction();
     editAction();
     runSelected();
     archivedSelected();

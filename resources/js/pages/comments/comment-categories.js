@@ -63,7 +63,7 @@ $(document).ready(() => {
                             <i class="ri-settings-4-line"></i>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-animated">
-                            <li><a class="dropdown-item action-edit" data-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editModal" href="#" onclick="getBrands('editModal');getChannels('editModal')"><i class="ri-settings-3-line"></i> Edit</a></li>
+                            <li><a class="dropdown-item action-edit" data-id="${row.id}"><i class="ri-settings-3-line"></i> Edit</a></li>
                             <li><a class="dropdown-item action-delete" data-id="${row.id}" href="#"><i class="ri-delete-bin-2-line"></i> Delete</a></li>
                         </ul>
                     </div>
@@ -172,12 +172,26 @@ $(document).ready(() => {
   function editAction() {
     $(document).on('click', '.action-edit', function () {
       const rowId = $(this).data('id');
+
       // Store the row ID in the hidden input field
       $('#editRowId').val(rowId);
-      editRow(rowId);
+
+      // Call all necessary functions and wait for them to complete
+      Promise.all([
+        window.getBrands('editModal'),
+        window.getChannels('editModal'),
+      ]).then(() => {
+        // console.log('All data loaded, now calling editRow');
+        editRow(rowId);
+
+        // After all data is loaded and editRow is done, show the modal
+        $('#editModal').modal('show');
+      }).catch((error) => {
+        console.error('Failed to load data:', error);
+        // Optionally handle the error (e.g., show a notification)
+      });
     });
   }
-
   // Action
   async function deleteRow(id) {
     try {
@@ -271,79 +285,9 @@ $(document).ready(() => {
       });
   }
 
-  window.getBrands = function (modalId) {
-    fetch('/brands/brand/read')
-      .then(response => response.json())
-      .then(data => {
-        const modal = document.querySelector(`#${modalId} .modal-body`);
-        const select = modal.querySelector('#selectBrand');
-        select.innerHTML = `<option disabled selected>Select Brand</option>`;
-        data.forEach(brand => {
-          const option = document.createElement('option');
-          option.value = brand.id;
-          option.textContent = brand.name;
-          select.appendChild(option);
-        });
-        $(select).select2({
-          dropdownParent: $(modal),
-          closeOnSelect: true,
-        });
-      })
-      .catch(error => console.error('Error:', error));
-  }
-
-  window.getChannels = function (modalId) {
-    const url = `/channels/channel/read`;
-    fetch(url)
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-        return response.json();
-      })
-      .then(data => {
-        const modal = document.querySelector(`#${modalId} .modal-body`);
-        const select = modal.querySelector('#selectChannel');
-        select.innerHTML = `<option disabled selected>Select Channel</option>`;
-
-        data.forEach(channel => {
-          const option = document.createElement('option');
-          option.value = channel.id;
-          option.textContent = channel.name;
-          select.appendChild(option);
-        });
-        $(select).select2({
-          dropdownParent: $(modal),
-          closeOnSelect: true
-        });
-      })
-      .catch(error => console.error('Error:', error));
-  }
-
-  window.getCategories = function (modalId) {
-    fetch('/comments/comment-categories/read')
-      .then(response => response.json())
-      .then(data => {
-        const modal = document.querySelector(`#${modalId} .modal-body`);
-        const select = modal.querySelector('#selectCategories');
-        select.innerHTML = `<option disabled selected>Select Category</option>`;
-        data.forEach(category => {
-          const option = document.createElement('option');
-          option.value = category.id;
-          option.textContent = category.name;
-          select.appendChild(option);
-        });
-        $(select).select2({
-          dropdownParent: $(modal),
-          closeOnSelect: true,
-        });
-      })
-      .catch(error => console.error('Error:', error));
-  }
-
   function initializeDropzone() {
-    const previewTemplate = `
-        <div class="dz-preview dz-file-preview">
+    const previewTemplate =
+      `<div class="dz-preview dz-file-preview">
             <div class="dz-image">
                 <i class="ri-file-excel-line" style="font-size: 48px; color: #28a745;"></i>
             </div>
@@ -367,11 +311,16 @@ $(document).ready(() => {
       autoProcessQueue: false, // Nonaktifkan unggahan otomatis
       init: function () {
         this.on("sending", function (file, xhr, formData) {
+          // Disable tombol submit dan tampilkan animasi loading
+          const submitButton = $('#submit-button');
+          submitButton.prop('disabled', true);
+          submitButton.html('<i class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></i> Importing...');
+
           // Ambil nilai dari selectCategories yang berada dalam modal importModal
-          const importModal = $('#importModal'); // Seleksi modal importModal
-          const commentCategoryId = importModal.find('#selectCategories').val(); // Cari selectCategories di dalam modal importModal
-          formData.append("comment_category_id", commentCategoryId); // Menambahkan parameter 'comment_category_id'
-          formData.append("type", "comment"); // Menambahkan parameter 'type' dengan nilai 'comment'
+          const importModal = $('#importModal');
+          const commentCategoryId = importModal.find('#selectCategories').val();
+          formData.append("comment_category_id", commentCategoryId);
+          formData.append("type", "comment");
         });
         this.on("success", function (file, response) {
           // Tampilkan pesan sukses menggunakan toaster
@@ -379,16 +328,26 @@ $(document).ready(() => {
 
           // Tutup modal setelah file berhasil diunggah
           const importModal = $('#importModal');
-          const modalInstance = bootstrap.Modal.getInstance(importModal[0]); // Menggunakan Bootstrap 5 modal instance
-          modalInstance.hide(); // Menutup modal
+          const modalInstance = bootstrap.Modal.getInstance(importModal[0]);
+          modalInstance.hide();
 
           // Reset form dan Dropzone setelah modal ditutup
-          this.removeAllFiles(true); // Hapus semua file dari Dropzone
-          importModal.find('form')[0].reset(); // Reset form
+          this.removeAllFiles(true);
+          importModal.find('form')[0].reset();
+
+          // Enable tombol submit dan reset teks
+          const submitButton = $('#submit-button');
+          submitButton.prop('disabled', false);
+          submitButton.html('Import');
         });
         this.on("error", function (file, errorMessage) {
           console.error("Error uploading file: ", errorMessage);
           initialize.toast(errorMessage);
+
+          // Enable tombol submit dan reset teks setelah error
+          const submitButton = $('#submit-button');
+          submitButton.prop('disabled', false);
+          submitButton.html('Import');
         });
       }
     });

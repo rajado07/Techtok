@@ -79,7 +79,7 @@ $(document).ready(() => {
                         <ul class="dropdown-menu dropdown-menu-animated">
                             <li><a class="dropdown-item action-start" data-id="${row.id}" href="#"><i class="ri-play-circle-line"></i> Start</a></li>
                             <li><a class="dropdown-item action-stop" data-id="${row.id}" href="#"><i class="ri-stop-circle-line"></i> Stop</a></li>
-                            <li><a class="dropdown-item action-edit" data-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editModal" href="#" onclick="getBrands('editModal'), getChannels('editModal'),getCommentCategories('editModal'),getGroups('editModal')"><i class="ri-settings-3-line"></i> Edit</a></li>
+                            <li><a class="dropdown-item action-edit" data-id="${row.id}"><i class="ri-settings-3-line"></i> Edit</a></li>
                             <li><a class="dropdown-item action-delete" data-id="${row.id}" href="#"><i class="ri-delete-bin-2-line"></i> Delete</a></li>
                         </ul>
                     </div>
@@ -187,11 +187,29 @@ $(document).ready(() => {
 
     function editAction() {
         $(document).on('click', '.action-edit', function () {
-            const rowId = $(this).data('id');
-            $('#editRowId').val(rowId);
+          const rowId = $(this).data('id');
+          
+          // Store the row ID in the hidden input field
+          $('#editRowId').val(rowId);
+      
+          // Call all necessary functions and wait for them to complete
+          Promise.all([
+            window.getBrands('editModal'),
+            window.getChannels('editModal'),
+            window.getCommentCategories('editModal'),
+            window.getGroups('editModal')
+          ]).then(() => {
+            // console.log('All data loaded, now calling editRow');
             editRow(rowId);
+      
+            // After all data is loaded and editRow is done, show the modal
+            $('#editModal').modal('show');
+          }).catch((error) => {
+            console.error('Failed to load data:', error);
+            // Optionally handle the error (e.g., show a notification)
+          });
         });
-    }
+      }
 
     function startAction() {
         $(document).on('click', '.action-start', function () {

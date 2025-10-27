@@ -41,45 +41,40 @@
             </button>
 
             <!-- Topbar Search Form -->
+
             <div class="app-search dropdown d-none d-lg-block">
-                <form>
+                <!-- <form>
                     <div class="input-group">
                         <input type="search" class="form-control dropdown-toggle" placeholder="Search..." id="top-search">
                         <span class="ri-search-line search-icon"></span>
                     </div>
-                </form>
+                </form> -->
 
                 <div class="dropdown-menu dropdown-menu-animated dropdown-lg" id="search-dropdown">
-                    <!-- item-->
                     <div class="dropdown-header noti-title">
                         <h5 class="text-overflow mb-1">Found <b class="text-decoration-underline">08</b> results</h5>
                     </div>
 
-                    <!-- item-->
                     <a href="javascript:void(0);" class="dropdown-item notify-item">
                         <i class="ri-file-chart-line fs-16 me-1"></i>
                         <span>Analytics Report</span>
                     </a>
 
-                    <!-- item-->
                     <a href="javascript:void(0);" class="dropdown-item notify-item">
                         <i class="ri-lifebuoy-line fs-16 me-1"></i>
                         <span>How can I help you?</span>
                     </a>
 
-                    <!-- item-->
                     <a href="javascript:void(0);" class="dropdown-item notify-item">
                         <i class="ri-user-settings-line fs-16 me-1"></i>
                         <span>User profile settings</span>
                     </a>
 
-                    <!-- item-->
                     <div class="dropdown-header noti-title">
                         <h6 class="text-overflow mt-2 mb-1 text-uppercase">Users</h6>
                     </div>
 
                     <div class="notification-list">
-                        <!-- item-->
                         <a href="javascript:void(0);" class="dropdown-item notify-item">
                             <div class="d-flex">
                                 <img class="d-flex me-2 rounded-circle" src="/images/users/avatar-2.jpg" alt="Generic placeholder image" height="32">
@@ -90,7 +85,6 @@
                             </div>
                         </a>
 
-                        <!-- item-->
                         <a href="javascript:void(0);" class="dropdown-item notify-item">
                             <div class="d-flex">
                                 <img class="d-flex me-2 rounded-circle" src="/images/users/avatar-5.jpg" alt="Generic placeholder image" height="32">
@@ -118,10 +112,10 @@
             </li>
 
             <li class="dropdown">
-                <a class="nav-link dropdown-toggle arrow-none" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
+                <!-- <a class="nav-link dropdown-toggle arrow-none" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
                     <img src="/images/flags/us.jpg" alt="user-image" class="me-0 me-sm-1" height="12">
                     <span class="align-middle d-none d-lg-inline-block">English</span> <i class="ri-arrow-down-s-line d-none d-sm-inline-block align-middle"></i>
-                </a>
+                </a> -->
                 <div class="dropdown-menu dropdown-menu-end dropdown-menu-animated">
 
                     <!-- item-->
@@ -148,10 +142,10 @@
             </li>
 
             <li class="dropdown notification-list">
-                <a class="nav-link dropdown-toggle arrow-none" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
+                <!-- <a class="nav-link dropdown-toggle arrow-none" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
                     <i class="ri-notification-3-line fs-22"></i>
                     <span class="noti-icon-badge"></span>
-                </a>
+                </a> -->
                 <div class="dropdown-menu dropdown-menu-end dropdown-menu-animated dropdown-lg py-0">
                     <div class="p-2 border-top-0 border-start-0 border-end-0 border-dashed border">
                         <div class="row align-items-center">
@@ -269,9 +263,9 @@
             </li>
 
             <li class="dropdown d-none d-sm-inline-block">
-                <a class="nav-link dropdown-toggle arrow-none" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
+                <!-- <a class="nav-link dropdown-toggle arrow-none" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
                     <i class="ri-apps-2-line fs-22"></i>
-                </a>
+                </a> -->
                 <div class="dropdown-menu dropdown-menu-end dropdown-menu-animated dropdown-lg p-0">
 
                     <div class="p-2">
@@ -343,32 +337,32 @@
             <li class="dropdown">
                 <a class="nav-link dropdown-toggle arrow-none nav-user px-2" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
                     <span class="account-user-avatar">
-                        <img src="/images/users/avatar-1.jpg" alt="user-image" width="32" class="rounded-circle">
+                        <img src="/images/users/avatar-default.jpg" alt="user-image" width="32" class="rounded-circle">
                     </span>
                     <span class="d-lg-flex flex-column gap-1 d-none">
                         <h5 class="my-0">
                             {{ auth()->user()->name }}
                         </h5>
-                        <h6 class="my-0 fw-normal">Admin</h6>
+                        <h6 class="my-0 fw-normal">{{ auth()->user()->roles->pluck('name')->map(fn($role) => ucfirst($role))->implode(', ') }}</h6>
                     </span>
                 </a>
                 <div class="dropdown-menu dropdown-menu-end dropdown-menu-animated profile-dropdown">
                     <!-- item-->
-                    <div class=" dropdown-header noti-title">
+                    <!-- <div class=" dropdown-header noti-title">
                         <h6 class="text-overflow m-0">Welcome !</h6>
-                    </div>
+                    </div> -->
 
                     <!-- item-->
-                    <a href="{{ route('second', ['pages', 'profile']) }}" class="dropdown-item">
+                    <!-- <a href="{{ route('second', ['pages', 'profile']) }}" class="dropdown-item">
                         <i class="ri-account-circle-line fs-18 align-middle me-1"></i>
                         <span>My Account</span>
-                    </a>
+                    </a> -->
 
                     <!-- item-->
-                    <a href="{{ route('second', ['pages', 'profile']) }}" class="dropdown-item">
+                    <!-- <a href="{{ route('second', ['pages', 'profile']) }}" class="dropdown-item">
                         <i class="ri-settings-4-line fs-18 align-middle me-1"></i>
                         <span>Settings</span>
-                    </a>
+                    </a> -->
 
                     <!-- item-->
                     <a href="{{ route('second', ['pages', 'faq']) }}" class="dropdown-item">
@@ -377,10 +371,10 @@
                     </a>
 
                     <!-- item-->
-                    <a href="{{ route('second', ['auth', 'lock-screen']) }}" class="dropdown-item">
+                    <!-- <a href="{{ route('second', ['auth', 'lock-screen']) }}" class="dropdown-item">
                         <i class="ri-lock-password-line fs-18 align-middle me-1"></i>
                         <span>Lock Screen</span>
-                    </a>
+                    </a> -->
 
                     <!-- item-->
                     <form method="POST" action="{{ route('logout') }}">

@@ -131,8 +131,8 @@
 
     <!-- Start Form Modal Import -->
     <div id="importModal" class="modal fade">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content modal-lg">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="standard-modalLabel">Import</h4>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -141,13 +141,31 @@
                     <div class="modal-body">
                         <input type="hidden" id="type" name="type" value="upload">
                         <div class="mb-3">
-                            <input type="file" name="file" id="example-fileinput" class="form-control">
+                            <input type="file" name="file" id="example-fileinput" class="form-control"
+                                onchange="analyzeFile(this)">
+                        </div>
+                        <div id="allert-placeholder" class="mb-3"></div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="ri-file-list-3-line ri-xl text-secondary"></i>
+                                <div class="ms-2">
+                                    <span class="fw-bold">Total Rows:</span>
+                                    <span id="total-rows" class="badge bg-secondary rounded-pill ms-1">0</span>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <i class="ri-table-line ri-xl text-secondary"></i>
+                                <div class="ms-2">
+                                    <span class="fw-bold">Total Worksheets:</span>
+                                    <span id="total-worksheets" class="badge bg-secondary rounded-pill ms-1">0</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-primary" onclick="submitImportForm()"
-                            id="importFormSubmit">Import</button>
+                        <button type="button" class="btn btn-primary" onclick="submitImportForm()" id="importFormSubmit"
+                            disabled>Import</button>
                     </div>
                 </form>
             </div>
@@ -227,7 +245,7 @@
             </div>
         </div>
 
-        <div class="col-xxl-2 col-sm-6">
+        <div class="col-xxl-2 col-sm-6" style="cursor: pointer;" onclick="window.location.href='/uploads/complete'">
             <div class="card widget-flat">
                 <div class="card-body">
                     <div class="float-end mt-1">
@@ -239,13 +257,13 @@
             </div>
         </div>
 
-        <div class="col-xxl-2 col-sm-6">
+        <div class="col-xxl-2 col-sm-6" style="cursor: pointer;" onclick="window.location.href='/uploads/exception'">
             <div class="card widget-flat">
                 <div class="card-body">
                     <div class="float-end mt-1">
                         <i class="ri-close-line widget-icon text-bg-warning rounded-circle fs-24"></i>
                     </div>
-                    <h5 class="text-muted fw-normal mt-0" title="error">Exeption</h5>
+                    <h5 class="text-muted fw-normal mt-0" title="error">Exception</h5>
                     <h4 class="my-0 counter" id="exception">0</h4>
                 </div>
             </div>

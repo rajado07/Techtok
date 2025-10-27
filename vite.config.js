@@ -66,7 +66,12 @@ export default defineConfig({
 
                 // Dashboard js
                 'resources/js/pages/demo.dashboard.js',
+                'resources/js/pages/demo.dashboard-backup.js',
                 'resources/js/pages/demo.dashboard-analytics.js',
+
+                'resources/js/pages/dashboard/index.js',
+
+
 
                 // Apps js
                 'resources/js/pages/demo.calendar.js',
@@ -145,6 +150,7 @@ export default defineConfig({
                 // Upload
                 'resources/js/pages/uploads/task.js',
                 'resources/js/pages/uploads/exception.js',
+                'resources/js/pages/uploads/complete.js',
 
                 // Engagements
                 'resources/js/pages/engagements/dashboard.js',
@@ -159,6 +165,18 @@ export default defineConfig({
                 'resources/js/pages/devices/manage.js',
                 'resources/js/pages/devices/groups.js',
 
+                // Accounts
+                'resources/js/pages/accounts/list.js',
+
+                // Permission
+                'resources/js/pages/permissions/index.js',
+
+                // Roles
+                'resources/js/pages/roles/index.js',
+
+                // Users
+                'resources/js/pages/users/index.js',
+               
                 // Channels
                 'resources/js/pages/channels/channel.js',
 

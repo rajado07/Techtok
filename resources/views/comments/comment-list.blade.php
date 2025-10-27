@@ -22,11 +22,11 @@
             <div class="page-title-box">
                 <div class="page-title-right">
                     <ol class="breadcrumb m-0">
-                        <li class="breadcrumb-item"><a href="javascript: void(0);">Action</a></li>
-                        <li class="breadcrumb-item active">Cron</a></li>
+                        <li class="breadcrumb-item"><a href="javascript: void(0);">Comments</a></li>
+                        <li class="breadcrumb-item active">List Comments</a></li>
                     </ol>
                 </div>
-                <h4 class="page-title">Cron</h4>
+                <h4 class="page-title">List Comments</h4>
             </div>
         </div>
     </div>
@@ -156,9 +156,9 @@
                                 {{-- <a class="dropdown-item" id="deleteSelected" href="#">Delete Selected Task</a> --}}
                                 <a class="dropdown-item" id="forceStopSelected" href="#">Force Stop Selected Task</a>
                             </div>
-                            <button type="button" id="import"onclick="getCategories('importModal')" class="btn btn-outline-seconday" data-bs-toggle="modal"
+                            <button type="button" id="import"onclick="getCommentCategories('importModal')" class="btn btn-outline-seconday" data-bs-toggle="modal"
                                 data-bs-target="#importModal"><i class="bi bi-upload"></i> Import</button>
-                            <button type="button" id="addNew" onclick="getCategories('addModal')"
+                            <button type="button" id="addNew" onclick="getCommentCategories('addModal')"
                                 class="btn btn-outline-scondary" data-bs-toggle="modal" data-bs-target="#addModal"><i
                                     class="ri-play-list-add-line me-1"></i> Add New</button>
                         </div>

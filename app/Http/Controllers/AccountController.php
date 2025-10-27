@@ -7,65 +7,123 @@ use App\Models\Account;
 
 class AccountController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+
     public function index()
     {
         //
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+
     public function create()
     {
         //
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        try {
+            $validatedData = $request->validate([
+                'device_id' => 'required|integer',
+                'username' => 'required|string',
+                'type' => 'required|string',
+                'profile' => 'required|integer',
+                'address' => 'nullable|string',
+                'description' => 'nullable|string',
+            ]);
+
+            $store = new Account;
+            $store->device_id = $validatedData['device_id'];
+            $store->username = $validatedData['username'];
+            $store->type = $validatedData['type'];
+            $store->profile = $validatedData['profile'];
+            $store->address = $validatedData['address'];
+            $store->description = $validatedData['description'];
+            $store->save();
+
+            return response()->json(['message' => 'Account Added Sucessfully', 'type' => 'success']);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Failed : ' . $e->getMessage(), 'type' => 'error']);
+        }
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(string $id)
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function edit($id)
     {
-        //
+        $edit = Account::findOrFail($id);
+
+        $data = [
+            'device_id' => $edit->device_id,
+            'username' => $edit->username,
+            'type' => $edit->type,
+            'profile' => $edit->profile,
+            'address' => $edit->address,
+            'description' => $edit->description,
+        ];
+        return response()->json($data);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function update(Request $request)
     {
-        //
+        $id = $request->input('id');
+
+        try {
+            $validatedData = $request->validate([
+                'device_id' => 'required|integer',
+                'username' => 'required|string',
+                'type' => 'required|string',
+                'profile' => 'required|integer',
+                'address' => 'nullable|string',
+                'description' => 'nullable|string',
+            ]);
+
+
+            $update = Account::findOrFail($id);
+
+            $update->fill($validatedData);
+
+            if ($update->isDirty()) {
+                $update->save();
+                return response()->json(['message' => 'Account Updated Successfully', 'type' => 'success']);
+            } else {
+                return response()->json(['message' => 'No changes made', 'type' => 'warning']);
+            }
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Failed : ' . $e->getMessage(), 'type' => 'error']);
+        }
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy($id)
     {
-        //
+        try {
+            $destroy = Account::findOrFail($id);
+            $destroy->delete();
+
+            return response()->json(['message' => 'Account Deleted Sucessfully', 'type' => 'success']);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Failed : ' . $e->getMessage(), 'type' => 'error']);
+        }
     }
+
 
     public function getAccounts()
     {
-        $accounts = Account::all();
+        $accounts = Account::with('device')->get();
+
+        $accounts = $accounts->map(function ($account) {
+            return [
+                'id' => $account->id,
+                'username' => $account->username,
+                'type' => $account->type,
+                'profile' => $account->profile,
+                'address' => $account->address,
+                'description' => $account->description,
+                'no_hp' => optional($account->device)->no_hp, 
+            ];
+        });
 
         return response()->json($accounts);
     }

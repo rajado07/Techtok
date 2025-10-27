@@ -188,7 +188,7 @@
                                 {{-- <a class="dropdown-item" id="deleteSelected" href="#">Delete Selected Task</a> --}}
                                 <a class="dropdown-item" id="forceStopSelected" href="#">Force Stop Selected Task</a>
                             </div>
-                            <button type="button" id="import"onclick="getCategories('importModal')" class="btn btn-outline-seconday" data-bs-toggle="modal"
+                            <button type="button" id="import"onclick="getCommentCategories('importModal')" class="btn btn-outline-seconday" data-bs-toggle="modal"
                             data-bs-target="#importModal"><i class="bi bi-upload"></i> Import</button>
                             <button type="button" id="addNew" onclick="getBrands('addModal');getChannels('addModal')"
                                 class="btn btn-outline-scondary" data-bs-toggle="modal" data-bs-target="#addModal"><i

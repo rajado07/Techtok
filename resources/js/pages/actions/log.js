@@ -37,6 +37,7 @@ $(document).ready(() => {
       pageLength: 25,
       deferLoading: true,
       lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],
+      order: [[0, 'desc']], // Sort by the first column (timestamp) in descending order
       columns: [
         { title: "Time Stamp", data: "date" },
         { title: "Type", data: "type" },

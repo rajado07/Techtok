@@ -5,7 +5,7 @@ function translateStatus(status) {
     3: '<span style="display: flex; align-items: center;"><i class="ri-play-circle-line text-success" style="font-size: 1.5em; margin-right: 0.5em;"></i> Running</span>',
     4: '<span style="display: flex; align-items: center;"><i class="ri-pause-circle-line text-info" style="font-size: 1.5em; margin-right: 0.5em;"></i> Wait For Stopped</span>',
     5: '<span style="display: flex; align-items: center;"><i class="ri-stop-circle-line text-danger" style="font-size: 1.5em; margin-right: 0.5em;"></i> Stopped</span>',
-    6: '<span style="display: flex; align-items: center;"><i class="ri-checkbox-circle-line text-dark" style="font-size: 1.5em; margin-right: 0.5em;"></i> Completed</span>',
+    6: '<span style="display: flex; align-items: center;"><i class="ri-checkbox-circle-line text-success" style="font-size: 1.5em; margin-right: 0.5em;"></i> Completed</span>',
   };
   return statusMap[parseInt(status, 10)] || '<span style="display: flex; align-items: center;"><i class="ri-question-line text-dark" style="font-size: 1.5em; margin-right: 0.5em;"></i> Unknown</span>';
 }
@@ -19,7 +19,7 @@ function translateStatusUpload(status, rowId) {
           <i class="ri-error-warning-line text-warning" style="font-size: 1.5em; margin-right: 0.5em;"></i> 
           Exception
         </span>`,
-    5: '<span style="display: flex; align-items: center;"><i class="ri-check-double-line text-success" style="font-size: 1.5em; margin-right: 0.5em;"></i> Completed</span>',
+    5: '<span style="display: flex; align-items: center;"><i class="ri-checkbox-circle-line text-success" style="font-size: 1.5em; margin-right: 0.5em;"></i> Completed</span>',
     6: '<span style="display: flex; align-items: center;"><i class="ri-close-circle-line text-danger" style="font-size: 1.5em; margin-right: 0.5em;"></i> Account Not Found</span>',
     7: '<span style="display: flex; align-items: center;"><i class="ri-inbox-archive-line text-dark" style="font-size: 1.5em; margin-right: 0.5em;"></i> Archived</span>',
   };
@@ -148,11 +148,28 @@ function escapeHtml(unsafe) {
     .replace(/'/g, "&#039;");
 }
 
-function formatSchedule(schedule, locale = 'en-US') {
+function formatSchedule(schedule) {
   try {
     const date = new Date(schedule);
     if (isNaN(date.getTime())) throw new Error('Invalid date');
-    return `${new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', hour12: false }).format(date)} ${new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', day: 'numeric' }).format(date)}`;
+    
+    // Format tanggal sebagai YYYY-MM-DD
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    
+    // Format waktu sebagai HH:MM
+    const hours = String(date.getHours()).padStart(2, '0');
+    const minutes = String(date.getMinutes()).padStart(2, '0');
+    
+    // Gabungkan tanggal dan waktu
+    const formattedDate = `${year}-${month}-${day} ${hours}:${minutes}`;
+    
+    // Ikon Remix untuk jam dan kalender
+    const clockIcon = '<i class="ri-time-line"></i>';
+    const calendarIcon = '<i class="ri-calendar-line"></i>';
+
+    return `${calendarIcon} ${year}-${month}-${day} ${clockIcon} ${hours}:${minutes}`;
   } catch (error) {
     console.error(error);
     return "Invalid date";

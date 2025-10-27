@@ -94,13 +94,19 @@
                         aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
+                    {{-- Loading Spinner --}}
+                    <div id="loadingSpinner" class="text-center mb-4">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
                     {{-- Image section --}}
-                    <div class="text-center mb-4">
+                    <div id="imageSection" class="text-center mb-4" style="display: none;">
                         <img id="exceptionImage" src="" alt="Exception Screenshot" class="img-fluid rounded shadow-sm"
                             style="max-width: 100%; max-height: 400px;">
                     </div>
                     {{-- Message section --}}
-                    <div class="mb-3">
+                    <div id="messageSection" class="mb-3" style="display: none;">
                         <h5 class="fw-bold"><i class="ri-information-line me-2"></i> Message:</h5>
                         <p id="exceptionDetails" class="form-control-plaintext border p-3 rounded bg-light"></p>
                     </div>
